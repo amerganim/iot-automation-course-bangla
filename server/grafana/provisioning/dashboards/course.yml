@@ -3,5 +3,6 @@ providers:
   - name: course
     type: file
     updateIntervalSeconds: 30
+    allowUiUpdates: true        # you may change these dashboards in the browser
     options:
       path: /var/lib/grafana/dashboards

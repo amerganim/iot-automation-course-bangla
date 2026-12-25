@@ -85,6 +85,13 @@ jobs:
           docker compose --env-file settings.env ps
       - name: Send data and check every part
         run: python tests/server_test.py
+      - name: Make a backup (the commands from server/README.md)
+        working-directory: server
+        run: |
+          docker compose --env-file settings.env exec influxdb sh -c 'influx backup /tmp/backup -t $DOCKER_INFLUXDB_INIT_ADMIN_TOKEN'
+          docker compose --env-file settings.env cp influxdb:/tmp/backup ./backup
+          ls -la backup
+          test "$(ls backup | wc -l)" -gt 0
       - name: Show the logs if something failed
         if: failure()
         working-directory: server

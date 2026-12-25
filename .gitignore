@@ -11,3 +11,4 @@ logic_tests.exe
 .vscode/
 .DS_Store
 Thumbs.db
+server/backup/

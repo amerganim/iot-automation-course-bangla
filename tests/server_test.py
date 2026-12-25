@@ -123,6 +123,13 @@ def main():
                     ' and r._field == "version") |> last()'))
     check("Health reports are in InfluxDB", bool(rows) and rows[0]["_value"] == "1.0.0")
 
+    # The question from Week 3, Class 2: the highest temperature of the last 24 hours
+    rows = ask_influx(settings, '''from(bucket: "iot")
+  |> range(start: -24h)
+  |> filter(fn: (r) => r._measurement == "telemetry" and r._field == "temperature")
+  |> max()''')
+    check("The Flux question from the lesson works", any(r["device"] == "node01" for r in rows), f"{len(rows)} devices")
+
     # 4) Node-RED: one alert for every problem. No alert for old data.
     wait_for(lambda: len(alerts) >= 3, 20)
     found = sorted((topic.split("/")[2], a["rule"], a["level"]) for topic, a in alerts)
