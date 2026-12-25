@@ -9,7 +9,7 @@
 3. Never connect 5 V, 12 V or 24 V to an ESP32 pin. A pin can take only 3.3 V.
 4. A battery can start a fire. Always use a fuse. Never join plus and minus.
 5. In a factory, never touch a machine alone. Ask the responsible engineer first.
-6. Give your board power from only **one** place: the USB cable **or** the pin `5V`, never both together. The board or the PC can break.
+6. Give your board power from only **one** place: the USB cable **or** the pin `5V`, never both together. The board or the PC can break. (Both USB ports of the board at the same PC are OK.)
 
 > **বাংলা অনুবাদ**
 >
@@ -18,7 +18,7 @@
 > ৩. ESP32 এর পিনে কখনো ৫, ১২ বা ২৪ ভোল্ট দেবেন না। পিন শুধু ৩.৩ ভোল্ট নিতে পারে।  
 > ৪. ব্যাটারি থেকে আগুন লাগতে পারে। সবসময় ফিউজ ব্যবহার করুন। প্লাস ও মাইনাস কখনো একসাথে লাগাবেন না।  
 > ৫. কারখানায় একা কোনো মেশিনে হাত দেবেন না। আগে দায়িত্বপ্রাপ্ত ইঞ্জিনিয়ারের অনুমতি নিন।  
-> ৬. বোর্ডে পাওয়ার দিন শুধু **এক জায়গা** থেকে: USB ক্যাবল **অথবা** `5V` পিন, কখনো দুটি একসাথে নয়। বোর্ড বা পিসি নষ্ট হতে পারে।
+> ৬. বোর্ডে পাওয়ার দিন শুধু **এক জায়গা** থেকে: USB ক্যাবল **অথবা** `5V` পিন, কখনো দুটি একসাথে নয়। বোর্ড বা পিসি নষ্ট হতে পারে। (বোর্ডের দুটি USB পোর্ট একসাথে একই পিসিতে লাগানো যায়।)
 
 ## Software
 

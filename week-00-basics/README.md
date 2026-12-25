@@ -20,7 +20,7 @@ This week is for beginners. Do you already know electricity and C++? Then read i
 | 2 | Class 1, parts 5 to 7. Practice with the multimeter | 1.5 h |
 | 3 | Install the [software](../start/README.md#software). Do Lab 0.1 | 2 h |
 | 4 | Class 2, parts 1 to 5 | 1.5 h |
-| 5 | Class 2, parts 6 to 8. Do Lab 0.2 | 2 h |
+| 5 | Class 2, parts 6 to 9. Do Lab 0.2 | 2 h |
 | 6 | Homework and quiz | 1 h |
 
 ## Lessons
@@ -56,6 +56,7 @@ No parts yet? Use the free simulator at [wokwi.com](https://wokwi.com). You can 
 | Variable | চলক | A box that keeps a value |
 | Function | ফাংশন | A small job with a name |
 | Loop | লুপ | Work that repeats |
+| Array | অ্যারে | A row of boxes with one name |
 | Upload | আপলোড | Send your program to the board |
 
 ## Homework

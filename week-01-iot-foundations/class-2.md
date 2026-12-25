@@ -256,7 +256,7 @@ A sensor tells. An actuator does.
 | AC motor speed | 0–10 V, 4–20 mA or Modbus to a **VFD** (motor drive) |
 | Valve that opens 0 to 100% | 0–10 V or 4–20 mA |
 
-An ESP32 pin gives only a few milliamps. It can light a small LED. It can **never** drive a motor or a pump directly.
+An ESP32 pin gives only about 20 milliamps. It can light a small LED. It can **never** drive a motor or a pump directly.
 
 **PWM** means very fast ON and OFF. ON for 25% of the time = 25% power. Your eye sees only the average, so the LED looks dim.
 
@@ -269,7 +269,7 @@ An ESP32 pin gives only a few milliamps. It can light a small LED. It can **neve
 > - AC মোটরের গতি: **VFD** (মোটর ড্রাইভ) কে ০–১০ ভোল্ট, ৪–২০ mA বা Modbus দিয়ে নির্দেশ।
 > - ০ থেকে ১০০% খোলে এমন ভালভ: ০–১০ ভোল্ট বা ৪–২০ mA।
 >
-> ESP32 এর পিন মাত্র কয়েক মিলিঅ্যাম্পিয়ার দিতে পারে। এটি ছোট LED জ্বালাতে পারে, কিন্তু মোটর বা পাম্প **কখনোই** সরাসরি চালাতে পারে না।
+> ESP32 এর পিন মাত্র প্রায় ২০ মিলিঅ্যাম্পিয়ার দিতে পারে। এটি ছোট LED জ্বালাতে পারে, কিন্তু মোটর বা পাম্প **কখনোই** সরাসরি চালাতে পারে না।
 >
 > **PWM** মানে খুব দ্রুত ON ও OFF করা। ২৫% সময় ON থাকলে ২৫% ক্ষমতা পাওয়া যায়। চোখ শুধু গড়টা দেখে, তাই LED কম উজ্জ্বল লাগে।
 

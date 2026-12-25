@@ -2,7 +2,7 @@
 
 [Reference](README.md) · [Course home](../README.md)
 
-All 164 important words of the course. Learn 5 per day: read the word, cover the meaning, say it aloud.
+All 165 important words of the course. Learn 5 per day: read the word, cover the meaning, say it aloud.
 
 > **বাংলা:** কোর্সের সব গুরুত্বপূর্ণ শব্দ। দিনে ৫টি শিখুন: শব্দটি পড়ুন, অর্থ ঢেকে রাখুন, জোরে বলুন।
 
@@ -21,6 +21,7 @@ All 164 important words of the course. Learn 5 per day: read the word, cover the
 | Analog signal | অ্যানালগ সিগন্যাল | Any value between low and high | [Week 1](../week-01-iot-foundations/README.md) |
 | Andon | অ্যান্ডন | A light that calls for help | [Week 8](../week-08-logistics-and-garments/README.md) |
 | Anomaly | অস্বাভাবিকতা | Something that is not normal | [Week 5](../week-05-ai-on-devices/README.md) |
+| Array | অ্যারে | A row of boxes with one name | [Week 0](../week-00-basics/README.md) |
 | Artificial intelligence (AI) | কৃত্রিম বুদ্ধিমত্তা | A computer does work that needs thinking | [Week 5](../week-05-ai-on-devices/README.md) |
 | Attachment | সংযুক্তি / অ্যাটাচমেন্ট | A short time of learning inside a company | [Week 16](../week-16-industry/README.md) |
 | Attack | আক্রমণ | Somebody tries to steal or break | [Week 4](../week-04-security/README.md) |

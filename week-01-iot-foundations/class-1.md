@@ -135,7 +135,9 @@ Use the same LED wiring as Lab 0.1. Upload [w01_lab1_blink_without_delay.ino](co
 
 **You should see:** the LED blinks every half second. At the same time the Serial Monitor prints `Running for 2 seconds`, `Running for 4 seconds` and so on.
 
-> **বাংলা:** LED জ্বলা-নেভা করবে এবং একই সাথে Serial Monitor এ প্রতি ২ সেকেন্ডে সময় দেখাবে। অর্থাৎ বোর্ড একসাথে দুটি কাজ করছে।
+**New signs in the program,** for example `!ledOn` or `? HIGH : LOW`? Look at [How to read a program](../reference/read-code.md).
+
+> **বাংলা:** LED জ্বলা-নেভা করবে এবং একই সাথে Serial Monitor এ প্রতি ২ সেকেন্ডে সময় দেখাবে। অর্থাৎ বোর্ড একসাথে দুটি কাজ করছে। প্রোগ্রামে নতুন চিহ্ন (যেমন `!ledOn`) দেখলে [প্রোগ্রাম পড়ার পাতাটি](../reference/read-code.md) দেখুন।
 
 ## 6. Digital signals: only ON or OFF
 

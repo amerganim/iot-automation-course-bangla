@@ -3,12 +3,13 @@
 [Course home](../README.md)
 
 - [It does not work! Find the mistake step by step](troubleshooting.md)
+- [How to read a program: all signs, and one program line by line](read-code.md)
 - [Solder your first pins](soldering.md)
 - [Word list English and Bangla](word-list.md)
 - [Server guide](../server/README.md)
 - On this page: [pins](#pins-of-the-esp32-s3-in-this-course) · [formulas](#formulas) · [program patterns](#six-program-patterns) · [MQTT](#mqtt-topics) · [Modbus](#modbus) · [commands](#commands) · [sources](#where-the-numbers-come-from)
 
-> **বাংলা:** দ্রুত দেখার পাতা: পিন, সূত্র, প্রোগ্রামের ছয়টি নিয়ম, কমান্ড ও তথ্যের উৎস। ছাপিয়ে টেবিলের পাশে রাখুন। কিছু কাজ না করলে [সমস্যা সমাধানের পাতা](troubleshooting.md), আর শব্দের অর্থের জন্য [শব্দতালিকা](word-list.md) দেখুন।
+> **বাংলা:** দ্রুত দেখার পাতা: পিন, সূত্র, প্রোগ্রামের ছয়টি নিয়ম, কমান্ড ও তথ্যের উৎস। ছাপিয়ে টেবিলের পাশে রাখুন। কিছু কাজ না করলে [সমস্যা সমাধানের পাতা](troubleshooting.md), প্রোগ্রামের চিহ্নের জন্য [প্রোগ্রাম পড়ার পাতা](read-code.md), আর শব্দের অর্থের জন্য [শব্দতালিকা](word-list.md) দেখুন।
 
 ## Pins of the ESP32-S3 in this course
 

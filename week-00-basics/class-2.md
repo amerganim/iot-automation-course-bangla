@@ -2,7 +2,7 @@
 
 [Back to Week 0](README.md) · Next: [Week 1](../week-01-iot-foundations/README.md)
 
-**Today you will learn:** variables, `if`, `for`, functions, number systems, and how to read an error.
+**Today you will learn:** variables, `if`, `for`, functions, number systems, how to read an error, and how to read a program.
 
 ## 1. What is a program?
 
@@ -63,17 +63,38 @@ for (int i = 1; i <= 3; i++) {
 
 It starts from 1, continues while `i` is 3 or less, and adds 1 every time. It prints 1, 2, 3.
 
+**An array is a row of boxes with one name.** `float t[3] = {30, 31, 32};` makes 3 boxes. The first box is `t[0]`, the last box is `t[2]`. Counting starts with **0**! With `for` you visit all boxes, one after another.
+
 > **বাংলা অনুবাদ**
 >
 > `for` একই কাজ বারবার করায়। এটি ১ থেকে শুরু হয়, `i` এর মান ৩ বা তার কম থাকা পর্যন্ত চলে, এবং প্রতিবার ১ যোগ করে। ফলে ১, ২, ৩ দেখা যায়।
+>
+> **অ্যারে (array) হলো এক নামে এক সারি বাক্স।** `float t[3] = {30, 31, 32};` লিখলে ৩টি বাক্স তৈরি হয়। প্রথম বাক্স `t[0]`, শেষ বাক্স `t[2]`। গোনা শুরু হয় **০** থেকে! `for` দিয়ে একে একে সব বাক্সে যাওয়া যায়।
 
 ## 6. Functions
 
 A function is a small job with a name. You write it one time and use it many times. Values go in. One value can come back with `return`.
 
+```cpp
+float watts(float volts, float amps) {
+  return volts * amps;
+}
+
+void setup() {
+  Serial.begin(115200);
+  Serial.println(watts(12.0, 2.0));   // 24.00
+}
+
+void loop() {}
+```
+
+The word before the name tells what comes back. `float`: a number with a point. `void`: nothing.
+
 > **বাংলা অনুবাদ**
 >
-> ফাংশন হলো নাম দেওয়া একটি ছোট কাজ। একবার লিখে বহুবার ব্যবহার করা যায়। এর ভিতরে মান পাঠানো যায়, আর `return` দিয়ে একটি মান ফেরত আসে।
+> ফাংশন হলো নাম দেওয়া একটি ছোট কাজ। একবার লিখে বহুবার ব্যবহার করা যায়। এর ভিতরে মান পাঠানো যায়, আর `return` দিয়ে একটি মান ফেরত আসে। উদাহরণে `watts` ভোল্ট ও অ্যাম্পিয়ার নিয়ে ওয়াট ফেরত দেয়: ১২ × ২ = ২৪।
+>
+> নামের আগের শব্দটি বলে কী ফেরত আসবে। `float` মানে দশমিক সংখ্যা, `void` মানে কিছুই না।
 
 ## 7. Decimal, binary and hex
 
@@ -96,6 +117,18 @@ The number 26 is `11010` in binary and `1A` in hex. In code, hex starts with `0x
 > ১. **প্রথম** ভুলটি আগে পড়ুন। বাকিগুলো অনেক সময় এর কারণেই আসে।  
 > ২. লাইন নম্বর দেখুন। ভুলটি সেখানে বা ঠিক আগের লাইনে থাকে।  
 > ৩. সাধারণ ভুল: `;` নেই, `}` নেই, অথবা বড় হাতের অক্ষর ভুল (`digitalWrite` সঠিক)।
+
+## 9. How to read a program
+
+Read in this order: the notes at the top, the lines with `const`, `setup()`, then `loop()`. First find out **what** the program does, then **how**.
+
+You see a new sign like `&&`, `!`, `++` or `? :`? The page [How to read a program](../reference/read-code.md) explains all of them, and one real program line by line. Read parts 1 and 2 today.
+
+> **বাংলা অনুবাদ**
+>
+> এই ক্রমে পড়ুন: উপরের নোট, `const` লেখা লাইন, `setup()`, তারপর `loop()`। আগে বুঝুন প্রোগ্রাম **কী** করে, তারপর **কীভাবে** করে।
+>
+> `&&`, `!`, `++` বা `? :` এর মতো নতুন চিহ্ন দেখলে [প্রোগ্রাম পড়ার পাতাটি](../reference/read-code.md) খুলুন। সেখানে সব চিহ্নের অর্থ আছে, আর একটি আসল প্রোগ্রাম লাইন ধরে ধরে বোঝানো আছে। আজ ১ ও ২ নম্বর অংশ পড়ুন।
 
 ## Lab 0.2: C++ practice
 

@@ -187,6 +187,13 @@ class ReferencePage(unittest.TestCase):
         for line in "".join(blocks).splitlines():
             self.assertIn(line.strip(), code)
 
+    def test_read_code_page_shows_the_compiled_program(self):
+        page = (ROOT / "reference/read-code.md").read_text(encoding="utf-8")
+        sketch = (ROOT / "reference/code/thermostat/thermostat.ino").read_text(encoding="utf-8")
+        self.assertIn("```cpp\n" + sketch.strip() + "\n```", page)
+        for line in re.findall(r"^\| `(.+?)` \|", page.split("## 7.")[1], re.M):   # every explained line is in the program
+            self.assertIn(line.split(" { ...")[0].split("(...")[0], sketch)
+
     def test_help_page_uses_the_real_messages(self):
         page = (ROOT / "reference/troubleshooting.md").read_text(encoding="utf-8")
         programs = "".join(f.read_text(encoding="utf-8") for f in ROOT.glob("week-*/**/*.ino"))
