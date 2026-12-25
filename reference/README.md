@@ -3,6 +3,7 @@
 [Course home](../README.md)
 
 - [It does not work! Find the mistake step by step](troubleshooting.md)
+- [Solder your first pins](soldering.md)
 - [Word list English and Bangla](word-list.md)
 - [Server guide](../server/README.md)
 - On this page: [pins](#pins-of-the-esp32-s3-in-this-course) · [formulas](#formulas) · [program patterns](#six-program-patterns) · [MQTT](#mqtt-topics) · [Modbus](#modbus) · [commands](#commands) · [sources](#where-the-numbers-come-from)
@@ -155,6 +156,8 @@ Facts change. Numbers were checked in December 2026. Prices are from Bangladeshi
 | Topic | Source |
 |---|---|
 | GPIO 40 is HIGH at the start | [Espressif hardware guide](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html#io-pad-status-after-chip-initialization-in-the-usb-otg-download-boot-mode) (there GPIO 40 has the name MTDO) |
+| No 5 V at the pin `5V` | [Arduino forum](https://forum.arduino.cc/t/chinese-esp32-s3-5v-pin-warning/1192758), [notes about the board](https://github.com/deepcoder/YD-ESP32-23) |
+| One power source at a time | [Espressif board guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html#power-supply-options) |
 | Bad copies of soil sensors | [atomic14](https://www.atomic14.com/esp32/sensors/capacitive-soil/) |
 | Electricity prices | [TBS](https://www.tbsnews.net/bangladesh/energy/retail-power-tariff-hiked-tk152-amid-subsidy-cuts-1453181) |
 | Net metering | [pv magazine 2025](https://www.pv-magazine.com/2025/09/10/bangladesh-revises-net-metering-rules-to-expand-solar/), [2026](https://www.pv-magazine.com/2026/09/02/bangladesh-introduces-0-086-kwh-tariff-for-net-metered-rooftop-solar/) |

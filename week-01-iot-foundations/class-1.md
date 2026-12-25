@@ -165,9 +165,11 @@ Upload [w01_lab2_digital_input.ino](code/w01_lab2_digital_input/w01_lab2_digital
 
 **You should see:** `Press number 1`, `Press number 2`. The LED changes with every press.
 
+**The button is always ON, or never ON?** A button has four legs, and two and two are joined inside. Use two legs in **opposite corners**. This is always right.
+
 **Try it:** change `DEBOUNCE_TIME` to 0. Press many times. Does it sometimes count too much?
 
-> **বাংলা:** প্রতিবার চাপলে সংখ্যা ১ করে বাড়বে এবং LED এর অবস্থা বদলাবে। এরপর `DEBOUNCE_TIME` এর মান 0 করে দেখুন, মাঝে মাঝে বেশি গণনা হয় কি না।
+> **বাংলা:** প্রতিবার চাপলে সংখ্যা ১ করে বাড়বে এবং LED এর অবস্থা বদলাবে। বোতামের চারটি পা, ভিতরে দুটি দুটি করে জোড়া। সবসময় চাপা দেখালে বা কখনো না দেখালে **কোনাকুনি** দুটি পা ব্যবহার করুন, এটি সবসময় ঠিক। এরপর `DEBOUNCE_TIME` এর মান 0 করে দেখুন, মাঝে মাঝে বেশি গণনা হয় কি না।
 
 ## 7. Analog signals: 0–10 V
 

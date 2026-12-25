@@ -139,6 +139,8 @@ A multimeter is your best friend. It shows you what happens inside the wires.
 
 **Warning:** For current, the red wire goes to the "A" or "mA" hole. After the test, move it back to the "V" hole. If you forget and measure voltage, you make a short circuit.
 
+**Which resistor is which?** The coloured rings show the value, but measuring is easier. Set the meter to Ω and touch both legs. 220 Ω shows a number near 220 (or 0.22 k). 10 kΩ shows a number near 10 k.
+
 **Practice:** measure a battery, a phone charger cable (5 V) and three resistors.
 
 > **বাংলা অনুবাদ**
@@ -151,6 +153,8 @@ A multimeter is your best friend. It shows you what happens inside the wires.
 > - **কারেন্ট:** সার্কিটের পথ খুলে মাঝখানে মিটার বসান।
 >
 > **সতর্কতা:** কারেন্ট মাপার সময় লাল তার "A" বা "mA" ছিদ্রে থাকে। মাপা শেষে অবশ্যই "V" ছিদ্রে ফিরিয়ে আনুন। ভুলে গিয়ে ভোল্টেজ মাপলে শর্ট সার্কিট হবে।
+>
+> **কোনটি কোন রেজিস্টর?** রঙিন দাগ থেকে মান জানা যায়, তবে মাপা আরও সহজ। মিটার Ω তে দিয়ে দুই পায়ে ধরুন। ২২০ ওহম দেখাবে ২২০ এর কাছাকাছি (বা 0.22 k), আর ১০ কিলোওহম দেখাবে 10 k এর কাছাকাছি।
 
 ## 7. The breadboard
 
@@ -159,8 +163,16 @@ A breadboard joins parts without soldering.
 - The long lines on the two sides are for power: red (+) and blue (−).
 - In the middle, 5 holes in one short row are connected.
 - The deep line in the center separates the left and right sides.
+- On many long boards the red and blue lines are **cut in the middle**. Test this with the beep of your multimeter. Cut? Join the two halves with two short wires.
 
 Most beginner problems are bad connections. Push every wire in well.
+
+**Where does the ESP32 go?** The ESP32 board is wide. On one breadboard it can cover all holes on one side.
+
+![Where does the ESP32 go?](images/breadboard.svg)
+
+- **Best:** two breadboards. Take one red-blue strip off (cut the tape under it with a knife) and push the two breadboards together. The ESP32 sits over the gap like a bridge.
+- **Only one breadboard?** Leave the ESP32 beside it on paper, upside down, with the pins up. Use wires with one female end. Upside down, left and right change places. So read the name of every pin two times.
 
 > **বাংলা অনুবাদ**
 >
@@ -169,8 +181,13 @@ Most beginner problems are bad connections. Push every wire in well.
 > - দুই পাশের লম্বা লাইন পাওয়ারের জন্য: লাল (+) এবং নীল (−)।
 > - মাঝখানে ছোট এক সারির ৫টি ছিদ্র ভিতরে ভিতরে সংযুক্ত।
 > - মাঝের গভীর দাগটি বাম ও ডান পাশকে আলাদা রাখে।
+> - অনেক লম্বা ব্রেডবোর্ডে লাল ও নীল লাইন **মাঝখানে কাটা** থাকে। মাল্টিমিটারের শব্দ দিয়ে দেখে নিন। কাটা থাকলে দুটি ছোট তার দিয়ে দুই অংশ জুড়ে দিন।
 >
 > নতুনদের বেশিরভাগ সমস্যা হয় ঢিলা সংযোগের কারণে। প্রতিটি তার ভালো করে চেপে ঢোকান।
+>
+> **ESP32 কোথায় বসবে?** বোর্ডটি চওড়া। একটি ব্রেডবোর্ডে বসালে এক পাশের সব ছিদ্র ঢেকে যেতে পারে।
+> - **সবচেয়ে ভালো:** দুটি ব্রেডবোর্ড। একটি লাল-নীল ফালি খুলে ফেলুন (নিচের টেপ ছুরি দিয়ে কাটুন) এবং দুটি ব্রেডবোর্ড পাশাপাশি লাগান। ESP32 মাঝখানে সেতুর মতো বসবে।
+> - **একটিই ব্রেডবোর্ড?** ESP32 পাশে কাগজের উপর উল্টো করে রাখুন, পিন উপরের দিকে। এক মাথা ফিমেল (female) এমন তার ব্যবহার করুন। উল্টো রাখলে বাম ও ডান পাশ বদলে যায়, তাই প্রতিটি পিনের নাম দুইবার পড়ুন।
 
 ## Lab 0.1: Blink an LED
 
@@ -184,6 +201,8 @@ Most beginner problems are bad connections. Push every wire in well.
 6. Press the arrow button (Upload).
 
 **You should see:** the LED is on for half a second and off for half a second.
+
+7. **Measure your board.** Put one wire in the row of `GND` and one in the row of `3V3`. Hold the meter at the free ends: about 3.3 V. The two free ends must never touch each other. Now move the second wire to the pin `5V`. Some boards show almost 5 V, many cheap boards show much less. Both are normal. Write your number on paper. You need it for the relay in Week 3.
 
 | Problem | What to check |
 |---|---|
@@ -203,6 +222,8 @@ More problems and answers: [find the mistake step by step](../reference/troubles
 > ৬. তীর চিহ্নের (Upload) বাটন চাপুন।
 >
 > **ফলাফল:** LED আধা সেকেন্ড জ্বলবে, আধা সেকেন্ড নিভবে।
+>
+> ৭. **নিজের বোর্ডটি মাপুন।** একটি তার `GND` এর সারিতে, আরেকটি `3V3` এর সারিতে লাগান। তার দুটির খালি মাথায় মিটার ধরুন: প্রায় ৩.৩ ভোল্ট। খালি মাথা দুটি যেন কখনো একসাথে না লাগে। এবার দ্বিতীয় তারটি `5V` পিনে নিন। কিছু বোর্ডে প্রায় ৫ ভোল্ট দেখাবে, অনেক সস্তা বোর্ডে অনেক কম। দুটিই স্বাভাবিক। সংখ্যাটি কাগজে লিখে রাখুন, Week 3 এ রিলের জন্য লাগবে।
 >
 > **সমস্যা হলে:** পোর্ট না দেখালে ডেটা ক্যাবল ব্যবহার করুন ও ড্রাইভার ইনস্টল করুন। "Failed to connect" দেখালে BOOT বাটন চেপে ধরে RST একবার চাপুন, তারপর BOOT ছেড়ে আবার আপলোড করুন। আপলোড হলেও আলো না জ্বললে LED উল্টে দিন।
 

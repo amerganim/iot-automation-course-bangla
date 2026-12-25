@@ -1,0 +1,22 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 318' width='760' height='318' role='img' aria-label='How to hold the iron and the solder'>
+<title>How to hold the iron and the solder</title>
+<rect width='760' height='318' rx='12' fill='#ffffff' stroke='#d0d5dd'/>
+<text x='380.0' y='36' font-size='18' text-anchor='middle' font-weight='700' fill='#101828' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>How to hold the iron and the solder</text>
+<rect x='200' y='252' width='360' height='44' rx='5' fill='#f2f4f7' stroke='#98a2b3' stroke-width='1.5'/>
+<text x='214' y='280' font-size='14' text-anchor='start' font-weight='600' fill='#475467' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>old breadboard</text>
+<rect x='200' y='182' width='168.0' height='24' fill='#0f7b4a'/>
+<rect x='392.0' y='182' width='168.0' height='24' fill='#0f7b4a'/>
+<rect x='340.0' y='176' width='28' height='6' fill='#e9b949'/>
+<rect x='392.0' y='176' width='28' height='6' fill='#e9b949'/>
+<rect x='352' y='206' width='56' height='46' rx='3' fill='#1f2a37'/>
+<rect x='373' y='126' width='14' height='158' rx='2' fill='#98a2b3'/>
+<path d='M 372 172 L 352 176 L 160 86 L 184 50 Z' fill='#475467'/>
+<path d='M 184 50 L 160 86 L 96 56 L 120 22 Z' fill='#e8710a'/>
+<line x1='594' y1='82' x2='394' y2='170' stroke='#98a2b3' stroke-width='7' stroke-linecap='round'/>
+<text x='214' y='199' font-size='14' text-anchor='start' font-weight='600' fill='#ffffff' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>module</text>
+<text x='380' y='116' font-size='14' text-anchor='middle' font-weight='600' fill='#101828' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>pin</text>
+<text x='236' y='74' font-size='15' text-anchor='start' font-weight='700' fill='#101828' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>iron: touches the pin AND the ring</text>
+<text x='606' y='74' font-size='15' text-anchor='start' font-weight='700' fill='#101828' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>solder wire: from</text>
+<text x='606' y='94' font-size='15' text-anchor='start' font-weight='700' fill='#101828' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>the other side</text>
+<text x='436' y='172' font-size='14' text-anchor='start' font-weight='600' fill='#7a4b00' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>metal ring</text>
+</svg>

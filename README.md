@@ -31,7 +31,7 @@ This is independent study material. It is not an official course of any school o
 | [12–15](week-12-15-capstone/README.md) | Final project | plan, build, test and present your own system |
 | [16](week-16-industry/README.md) | In a real factory | 10-hour visit with a report |
 
-**After the course:** [Career guide](career/README.md) · [40 interview questions](career/interview-questions.md) · [Business guide with templates](business/README.md) · [Reference: pins, formulas, sources](reference/README.md) · [Word list](reference/word-list.md)
+**After the course:** [Career guide](career/README.md) · [40 interview questions](career/interview-questions.md) · [Business guide with templates](business/README.md) · [Reference: pins, formulas, sources](reference/README.md) · [Solder your first pins](reference/soldering.md) · [Word list](reference/word-list.md)
 
 > **বাংলা:** Week 0 থেকে 16 পর্যন্ত ক্রমে পড়ুন। প্রতিটি সপ্তাহে লেসন, ল্যাব, কুইজ, বাড়ির কাজ ও চেকলিস্ট আছে। কোর্সের পরে পড়ুন ক্যারিয়ার গাইড, ৪০টি ইন্টারভিউ প্রশ্ন এবং টেমপ্লেটসহ ব্যবসার গাইড।
 

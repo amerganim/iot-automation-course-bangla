@@ -111,7 +111,7 @@ git push -u origin main
 
 A breadboard is for the table only. The wires fall out when somebody closes the door.
 
-1. **Before you solder:** let the circuit run on the breadboard for one day.
+1. **Before you solder:** let the circuit run on the breadboard for one day. New to soldering? Read [Solder your first pins](../reference/soldering.md).
 2. Use a prototype board and **screw terminals** for every cable that goes outside.
 3. Put the ESP32 on **pin sockets**, so you can change it in one minute.
 4. Power: a good 5 V supply with 2 A or more. A relay and Wi-Fi together need short, strong pulses. Put a 470 µF capacitor near the board.
@@ -125,7 +125,7 @@ A breadboard is for the table only. The wires fall out when somebody closes the 
 > **বাংলা অনুবাদ**
 >
 > ব্রেডবোর্ড শুধু টেবিলের জন্য। দরজা জোরে বন্ধ করলেও তার খুলে যায়।  
-> ১. ঝালাইয়ের আগে ব্রেডবোর্ডে এক দিন চালিয়ে দেখুন।  
+> ১. ঝালাইয়ের আগে ব্রেডবোর্ডে এক দিন চালিয়ে দেখুন। ঝালাই নতুন হলে [এই পাতাটি](../reference/soldering.md) পড়ুন।  
 > ২. প্রোটোটাইপ বোর্ড ব্যবহার করুন, বাইরে যাওয়া প্রতিটি তারের জন্য **স্ক্রু টার্মিনাল**।  
 > ৩. ESP32 **পিন সকেটে** বসান, যাতে এক মিনিটে বদলানো যায়।  
 > ৪. ভালো ৫ ভোল্ট ২ অ্যাম্পিয়ার সাপ্লাই নিন। বোর্ডের কাছে ৪৭০ µF ক্যাপাসিটর দিন।  

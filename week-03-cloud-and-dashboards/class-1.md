@@ -124,6 +124,7 @@ An ESP32 pin cannot drive a pump. A **relay** is a switch. A small signal opens 
 - At the start, the program must put the relay OFF **before** everything else. The order is important: first `pinMode`, then at once `digitalWrite` with OFF. The ESP32 ignores `digitalWrite` before `pinMode`.
 - Our relays are on GPIO 41 and 42, never on GPIO 40. The chip makes GPIO 40 HIGH at every start, before the program runs.
 - The ESP32 gives a signal of only 3.3 V. Some 5 V modules then switch ON, but never OFF again. Ask the shop for a module that works with 3.3 V, and test it without a pump (step 7 of the lab).
+- The module needs real 5 V at VCC. What did your pin `5V` show in [Lab 0.1](../week-00-basics/class-1.md#lab-01-blink-an-led)? Less than 4.5 V? Then the module needs its own 5 V supply, for example an old phone charger. Plus goes only to VCC of the module. Join its GND with the GND of the ESP32.
 - For 220 V, a licensed electrician uses an industrial relay or contactor in a closed panel.
 
 > **বাংলা অনুবাদ**
@@ -142,6 +143,7 @@ An ESP32 pin cannot drive a pump. A **relay** is a switch. A small signal opens 
 > - প্রোগ্রামের একদম শুরুতেই রিলে OFF করতে হবে। ক্রমটি জরুরি: আগে `pinMode`, তারপর সাথে সাথে OFF দিয়ে `digitalWrite`। `pinMode` এর আগে লেখা `digitalWrite` ESP32 মানে না।
 > - আমাদের রিলে থাকে GPIO 41 ও 42 এ, কখনো GPIO 40 এ নয়। প্রতিবার চালু হওয়ার সময় প্রোগ্রামের আগেই চিপ GPIO 40 কে HIGH করে দেয়।
 > - ESP32 এর সিগন্যাল মাত্র ৩.৩ ভোল্ট। কিছু ৫ ভোল্টের মডিউল তখন চালু হয়, কিন্তু আর বন্ধ হয় না। দোকানে বলুন ৩.৩ ভোল্টে চলে এমন মডিউল চাই, আর আগে পাম্প ছাড়া পরীক্ষা করুন (ল্যাবের ৭ নম্বর ধাপ)।
+> - মডিউলের VCC তে সত্যিই ৫ ভোল্ট লাগে। [Lab 0.1](../week-00-basics/class-1.md#lab-01-blink-an-led) এ আপনার `5V` পিনে কত ছিল? ৪.৫ ভোল্টের কম হলে মডিউলের জন্য আলাদা ৫ ভোল্ট সাপ্লাই নিন, যেমন পুরনো ফোন চার্জার। প্লাস যাবে শুধু মডিউলের VCC তে। GND জুড়ে দিন ESP32 এর GND এর সাথে।
 > - ২২০ ভোল্টের কাজ লাইসেন্সধারী ইলেকট্রিশিয়ান বন্ধ প্যানেলের ভিতরে শিল্পমানের রিলে বা কন্টাক্টর দিয়ে করবেন।
 
 ## Lab 3.1: A professional MQTT device

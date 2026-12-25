@@ -97,18 +97,20 @@ stateDiagram-v2
 1. Install the libraries **ArduinoMqttClient** and **ArduinoJson**.
 2. Open [capstone_smart_irrigation.ino](firmware/capstone_smart_irrigation/capstone_smart_irrigation.ino). Choose the flash size of your board and **Tools > Partition Scheme > 8M with spiffs (3MB APP/1.5MB SPIFFS)**.
 3. Change `SETUP_PASSWORD` in [config.h](firmware/capstone_smart_irrigation/config.h).
-4. Test the relay without a pump. Does it click ON at the start? Then your module works the other way round: in `my_project.h` change `PUMP_ON` to `LOW` and `PUMP_OFF` to `HIGH`.
-5. Upload. Set it up with the phone like in [Lab 10.1](../../week-10-deployment-and-scale/class-1.md): site `farm1`, device `node01`.
-6. Start your [server](../../server/README.md) and open the Grafana dashboard **Capstone - Smart irrigation**.
+4. Switch the 12 V supply **off**, then plug in the USB cable and upload. Only one power source at a time! Pull the USB cable out again and switch the 12 V on.
+5. Test the relay without a pump. Does it click ON at the start? Then your module works the other way round: in `my_project.h` change `PUMP_ON` to `LOW` and `PUMP_OFF` to `HIGH`, and upload again.
+6. Set it up with the phone like in [Lab 10.1](../../week-10-deployment-and-scale/class-1.md): site `farm1`, device `node01`.
+7. Start your [server](../../server/README.md) and open the Grafana dashboard **Capstone - Smart irrigation**.
 
 > **বাংলা অনুবাদ**
 >
 > ১. দুটি লাইব্রেরি ইনস্টল করুন: ArduinoMqttClient ও ArduinoJson।  
 > ২. স্কেচটি খুলে Flash Size ও Partition Scheme ঠিক করুন।  
 > ৩. `config.h` এ `SETUP_PASSWORD` বদলান।  
-> ৪. পাম্প ছাড়া রিলে পরীক্ষা করুন। শুরুতেই ক্লিক করে চালু হলে আপনার মডিউল উল্টো। তখন `PUMP_ON` কে `LOW` আর `PUMP_OFF` কে `HIGH` করুন।  
-> ৫. আপলোড করে Lab 10.1 এর মতো ফোন দিয়ে সেটআপ করুন: সাইট `farm1`, ডিভাইস `node01`।  
-> ৬. সার্ভার চালু করে Grafana তে **Capstone - Smart irrigation** ড্যাশবোর্ড খুলুন।
+> ৪. ১২ ভোল্ট সাপ্লাই **বন্ধ** করে USB ক্যাবল লাগান ও আপলোড করুন। একসাথে শুধু একটি পাওয়ার! তারপর USB ক্যাবল খুলে ১২ ভোল্ট চালু করুন।  
+> ৫. পাম্প ছাড়া রিলে পরীক্ষা করুন। শুরুতেই ক্লিক করে চালু হলে আপনার মডিউল উল্টো। তখন `PUMP_ON` কে `LOW` আর `PUMP_OFF` কে `HIGH` করে আবার আপলোড করুন।  
+> ৬. Lab 10.1 এর মতো ফোন দিয়ে সেটআপ করুন: সাইট `farm1`, ডিভাইস `node01`।  
+> ৭. সার্ভার চালু করে Grafana তে **Capstone - Smart irrigation** ড্যাশবোর্ড খুলুন।
 
 ## 6. Orders and answers
 

@@ -9,6 +9,7 @@
 3. Never connect 5 V, 12 V or 24 V to an ESP32 pin. A pin can take only 3.3 V.
 4. A battery can start a fire. Always use a fuse. Never join plus and minus.
 5. In a factory, never touch a machine alone. Ask the responsible engineer first.
+6. Give your board power from only **one** place: the USB cable **or** the pin `5V`, never both together. The board or the PC can break.
 
 > **বাংলা অনুবাদ**
 >
@@ -16,7 +17,8 @@
 > ২. তার বদলানোর আগে পাওয়ার বন্ধ করুন।  
 > ৩. ESP32 এর পিনে কখনো ৫, ১২ বা ২৪ ভোল্ট দেবেন না। পিন শুধু ৩.৩ ভোল্ট নিতে পারে।  
 > ৪. ব্যাটারি থেকে আগুন লাগতে পারে। সবসময় ফিউজ ব্যবহার করুন। প্লাস ও মাইনাস কখনো একসাথে লাগাবেন না।  
-> ৫. কারখানায় একা কোনো মেশিনে হাত দেবেন না। আগে দায়িত্বপ্রাপ্ত ইঞ্জিনিয়ারের অনুমতি নিন।
+> ৫. কারখানায় একা কোনো মেশিনে হাত দেবেন না। আগে দায়িত্বপ্রাপ্ত ইঞ্জিনিয়ারের অনুমতি নিন।  
+> ৬. বোর্ডে পাওয়ার দিন শুধু **এক জায়গা** থেকে: USB ক্যাবল **অথবা** `5V` পিন, কখনো দুটি একসাথে নয়। বোর্ড বা পিসি নষ্ট হতে পারে।
 
 ## Software
 
@@ -76,16 +78,17 @@ Buy only the set for the next weeks. Do not buy everything on the first day. Pri
 | ESP32-S3 board with two USB ports and 8 MB flash or more (for example N16R8) | 1 | 940 to 1,760 |
 | USB **data** cable for this board | 1 | 160 |
 | Breadboard with 830 points | 1 | 140 |
-| Jumper wires, one set | 1 | 140 to 185 |
+| Jumper wires, male-male **and** male-female | 20 of each | 140 to 185 |
 | LEDs, push buttons, resistors (220 Ω, 10 kΩ, 27 kΩ, 120 Ω 1%) | 3 to 5 of each | about 100 to 150 |
 | Potentiometer 10 kΩ | 1 | 20 to 45 |
 | DHT22 temperature and humidity sensor | 1 | 160 to 330 |
 | Digital multimeter | 1 | 640 to 1,080 |
 | **Sum** | | **about 2,300 to 3,850** |
+| Very helpful: a second breadboard, because the ESP32 board is wide ([picture](../week-00-basics/class-1.md#7-the-breadboard)) | 1 | 140 |
 
 **With Set 1 alone you can do 37 of the 45 labs.** In some of them an LED takes the place of a relay or pump, and the potentiometer takes the place of a sensor. Only eight labs need more parts: 2.3, 2.4, 5.2, 5.3, 8.1, 8.4, 9.1 and 9.3.
 
-> **বাংলা:** **সেট ১ (অবশ্যই লাগবে):** দুই USB পোর্টের ESP32-S3 বোর্ড, USB **ডেটা** ক্যাবল, ৮৩০ পয়েন্টের ব্রেডবোর্ড, জাম্পার তার, LED, বোতাম, রেজিস্টর, ১০ কিলোওহম পটেনশিওমিটার, DHT22, ডিজিটাল মাল্টিমিটার। মোট প্রায় ২,৩০০ থেকে ৩,৮৫০ টাকা। **শুধু এই সেট দিয়েই ৪৫টি ল্যাবের ৩৭টি করা যায়।** কিছু ল্যাবে রিলে বা পাম্পের বদলে LED, আর সেন্সরের বদলে পটেনশিওমিটার ব্যবহার করবেন। শুধু আটটি ল্যাবে বাড়তি যন্ত্রাংশ লাগে: 2.3, 2.4, 5.2, 5.3, 8.1, 8.4, 9.1 ও 9.3।
+> **বাংলা:** **সেট ১ (অবশ্যই লাগবে):** দুই USB পোর্টের ESP32-S3 বোর্ড, USB **ডেটা** ক্যাবল, ৮৩০ পয়েন্টের ব্রেডবোর্ড, জাম্পার তার (male-male ও male-female), LED, বোতাম, রেজিস্টর, ১০ কিলোওহম পটেনশিওমিটার, DHT22, ডিজিটাল মাল্টিমিটার। মোট প্রায় ২,৩০০ থেকে ৩,৮৫০ টাকা। দ্বিতীয় একটি ব্রেডবোর্ড থাকলে খুব সুবিধা, কারণ ESP32 বোর্ডটি চওড়া। **শুধু এই সেট দিয়েই ৪৫টি ল্যাবের ৩৭টি করা যায়।** কিছু ল্যাবে রিলে বা পাম্পের বদলে LED, আর সেন্সরের বদলে পটেনশিওমিটার ব্যবহার করবেন। শুধু আটটি ল্যাবে বাড়তি যন্ত্রাংশ লাগে: 2.3, 2.4, 5.2, 5.3, 8.1, 8.4, 9.1 ও 9.3।
 
 ### Set 2: Weeks 2 to 5
 
@@ -140,14 +143,14 @@ Buy only the set for the next weeks. Do not buy everything on the first day. Pri
 |---|---|---|
 | Small screwdrivers | Week 0 | 35 to 570 |
 | Wire cutter with stripper | Week 1 | 260 to 440 |
-| Soldering iron with stand and solder | Week 7 | from 380, a good one about 1,250 |
+| Soldering iron with stand and solder ([how to solder](../reference/soldering.md)) | when a module has loose pins, often in Week 2 to 5 | from 380, a good one about 1,250 |
 | Crimping tool and ferrules, labels, cable ties | Week 10 | ask your shop |
 | Safety shoes, glasses | Week 16 | ask your shop |
 
-**How to buy:** (1) Read the complete name on the page: 3.3 V or 5 V? With antenna? With pins? (2) A buzzer must be the **active** type. A passive one only clicks with our programs. (3) Ask for the relay module: "Does it work with an ESP32?" The signal of the ESP32 is only 3.3 V. (4) Buy cheap parts two times, because one will die. (5) Test everything on the first day, then you can still give it back.
+**How to buy:** (1) Read the complete name on the page: 3.3 V or 5 V? With antenna? With **soldered** pins? (2) A buzzer must be the **active** type. A passive one only clicks with our programs. (3) Ask for the relay module: "Does it work with an ESP32?" The signal of the ESP32 is only 3.3 V. (4) Buy cheap parts two times, because one will die. (5) Test everything on the first day, then you can still give it back.
 
-> **বাংলা:** **হাতের যন্ত্রপাতি:** ছোট স্ক্রু ড্রাইভার, তার কাটা ও ছেলার প্লায়ার্স, সোল্ডারিং আয়রন, পরে ক্রিম্পিং টুল, লেবেল ও কেবল টাই, কারখানার জন্য সেফটি জুতা ও চশমা।
+> **বাংলা:** **হাতের যন্ত্রপাতি:** ছোট স্ক্রু ড্রাইভার, তার কাটা ও ছেলার প্লায়ার্স, সোল্ডারিং আয়রন ([ঝালাই শেখার পাতা](../reference/soldering.md)), পরে ক্রিম্পিং টুল, লেবেল ও কেবল টাই, কারখানার জন্য সেফটি জুতা ও চশমা।
 >
-> **কেনার নিয়ম:** ১) পুরো নাম পড়ুন: ৩.৩ ভোল্ট নাকি ৫ ভোল্ট? অ্যান্টেনা আছে? পিন লাগানো? ২) বাজার (buzzer) অবশ্যই **active** ধরনের কিনুন, passive হলে আমাদের প্রোগ্রামে শুধু টিক শব্দ হবে। ৩) রিলে মডিউল কেনার সময় জিজ্ঞেস করুন, "এটি কি ESP32 এর সাথে চলে?" ESP32 এর সিগন্যাল মাত্র ৩.৩ ভোল্ট। ৪) সস্তা যন্ত্রাংশ দুটি করে কিনুন, একটি নষ্ট হবেই। ৫) প্রথম দিনই সব পরীক্ষা করুন, তাহলে ফেরত দেওয়া যাবে।
+> **কেনার নিয়ম:** ১) পুরো নাম পড়ুন: ৩.৩ ভোল্ট নাকি ৫ ভোল্ট? অ্যান্টেনা আছে? পিন ঝালাই করা? ২) বাজার (buzzer) অবশ্যই **active** ধরনের কিনুন, passive হলে আমাদের প্রোগ্রামে শুধু টিক শব্দ হবে। ৩) রিলে মডিউল কেনার সময় জিজ্ঞেস করুন, "এটি কি ESP32 এর সাথে চলে?" ESP32 এর সিগন্যাল মাত্র ৩.৩ ভোল্ট। ৪) সস্তা যন্ত্রাংশ দুটি করে কিনুন, একটি নষ্ট হবেই। ৫) প্রথম দিনই সব পরীক্ষা করুন, তাহলে ফেরত দেওয়া যাবে।
 
 **Next:** [Week 0: electricity and programming](../week-00-basics/README.md)

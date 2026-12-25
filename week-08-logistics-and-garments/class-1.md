@@ -62,7 +62,7 @@ UHF readers are radio devices. For Bangladesh the list of the organization GS1 s
 
 | Problem | What to do |
 |---|---|
-| `RFID reader not found` | Check SDA (GPIO 10), SCK (12), MOSI (11), MISO (13) and 3.3 V. Many modules come with loose pins: solder them |
+| `RFID reader not found` | Check SDA (GPIO 10), SCK (12), MOSI (11), MISO (13) and 3.3 V. Many modules come with loose pins: [solder them](../reference/soldering.md) |
 | Reads only sometimes | Keep metal away. Metal under the card kills the signal |
 
 > **বাংলা অনুবাদ**

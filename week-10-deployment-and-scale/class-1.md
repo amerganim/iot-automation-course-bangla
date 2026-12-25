@@ -190,7 +190,7 @@ Write the date and the result of every test in a table. This paper is your **tes
 | Loose wires | screw or spring terminals with **ferrules** on the wire ends |
 | Lightning at outside cables | surge protection, good earth |
 
-For 1 to 10 pieces use modules on a DIN rail. For more than about 20 pieces think about your own circuit board (PCB). KiCad is free, and a PCB factory sends you boards for little money.
+For 1 to 10 pieces use modules on a DIN rail. For more than about 20 pieces think about your own circuit board (PCB). KiCad is free, and a PCB factory sends you boards for little money. First read the [hardware guide of Espressif](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html): it tells which pins are not quiet at the start.
 
 > **বাংলা অনুবাদ**
 >
@@ -203,7 +203,7 @@ For 1 to 10 pieces use modules on a DIN rail. For more than about 20 pieces thin
 > - **ঢিলা তার:** তারের মাথায় **ফেরুল** দিয়ে স্ক্রু বা স্প্রিং টার্মিনাল।
 > - **বজ্রপাত:** বাইরের তারে সার্জ প্রোটেকশন ও ভালো আর্থিং।
 >
-> ১ থেকে ১০টি বানাতে DIN রেলে মডিউল ব্যবহার করুন। প্রায় ২০টির বেশি হলে নিজের সার্কিট বোর্ড (PCB) বানানোর কথা ভাবুন। KiCad বিনামূল্যের।
+> ১ থেকে ১০টি বানাতে DIN রেলে মডিউল ব্যবহার করুন। প্রায় ২০টির বেশি হলে নিজের সার্কিট বোর্ড (PCB) বানানোর কথা ভাবুন। KiCad বিনামূল্যের। আগে Espressif এর হার্ডওয়্যার গাইড পড়ুন: চালু হওয়ার সময় কোন পিন শান্ত থাকে না, তা সেখানে লেখা আছে।
 
 ## 5. The box and the panel
 

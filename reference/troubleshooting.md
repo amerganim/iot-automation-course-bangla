@@ -83,17 +83,18 @@ Every system in this course is a chain:
 
 | You see | Reason | Do this |
 |---|---|---|
-| SHT31, MPU6050 or INA219 `not found` | SDA and SCL changed, or no GND | SDA = 8, SCL = 9. Measure 3.3 V at the sensor |
+| SHT31, MPU6050 or INA219 `not found` | SDA and SCL changed, no GND, or loose pins | SDA = 8, SCL = 9. Measure 3.3 V at the sensor. Loose pins: [solder them](soldering.md) |
 | LoRa or RFID `not found` | one of the many wires is wrong, or the pins are not soldered | CS = 10 (the module calls it NSS or SDA), MOSI = 11, SCK = 12, MISO = 13, RST = 14. Only 3.3 V |
 | `No data from the GPS module` | TX and RX changed | GPS TX to GPIO 18, GPS RX to GPIO 17 |
 | GPS finds no satellites | you are inside a house | go outside and wait some minutes |
-| `No answer from the meter` (Lab 9.1) | the 220 V side is off, or TX and RX changed | check the 5 V side. The electrician checks the 220 V side |
+| `No answer from the meter` (Lab 9.1) | the 220 V side is off, or TX and RX changed | measure 5 V at the meter (too low? See the first line of [part 5](#5-relay-pump-and-motor)). The electrician checks the 220 V side |
 | Address `0x45`, not `0x44` | another version of the sensor | change the address in the program |
 | Analog value is always 4095 | more than 3.1 V at the pin | **unplug.** Check the voltage divider and its GND |
 | Analog value is always 0 | no signal, or wrong pin | use GPIO 4 or 5. Measure at the pin |
 | The soil value does not change, or only very slowly | a bad copy of the sensor. There are many | test it in the air and in a glass of water, see [Lab 6.1](../week-06-precision-agriculture/class-1.md). Then take another sensor |
 | The value jumps | noise, long cable | common GND, shorter cable, average of 50 readings, not beside a motor cable |
 | `FAULT: wire is broken` (4–20 mA) | no current | is 24 V at the sensor? Is plus on plus? |
+| The button is always ON, or never ON | you use two legs that are joined inside | use two legs in opposite corners |
 | The button counts 3 times | the contact shakes | 30 ms debounce, see [Lab 1.2](../week-01-iot-foundations/class-1.md) |
 | Temperature is too high by 1 to 3 °C | the board warms the sensor | move the sensor away from the board |
 | `SENSOR FAULT` (Lab 8.2) or DS18B20 shows −127 °C | no contact with the sensor | 4.7 kΩ between data and 3.3 V, check GND |
@@ -101,15 +102,16 @@ Every system in this course is a chain:
 
 > **বাংলা অনুবাদ**
 >
-> - **SHT31, MPU6050 বা INA219 পাওয়া যায় না:** SDA = 8, SCL = 9, GND আছে কি না এবং সেন্সরে ৩.৩ ভোল্ট মাপুন।
+> - **SHT31, MPU6050 বা INA219 পাওয়া যায় না:** SDA = 8, SCL = 9, GND আছে কি না এবং সেন্সরে ৩.৩ ভোল্ট মাপুন। পিন আলাদা থাকলে [ঝালাই করুন](soldering.md)।
 > - **LoRa বা RFID পাওয়া যায় না:** CS = 10 (মডিউলে লেখা থাকে NSS বা SDA), MOSI = 11, SCK = 12, MISO = 13, RST = 14 মেলান। শুধু ৩.৩ ভোল্ট, আর পিন ঝালাই করা কি না দেখুন।
 > - **GPS এর ডেটা নেই:** GPS TX → GPIO 18, GPS RX → GPIO 17। স্যাটেলাইট না পেলে ঘরের বাইরে গিয়ে কয়েক মিনিট অপেক্ষা করুন।
-> - **মিটার উত্তর দেয় না (Lab 9.1):** ৫ ভোল্টের দিক আপনি দেখুন, ২২০ ভোল্টের দিক ইলেকট্রিশিয়ান দেখবেন।
+> - **মিটার উত্তর দেয় না (Lab 9.1):** মিটারে ৫ ভোল্ট আসছে কি না আপনি মাপুন (কম হলে [৫ নম্বর অংশের](#5-relay-pump-and-motor) প্রথম লাইন দেখুন), ২২০ ভোল্টের দিক ইলেকট্রিশিয়ান দেখবেন।
 > - **সবসময় 4095:** পিনে ৩.১ ভোল্টের বেশি। **প্লাগ খুলুন**, ভোল্টেজ ডিভাইডার ও GND দেখুন।
 > - **সবসময় 0:** সিগন্যাল নেই বা ভুল পিন। GPIO 4 বা 5 ব্যবহার করুন।
 > - **মাটির মান বদলায় না, বা খুব ধীরে বদলায়:** সেন্সরটি খারাপ নকল, এমন অনেক আছে। বাতাসে ও এক গ্লাস পানিতে পরীক্ষা করুন ([Lab 6.1](../week-06-precision-agriculture/class-1.md)), তারপর অন্য সেন্সর নিন।
 > - **মান লাফায়:** GND এক করুন, তার ছোট করুন, ৫০ বারের গড় নিন, মোটরের তার থেকে দূরে রাখুন।
 > - **৪–২০ mA তে FAULT:** সেন্সরে ২৪ ভোল্ট আছে? প্লাস ঠিক জায়গায়?
+> - **বোতাম সবসময় চাপা দেখায়, বা কখনো না:** ভিতরে জোড়া দুটি পা ব্যবহার করেছেন। কোনাকুনি দুটি পা ব্যবহার করুন।
 > - **বোতাম ৩ বার গোনে:** ৩০ ms ডিবাউন্স দিন।
 > - **তাপমাত্রা ১ থেকে ৩ ডিগ্রি বেশি:** বোর্ডের গরম লাগছে, সেন্সর দূরে সরান।
 > - **`SENSOR FAULT` (Lab 8.2) বা DS18B20 −১২৭:** সংযোগ নেই, ডেটা ও ৩.৩ ভোল্টের মাঝে ৪.৭ কিলোওহম দিন। **৮৫:** খুব তাড়াতাড়ি পড়েছেন, ০.৭৫ সেকেন্ড অপেক্ষা করুন।
@@ -118,6 +120,7 @@ Every system in this course is a chain:
 
 | You see | Reason | Do this |
 |---|---|---|
+| The relay does nothing, its lamp is dark | no 5 V. On many cheap boards the pin `5V` gives much less from USB | measure at VCC of the module: it must be more than 4.5 V. If not: an own 5 V supply for the module, and join both GNDs. Can you solder? Then close the two pads `IN-OUT` on the board |
 | The relay is ON when it should be OFF | the module turns on with LOW | in the program change the two lines `RELAY_ON` and `RELAY_OFF` (or `PUMP_ON` and `PUMP_OFF`) |
 | The pump starts for a moment after every power cut | OFF is written too late, or before `pinMode` | the first two lines of `setup()`: `pinMode`, then at once `digitalWrite` with OFF. See the [first pattern](README.md#six-program-patterns) |
 | The relay clicks at every start or upload | it is on GPIO 40 (HIGH at every start), or the pin has no fixed voltage until the program runs | use GPIO 41 or 42. It still clicks? Put 10 kΩ from the pin to GND. If your module turns on with LOW: 10 kΩ from the pin to 3.3 V |
@@ -132,6 +135,7 @@ Every system in this course is a chain:
 
 > **বাংলা অনুবাদ**
 >
+> - **রিলে কিছুই করে না, বাতিও জ্বলে না:** ৫ ভোল্ট আসছে না। USB দিয়ে চললে অনেক সস্তা বোর্ডের `5V` পিনে অনেক কম ভোল্টেজ থাকে। মডিউলের VCC তে মাপুন, ৪.৫ ভোল্টের বেশি হতে হবে। না হলে মডিউলকে আলাদা ৫ ভোল্ট সাপ্লাই দিন এবং দুটি GND জুড়ে দিন। ঝালাই জানলে বোর্ডের `IN-OUT` লেখা দুটি প্যাড জুড়ে দিতে পারেন।
 > - **রিলে উল্টো কাজ করে:** মডিউলটি LOW এ চালু হয়। প্রোগ্রামে `RELAY_ON` ও `RELAY_OFF` (বা `PUMP_ON` ও `PUMP_OFF`) এর মান অদলবদল করুন।
 > - **বিদ্যুৎ এলেই পাম্প এক মুহূর্ত চালু হয়:** `setup()` এর প্রথম দুই লাইনে আগে `pinMode`, তারপর সাথে সাথে OFF দিয়ে `digitalWrite` লিখুন।
 > - **প্রতিবার চালু বা আপলোডের সময় রিলে ক্লিক করে:** রিলে GPIO 40 এ আছে (চালু হওয়ার সময় এটি HIGH হয়), অথবা প্রোগ্রাম শুরু না হওয়া পর্যন্ত পিনে নির্দিষ্ট ভোল্টেজ থাকে না। GPIO 41 বা 42 ব্যবহার করুন। তবুও ক্লিক করলে পিন থেকে GND তে ১০ কিলোওহম দিন। মডিউল LOW এ চালু হলে ১০ কিলোওহম দিন পিন থেকে ৩.৩ ভোল্টে।
@@ -224,6 +228,8 @@ ThingSpeak answers `0`? Then it did not save the value. With the free plan wait 
 
 **The value is strange?** 65,535 or 65,534 is often a **negative** number (−1, −2). A very big jump can mean that the two halves of a 32-bit number are in the wrong order. 254 in place of 25.4 only needs ÷ 10.
 
+**Nobody on the cable answers while you upload a program?** The direction pin has no fixed voltage in this time, so your module can block the whole cable. Put 10 kΩ from GPIO 16 to GND. In a factory always do this.
+
 > **বাংলা অনুবাদ**
 >
 > - **0xE2:** উত্তর নেই: পাওয়ার, A ও B উল্টো, ঠিকানা, বড রেট।
@@ -232,6 +238,8 @@ ThingSpeak answers `0`? Then it did not save the value. With the free plan wait 
 > - **0x01:** ফাংশন ০৩ বা ০৪ চেষ্টা করুন। **0x02:** রেজিস্টার নম্বর থেকে ১ বাদ দিন, কিছু ম্যানুয়াল ১ থেকে গোনে। **0x03:** একবারে কম রেজিস্টার পড়ুন।
 >
 > **মান অদ্ভুত?** ৬৫,৫৩৫ বা ৬৫,৫৩৪ প্রায়ই **ঋণাত্মক** সংখ্যা (−১, −২)। হঠাৎ অনেক বড় মান মানে ৩২-বিট সংখ্যার দুই অর্ধেক উল্টো ক্রমে থাকতে পারে। ২৫.৪ এর জায়গায় ২৫৪ হলে শুধু ১০ দিয়ে ভাগ করুন।
+>
+> **আপলোডের সময় ক্যাবলের কেউ উত্তর দেয় না?** তখন দিক বদলানোর পিনে নির্দিষ্ট ভোল্টেজ থাকে না, তাই আপনার মডিউল পুরো ক্যাবল আটকে রাখতে পারে। GPIO 16 থেকে GND তে ১০ কিলোওহম দিন। কারখানায় এটি সবসময় করবেন।
 
 ## 10. Server and dashboard
 

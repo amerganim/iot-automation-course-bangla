@@ -2,7 +2,7 @@
 
 [Reference](README.md) · [Course home](../README.md)
 
-All 162 important words of the course. Learn 5 per day: read the word, cover the meaning, say it aloud.
+All 164 important words of the course. Learn 5 per day: read the word, cover the meaning, say it aloud.
 
 > **বাংলা:** কোর্সের সব গুরুত্বপূর্ণ শব্দ। দিনে ৫টি শিখুন: শব্দটি পড়ুন, অর্থ ঢেকে রাখুন, জোরে বলুন।
 
@@ -38,6 +38,7 @@ All 162 important words of the course. Learn 5 per day: read the word, cover the
 | Bias | পক্ষপাত | The AI is worse for some people or things | [Week 11](../week-11-ethics-and-sustainability/README.md) |
 | BIN | ভ্যাট নিবন্ধন নম্বর | The VAT number of a business | [Business](../business/README.md) |
 | Bottleneck | বটলনেক | The slowest step. It decides the speed of all | [Week 8](../week-08-logistics-and-garments/README.md) |
+| Breadboard | ব্রেডবোর্ড | Joins parts without soldering | [Week 0](../week-00-basics/README.md) |
 | Broker | ব্রোকার | The post office of MQTT | [Week 1](../week-01-iot-foundations/README.md) |
 | Bundle | বান্ডেল | A pack of cut fabric parts, sewn together | [Week 8](../week-08-logistics-and-garments/README.md) |
 | Bus | বাস | One cable that many devices share | [Week 2](../week-02-wireless-and-networks/README.md) |
@@ -238,6 +239,7 @@ All 162 important words of the course. Learn 5 per day: read the word, cover the
 | SLA | এসএলএ | A written promise: how fast you help | [Week 10](../week-10-deployment-and-scale/README.md) |
 | SMV | এসএমভি | Standard minutes to make one piece | [Week 8](../week-08-logistics-and-garments/README.md) |
 | Soil moisture | মাটির আর্দ্রতা | Water in the soil | [Week 6](../week-06-precision-agriculture/README.md) |
+| Solder | ঝালাই করা | Join metal parts with melted metal | [Soldering](soldering.md) |
 | Sustainability | টেকসই ব্যবস্থা | Using things so that our children also have them | [Week 11](../week-11-ethics-and-sustainability/README.md) |
 
 ## T

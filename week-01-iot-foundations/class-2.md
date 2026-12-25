@@ -46,13 +46,15 @@ Choose A **or** B.
 
 ![Wiring for DHT22](images/dht22.svg)
 
+**Read the letters on your module.** The order of the three pins is not the same in every shop. If plus and minus are changed, the sensor gets hot and dies. Your DHT22 has four legs and no small board? Look at the side with the small openings. From left to right: 3V3, DATA, empty, GND. And put 10 kΩ between 3V3 and DATA.
+
 To install a library: open **Tools > Manage Libraries**. Write the name. Press **Install**. If the IDE asks about other libraries, press **Install all**.
 
 **You should see:** `Temperature: 28.4 C   Humidity: 65.2 %`
 
 | Problem | What to check |
 |---|---|
-| `Nothing found` (SHT31) | SDA and SCL are in the wrong place, or GND is missing |
+| `Nothing found` (SHT31) | SDA and SCL are in the wrong place, or GND is missing. Loose pins? [Solder them](../reference/soldering.md) first |
 | Address `0x45`, not `0x44` | Change `0x44` to `0x45` in the program |
 | `Reading failed` (DHT22) | Check the DATA wire. Wait 2 seconds between readings |
 
@@ -60,9 +62,11 @@ To install a library: open **Tools > Manage Libraries**. Write the name. Press *
 >
 > A অথবা B যেকোনো একটি করুন। SHT31 বেশি নির্ভুল, DHT22 সস্তা ও সহজে পাওয়া যায়।
 >
+> **মডিউলের গায়ের লেখা পড়ুন।** তিনটি পিনের ক্রম সব দোকানে এক নয়। প্লাস ও মাইনাস উল্টে গেলে সেন্সর গরম হয়ে নষ্ট হয়। ছোট বোর্ড ছাড়া চার পায়ের DHT22 হলে ছোট ছোট খোপওয়ালা দিকটি সামনে রাখুন। বাম থেকে ডানে: 3V3, DATA, খালি, GND। আর 3V3 ও DATA এর মাঝে ১০ কিলোওহম দিন।
+>
 > লাইব্রেরি ইনস্টল করতে **Tools > Manage Libraries** খুলুন, নাম লিখুন, **Install** চাপুন। অন্য লাইব্রেরির কথা জিজ্ঞেস করলে **Install all** চাপুন।
 >
-> **সমস্যা হলে:** SHT31 না পেলে SDA, SCL ও GND তার দেখুন। ঠিকানা `0x45` হলে কোডে `0x44` বদলে দিন। DHT22 না পড়লে DATA তার দেখুন এবং প্রতি ২ সেকেন্ডে একবার পড়ুন।
+> **সমস্যা হলে:** SHT31 না পেলে SDA, SCL ও GND তার দেখুন। পিন আলাদা থাকলে আগে [ঝালাই করুন](../reference/soldering.md)। ঠিকানা `0x45` হলে কোডে `0x44` বদলে দিন। DHT22 না পড়লে DATA তার দেখুন এবং প্রতি ২ সেকেন্ডে একবার পড়ুন।
 
 ## 2. Request and response: HTTP
 
