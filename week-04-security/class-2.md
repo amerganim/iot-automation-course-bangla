@@ -163,13 +163,13 @@ In many offices the printer, the guests' phones and the PLC are in one network. 
 flowchart TD
     M[Machine network<br>PLC, sensors] --> F{Firewall}
     O[Office network] --> F
-    G[Guest Wi-Fi] --> I[Internet]
     F --> S[IoT server]
-    F --> I
+    F --> I[Internet]
 ```
 
 - Machines get their own network. This is called a **zone** or VLAN.
 - A firewall stands between the zones. It opens only the needed ports.
+- Guests get an extra Wi-Fi. It goes only to the internet, never to the machines.
 - Devices talk **out** to the server. Nobody from the internet talks **in** to a machine.
 - Engineers connect from outside only with a **VPN**.
 
@@ -181,6 +181,7 @@ The international standard for this is **IEC 62443**. You do not need all of it 
 >
 > - মেশিনের জন্য আলাদা নেটওয়ার্ক রাখুন। একে **জোন** বা VLAN বলে।
 > - জোনগুলোর মাঝে ফায়ারওয়াল থাকবে, যা শুধু দরকারি পোর্ট খুলবে।
+> - অতিথিদের জন্য আলাদা Wi-Fi থাকবে। সেটি শুধু ইন্টারনেটে যাবে, কখনো মেশিনে নয়।
 > - ডিভাইস নিজে **বাইরের** সার্ভারের সাথে কথা বলবে। ইন্টারনেট থেকে কেউ মেশিনের **ভিতরে** ঢুকবে না।
 > - ইঞ্জিনিয়াররা বাইরে থেকে শুধু **VPN** দিয়ে যুক্ত হবেন।
 >
