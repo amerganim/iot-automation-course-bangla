@@ -26,36 +26,126 @@
 3. Open **Tools > Board > Boards Manager**. Search `esp32`. Install **esp32 by Espressif Systems** (3.3.13 or newer).
 4. No port in the list? Install the driver for the USB chip on your board (often CH343 or CP210x).
 
-Later you also need Python, Git, Docker Desktop (Week 3) and an MQTT app on your phone. All have a free version for learning.
+> **বাংলা অনুবাদ**
+>
+> ১. Arduino IDE 2 ইনস্টল করুন।  
+> ২. **File > Preferences** এ গিয়ে উপরের লিংকটি বসান।  
+> ৩. **Boards Manager** এ `esp32` লিখে খুঁজে **esp32 by Espressif Systems** ইনস্টল করুন।  
+> ৪. পোর্ট না দেখালে বোর্ডের USB চিপের ড্রাইভার (সাধারণত CH343 বা CP210x) ইনস্টল করুন।
+
+**You need only this for the first week.** Install the other programs when their week comes:
+
+| Program | What you do with it | From week | Cost |
+|---|---|---|---|
+| [Arduino IDE 2](https://www.arduino.cc/en/software) | write programs and send them to the board | 0 | free |
+| [Wokwi](https://wokwi.com) | try a circuit in the browser, without parts | 0 | free |
+| [MQTTX](https://mqttx.app) (PC) or an MQTT app (phone) | see and send MQTT messages | 1 | free |
+| [Python](https://www.python.org/downloads/) | run the tools of this course, make reports | 2 | free |
+| [Docker Desktop](https://www.docker.com/products/docker-desktop/) | run your own server | 3 | free for learning and small companies |
+| [Edge Impulse](https://edgeimpulse.com) | bigger AI models | 5 | free plan |
+| [CODESYS](https://www.codesys.com) or [OpenPLC](https://autonomylogic.com) | practice PLC programs without a PLC | 7 | free |
+| [Git](https://git-scm.com) and a GitHub account | keep and show your work | 13, better earlier | free |
+| [KiCad](https://www.kicad.org) | draw circuits and circuit boards | after the course | free |
+
+**Your PC:** Windows, Mac or Linux with 8 GB memory. For the server of Week 3 better 16 GB.
 
 > **বাংলা অনুবাদ**
 >
-> ১. Arduino IDE 2 ইনস্টল করুন। ২. **File > Preferences** এ গিয়ে উপরের লিংকটি বসান। ৩. **Boards Manager** এ `esp32` লিখে খুঁজে **esp32 by Espressif Systems** ইনস্টল করুন। ৪. পোর্ট না দেখালে বোর্ডের USB চিপের ড্রাইভার (সাধারণত CH343 বা CP210x) ইনস্টল করুন।
+> **প্রথম সপ্তাহে শুধু Arduino IDE লাগবে।** বাকিগুলো তাদের সপ্তাহ এলে ইনস্টল করুন:
+> - **Wokwi:** যন্ত্রাংশ ছাড়াই ব্রাউজারে সার্কিট পরীক্ষা।
+> - **MQTTX বা ফোনের MQTT অ্যাপ (Week 1):** মেসেজ দেখা ও পাঠানো।
+> - **Python (Week 2):** কোর্সের টুল চালানো ও রিপোর্ট বানানো।
+> - **Docker Desktop (Week 3):** নিজের সার্ভার চালানো।
+> - **Edge Impulse (Week 5):** বড় AI মডেল।
+> - **CODESYS বা OpenPLC (Week 7):** PLC ছাড়াই PLC প্রোগ্রাম অনুশীলন।
+> - **Git ও GitHub:** নিজের কাজ রাখা ও দেখানো।
+> - **KiCad:** সার্কিট ও সার্কিট বোর্ড আঁকা।
 >
-> পরে Python, Git, Docker Desktop (Week 3) এবং ফোনে একটি MQTT অ্যাপ লাগবে।
+> সবগুলোরই শেখার জন্য বিনামূল্যের ভার্সন আছে। পিসিতে ৮ GB মেমরি দরকার, সার্ভারের জন্য ১৬ GB হলে ভালো।
 
 ## Equipment
 
-Prices are from shop pages in Bangladesh in December 2026. Check again before you buy.
+Buy only the set for the next weeks. Do not buy everything on the first day. Prices are from shop pages in Bangladesh in December 2026. They change often, so compare two or three shops.
 
-| Part | When | About (BDT) |
+> **বাংলা:** শুধু সামনের সপ্তাহগুলোর সেট কিনুন, একদিনে সব নয়। দামগুলো ডিসেম্বর ২০২৬ এর দোকানের পাতা থেকে নেওয়া। দাম প্রায়ই বদলায়, তাই দুই-তিনটি দোকান মিলিয়ে দেখুন।
+
+### Set 1: Weeks 0 and 1 (you need this)
+
+| Part | Pieces | About (BDT) |
 |---|---|---|
-| ESP32-S3 board (N16R8, two USB ports) | Week 0 | 950 to 1,490 |
-| Breadboard, jumper wires, LEDs, resistors, buttons, USB data cable, multimeter | Week 0 | ask your shop |
-| DHT22 temperature and humidity sensor | Week 1 | 250 to 330 |
-| RS-485 module for 3.3 V | Week 2 | 450 to 700 |
-| Second ESP32-S3 board (only for Labs 2.3 and 2.4) | Week 2 | 950 to 1,490 |
-| LoRa SX1278 (Ra-02), two pieces | Week 2 | 730 to 1,290 each |
-| Relay module 5 V | Week 3 | 55 to 120 |
-| MPU6050 vibration sensor | Week 5 | 200 to 375 |
-| Capacitive soil sensor | Week 6 | 270 to 430 |
-| Float switch and flow meter YF-S201 | Weeks 6 and 12 | 110 to 150 and 350 to 500 |
-| RC522 RFID reader | Week 8 | 180 to 215 |
-| NEO-6M GPS | Week 8 | 400 to 590 |
-| PZEM-004T energy meter | Week 9 | about 1,750 |
+| ESP32-S3 board with two USB ports and 8 MB flash or more (for example N16R8) | 1 | 940 to 1,760 |
+| USB **data** cable for this board | 1 | 160 |
+| Breadboard with 830 points | 1 | 140 |
+| Jumper wires, one set | 1 | 140 to 185 |
+| LEDs, push buttons, resistors (220 Ω, 10 kΩ, 27 kΩ, 120 Ω 1%) | 3 to 5 of each | about 100 to 150 |
+| Potentiometer 10 kΩ | 1 | 20 to 45 |
+| DHT22 temperature and humidity sensor | 1 | 160 to 330 |
+| Digital multimeter | 1 | 640 to 1,080 |
+| **Sum** | | **about 2,300 to 3,850** |
 
-Buy only the parts for the next two weeks. Do not buy everything on the first day.
+**With Set 1 alone you can do about 35 of the 45 labs.** The page of every week tells you what to use in place of a missing part.
 
-> **বাংলা অনুবাদ**
+> **বাংলা:** **সেট ১ (অবশ্যই লাগবে):** দুই USB পোর্টের ESP32-S3 বোর্ড, USB **ডেটা** ক্যাবল, ৮৩০ পয়েন্টের ব্রেডবোর্ড, জাম্পার তার, LED, বোতাম, রেজিস্টর, ১০ কিলোওহম পটেনশিওমিটার, DHT22, ডিজিটাল মাল্টিমিটার। মোট প্রায় ২,৩০০ থেকে ৩,৮৫০ টাকা। **শুধু এই সেট দিয়েই ৪৫টি ল্যাবের প্রায় ৩৫টি করা যায়।** যন্ত্রাংশ না থাকলে তার বদলে কী ব্যবহার করবেন, প্রতিটি সপ্তাহের পাতায় লেখা আছে।
+
+### Set 2: Weeks 2 to 5
+
+| Part | Pieces | About (BDT) |
+|---|---|---|
+| RS-485 module for 3.3 V | 1 | 450 to 700 |
+| Relay module 5 V | 1 | 55 to 120 |
+| Buzzer | 1 | 10 to 15 |
+| MPU6050 vibration sensor | 1 | 200 to 375 |
+| Small 5 V fan (USB) | 1 | ask your shop |
+| **Sum** | | **about 700 to 1,200 and the fan** |
+| Only for Lab 2.3: a second ESP32 board | 1 | 940 to 1,760 |
+| Only for Lab 2.4: LoRa SX1278 (Ra-02) with antenna | 2 | 730 to 1,290 each |
+
+> **বাংলা:** **সেট ২:** RS-485 মডিউল (৩.৩ ভোল্ট), রিলে মডিউল, বাজার, MPU6050 ও ছোট USB ফ্যান, প্রায় ৭০০ থেকে ১,২০০ টাকা ও ফ্যানের দাম। দ্বিতীয় ESP32 শুধু Lab 2.3 এ, আর দুটি LoRa মডিউল শুধু Lab 2.4 এ লাগে। এগুলো না কিনলেও কোর্স শেষ করা যায়।
+
+### Set 3: Weeks 6 to 9
+
+| Part | Pieces | About (BDT) |
+|---|---|---|
+| Capacitive soil sensor | 1 | 270 to 430 |
+| Small water pump, 3 to 6 V | 1 | 120 to 250 |
+| Float switch | 1 | 110 to 150 |
+| RC522 RFID reader with cards | 1 | 180 to 215 |
+| DS18B20 temperature sensor and resistor 4.7 kΩ | 1 | 105 to 220 |
+| NEO-6M GPS module | 1 | 400 to 590 |
+| INA219 current sensor | 1 | 160 |
+| PZEM-004T v3 energy meter with clamp | 1 | about 1,750 |
+| **Sum** | | **about 3,100 to 3,800** |
+| For the final project "irrigation": flow meter YF-S201 | 1 | 350 to 500 |
+| Only for real pH measurements: pH sensor with module | 1 | about 2,650 |
+
+> **বাংলা:** **সেট ৩:** মাটির সেন্সর, ছোট পাম্প, ফ্লোট সুইচ, RC522, DS18B20, GPS, INA219 ও PZEM-004T এনার্জি মিটার, মোট প্রায় ৩,১০০ থেকে ৩,৮০০ টাকা। সবগুলো একসাথে কিনবেন না: যে বিষয়ে কাজ করতে চান (খামার, কারখানা, গাড়ি বা বিদ্যুৎ) সেটির যন্ত্রাংশ আগে কিনুন।
+
+### Set 4: for people who want to work in factories
+
+| Part | About (BDT) |
+|---|---|
+| 24 V DC power supply, 1 to 2 A, closed type | 985 to 1,380 |
+| Inductive proximity sensor for 24 V | 620 |
+| Optocoupler module (or optocoupler and resistors), 24 V relay | 30 to 50 each for single parts |
+| USB to RS-485 converter for your PC | up to 1,850 |
+| Later: a small used PLC | 8,000 to 24,500 for a new Delta PLC. Used is cheaper |
+
+> **বাংলা:** **সেট ৪ (কারখানায় কাজ করতে চাইলে):** ২৪ ভোল্টের বন্ধ ধরনের পাওয়ার সাপ্লাই, ইন্ডাক্টিভ সেন্সর, অপটোকাপলার, ২৪ ভোল্ট রিলে, পিসির জন্য USB থেকে RS-485 কনভার্টার। পরে একটি ছোট পুরনো PLC।
+
+### Tools for your hands
+
+| Tool | When | About (BDT) |
+|---|---|---|
+| Small screwdrivers | Week 0 | 35 to 570 |
+| Wire cutter with stripper | Week 1 | 260 to 440 |
+| Soldering iron with stand and solder | Week 7 | from 380, a good one about 1,250 |
+| Crimping tool and ferrules, labels, cable ties | Week 10 | ask your shop |
+| Safety shoes, glasses | Week 16 | ask your shop |
+
+**How to buy:** (1) Read the complete name on the page: 3.3 V or 5 V? With antenna? With pins? (2) Buy cheap parts two times, because one will die. (3) Test everything on the first day, then you can still give it back.
+
+> **বাংলা:** **হাতের যন্ত্রপাতি:** ছোট স্ক্রু ড্রাইভার, তার কাটা ও ছেলার প্লায়ার্স, সোল্ডারিং আয়রন, পরে ক্রিম্পিং টুল, লেবেল ও কেবল টাই, কারখানার জন্য সেফটি জুতা ও চশমা।
 >
-> দামগুলো ডিসেম্বর ২০২৬ এর অনলাইন দোকানের পাতা থেকে নেওয়া। কেনার আগে আবার দেখে নিন। একদিনে সব কিনবেন না। শুধু সামনের দুই সপ্তাহের জিনিস কিনুন।
+> **কেনার নিয়ম:** ১) পুরো নাম পড়ুন: ৩.৩ ভোল্ট নাকি ৫ ভোল্ট? অ্যান্টেনা আছে? পিন লাগানো? ২) সস্তা যন্ত্রাংশ দুটি করে কিনুন, একটি নষ্ট হবেই। ৩) প্রথম দিনই সব পরীক্ষা করুন, তাহলে ফেরত দেওয়া যাবে।
+
+**Next:** [Week 0: electricity and programming](../week-00-basics/README.md)

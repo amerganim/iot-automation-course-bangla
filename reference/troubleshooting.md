@@ -1,0 +1,272 @@
+# It does not work! Find the mistake step by step
+
+[Reference](README.md) · [Course home](../README.md) · [Server problems](../server/README.md#problems-and-answers)
+
+Everybody has problems, also after 20 years. A professional is not a person without mistakes. A professional finds mistakes **with a method**.
+
+> **বাংলা:** সমস্যা সবারই হয়, ২০ বছরের অভিজ্ঞতার পরেও। পেশাদার মানে ভুলহীন মানুষ নয়। পেশাদার ভুল খুঁজে বের করেন **নিয়ম মেনে**।
+
+**Go to:** [The method](#1-the-method) · [Upload](#2-arduino-ide-and-upload) · [Board](#3-the-board) · [Sensors](#4-sensors-and-signals) · [Relay and pump](#5-relay-pump-and-motor) · [Wi-Fi](#6-wi-fi) · [MQTT](#7-mqtt) · [HTTP](#8-http) · [Modbus](#9-modbus) · [Server](#10-server-and-dashboard) · [Ask for help](#11-ask-for-help-in-the-right-way)
+
+## 1. The method
+
+```mermaid
+flowchart LR
+    A[Power] --> B[Sensor]
+    B --> C[Board]
+    C --> D[Network]
+    D --> E[Broker]
+    E --> F[Database]
+    F --> G[Dashboard]
+```
+
+1. **Read the message.** The first error is the important one.
+2. **Ask: what did I change last?** Go back one step. Does it work again?
+3. **Measure the power first.** About half of all problems are a loose wire, a weak supply or a missing GND.
+4. **Cut the chain in the middle.** Dashboard is empty? Look at the middle first: does the message arrive in MQTTX? Yes: the mistake is on the right side. No: it is on the left side.
+5. **Change only one thing, then test.** With three changes at once you learn nothing.
+6. **Use a good part for comparison.** Another cable, another sensor, the example program of the lab.
+7. **Write it down.** The same mistake comes back in six months.
+
+> **বাংলা অনুবাদ**
+>
+> ১. **মেসেজটি পড়ুন।** প্রথম ভুলটিই আসল।  
+> ২. **শেষে কী বদলেছি?** এক ধাপ পেছনে যান। আবার কাজ করছে?  
+> ৩. **আগে পাওয়ার মাপুন।** প্রায় অর্ধেক সমস্যা হলো ঢিলা তার, দুর্বল সাপ্লাই বা GND না থাকা।  
+> ৪. **শিকলটি মাঝখানে ভাগ করুন।** ড্যাশবোর্ড খালি? আগে মাঝখানে দেখুন: MQTTX এ মেসেজ আসে? এলে ভুল ডান দিকে, না এলে বাম দিকে।  
+> ৫. **একবারে একটি জিনিস বদলে পরীক্ষা করুন।** তিনটি একসাথে বদলালে কিছুই শেখা যায় না।  
+> ৬. **ভালো একটি অংশ দিয়ে মেলান:** অন্য ক্যাবল, অন্য সেন্সর, ল্যাবের উদাহরণ প্রোগ্রাম।  
+> ৭. **লিখে রাখুন।** ছয় মাস পরে একই ভুল আবার আসবে।
+
+## 2. Arduino IDE and upload
+
+| You see | Reason | Do this |
+|---|---|---|
+| No port in the list | charging cable, or no driver | use a **data** cable. Install the driver (CH343 or CP210x) |
+| `Failed to connect to ESP32-S3` | the board is not in upload mode | hold BOOT, press RST one time, release BOOT, upload again |
+| `Access is denied` or `port is busy` | another program uses the port | close the other Serial Monitor and the Modbus simulator |
+| `PubSubClient.h: No such file or directory` | the library is missing | **Tools > Manage Libraries**, install the name from the lab |
+| `secrets.h: No such file or directory` | you have only the example file | copy `secrets.example.h`, name the copy `secrets.h`, write your values |
+| `... was not declared in this scope` | wrong spelling or wrong capital letter | compare letter by letter |
+| `Sketch too big` | the program place is too small | **Tools > Partition Scheme**, choose one with **3MB APP** |
+| Upload OK, but the Serial Monitor is empty | wrong port or wrong setting | cable in the **COM** port: set **USB CDC On Boot > Disabled**. Cable in the **USB** port: **Enabled** |
+| Strange characters like `⸮⸮` | wrong speed | set the Serial Monitor to **115200** |
+
+> **বাংলা অনুবাদ**
+>
+> - **পোর্ট নেই:** চার্জিং ক্যাবল নয়, **ডেটা** ক্যাবল নিন, ড্রাইভার ইনস্টল করুন।
+> - **Failed to connect:** BOOT চেপে ধরুন, RST একবার চাপুন, BOOT ছাড়ুন, আবার আপলোড।
+> - **পোর্ট ব্যস্ত:** অন্য Serial Monitor বা সিমুলেটর বন্ধ করুন।
+> - **No such file (লাইব্রেরি):** Manage Libraries থেকে ইনস্টল করুন। **secrets.h নেই:** `secrets.example.h` কপি করে নাম দিন `secrets.h`, নিজের তথ্য লিখুন।
+> - **not declared:** বানান বা বড়-ছোট হাতের অক্ষর ভুল।
+> - **Sketch too big:** Partition Scheme এ **3MB APP** আছে এমন একটি বাছুন।
+> - **Serial Monitor খালি:** COM পোর্টে ক্যাবল হলে USB CDC On Boot **Disabled**, USB পোর্টে হলে **Enabled**।
+> - **অদ্ভুত অক্ষর:** গতি **115200** করুন।
+
+## 3. The board
+
+| You see | Reason | Do this |
+|---|---|---|
+| Restarts again and again, `Brownout detector` | the voltage falls | shorter and thicker USB cable, 5 V supply with 2 A, own supply for pump and relay |
+| Restarts, `Guru Meditation Error` | a mistake in the program | look at your last change. Often a list with too few places, or a text that is not there |
+| Restarts every few seconds, `watchdog` | a loop that never ends | no long `while` and no long `delay` in `loop()` |
+| The board gets hot | short circuit | **unplug at once.** Then search for the wrong wire |
+| It does not start when a sensor is connected | the wire is on a start pin | do not use GPIO 0, 3, 45, 46 |
+| It works on the PC, but not with the charger | weak charger or bad cable | measure 5 V at the board while it works |
+
+> **বাংলা অনুবাদ**
+>
+> - **Brownout:** ভোল্টেজ পড়ে যায়। ছোট ও মোটা ক্যাবল, ৫ ভোল্ট ২ অ্যাম্পিয়ার সাপ্লাই, পাম্প ও রিলের আলাদা সাপ্লাই দিন।
+> - **Guru Meditation Error:** প্রোগ্রামের ভুল। শেষ পরিবর্তনটি দেখুন।
+> - **watchdog:** কোনো লুপ শেষ হচ্ছে না। `loop()` এ লম্বা `while` বা `delay` রাখবেন না।
+> - **বোর্ড গরম:** শর্ট সার্কিট। **সাথে সাথে প্লাগ খুলুন**, তারপর ভুল তার খুঁজুন।
+> - **সেন্সর লাগালে চালু হয় না:** GPIO 0, 3, 45, 46 ব্যবহার করবেন না।
+> - **পিসিতে চলে, চার্জারে চলে না:** চার্জার দুর্বল বা ক্যাবল খারাপ। চলার সময় বোর্ডে ৫ ভোল্ট মাপুন।
+
+## 4. Sensors and signals
+
+| You see | Reason | Do this |
+|---|---|---|
+| `not found. Check the wires.` | SDA and SCL changed, or no GND | SDA = 8, SCL = 9. Measure 3.3 V at the sensor |
+| Address `0x45`, not `0x44` | another version of the sensor | change the address in the program |
+| Analog value is always 4095 | more than 3.1 V at the pin | **unplug.** Check the voltage divider and its GND |
+| Analog value is always 0 | no signal, or wrong pin | use GPIO 4 or 5. Measure at the pin |
+| The value jumps | noise, long cable | common GND, shorter cable, average of 50 readings, not beside a motor cable |
+| `FAULT: wire is broken` (4–20 mA) | no current | is 24 V at the sensor? Is plus on plus? |
+| The button counts 3 times | the contact shakes | 30 ms debounce, see [Lab 1.2](../week-01-iot-foundations/class-1.md) |
+| Temperature is too high by 1 to 3 °C | the board warms the sensor | move the sensor away from the board |
+| DS18B20 shows −127 °C | no contact with the sensor | 4.7 kΩ between data and 3.3 V, check GND |
+| DS18B20 shows 85 °C | you read too early | wait for the measurement (0.75 s) |
+
+> **বাংলা অনুবাদ**
+>
+> - **not found:** SDA = 8, SCL = 9, GND আছে কি না এবং সেন্সরে ৩.৩ ভোল্ট মাপুন।
+> - **সবসময় 4095:** পিনে ৩.১ ভোল্টের বেশি। **প্লাগ খুলুন**, ভোল্টেজ ডিভাইডার ও GND দেখুন।
+> - **সবসময় 0:** সিগন্যাল নেই বা ভুল পিন। GPIO 4 বা 5 ব্যবহার করুন।
+> - **মান লাফায়:** GND এক করুন, তার ছোট করুন, ৫০ বারের গড় নিন, মোটরের তার থেকে দূরে রাখুন।
+> - **৪–২০ mA তে FAULT:** সেন্সরে ২৪ ভোল্ট আছে? প্লাস ঠিক জায়গায়?
+> - **বোতাম ৩ বার গোনে:** ৩০ ms ডিবাউন্স দিন।
+> - **তাপমাত্রা ১ থেকে ৩ ডিগ্রি বেশি:** বোর্ডের গরম লাগছে, সেন্সর দূরে সরান।
+> - **DS18B20 −১২৭:** সংযোগ নেই, ডেটা ও ৩.৩ ভোল্টের মাঝে ৪.৭ কিলোওহম দিন। **৮৫:** খুব তাড়াতাড়ি পড়েছেন, ০.৭৫ সেকেন্ড অপেক্ষা করুন।
+
+## 5. Relay, pump and motor
+
+| You see | Reason | Do this |
+|---|---|---|
+| The relay is ON when it should be OFF | the module switches with LOW | change ON and OFF in the program (`LOW` = ON) |
+| It clicks, but the pump does not run | the wire is on NC, or no pump supply | use COM and **NO**. Measure 12 V at the pump |
+| The board restarts when the pump starts | the pump pulls the voltage down | own supply for the pump, diode at the pump, no common thin wires |
+| The relay stays ON for ever | the contact is welded, the load is too big | new relay. For a bigger load use a contactor |
+| A fan runs backwards | plus and minus changed (DC) | change the two wires. For a 3-phase motor: electrician |
+
+**Relay contact with 220 V? Do not search for the mistake yourself.** Switch off, lock, and call the electrician.
+
+> **বাংলা অনুবাদ**
+>
+> - **রিলে উল্টো কাজ করে:** মডিউলটি LOW এ চালু হয়। প্রোগ্রামে ON ও OFF বদলে দিন।
+> - **ক্লিক করে, পাম্প চলে না:** COM ও **NO** ব্যবহার করুন, পাম্পে ১২ ভোল্ট মাপুন।
+> - **পাম্প চালু হলে বোর্ড রিস্টার্ট:** পাম্পের আলাদা সাপ্লাই ও ডায়োড দিন।
+> - **রিলে আর বন্ধ হয় না:** কন্টাক্ট জোড়া লেগে গেছে, লোড বেশি ছিল। নতুন রিলে, বড় লোডে কন্টাক্টর।
+> - **ফ্যান উল্টো ঘোরে:** DC হলে দুই তার বদলান। ৩-ফেজ মোটর হলে ইলেকট্রিশিয়ান।
+>
+> **রিলেতে ২২০ ভোল্ট? নিজে ভুল খুঁজবেন না।** বন্ধ করে লক করুন এবং ইলেকট্রিশিয়ান ডাকুন।
+
+## 6. Wi-Fi
+
+| You see | Reason | Do this |
+|---|---|---|
+| Only dots `.....`, for ever | wrong name or password | capital letters count. No space at the end |
+| Your network is not in the scan (Lab 2.1) | it is a 5 GHz network | the ESP32-S3 can only use **2.4 GHz**. Switch it on in the router |
+| Connected at the table, not in the hall | weak signal | under −80 dBm is too weak. Move the router or the antenna |
+| Connected, but no internet | login page of a hotel or office | such networks do not work for devices. Ask the IT person for an own network |
+| Lost every night | the router restarts, or the power is off | normal. The program must repair it alone, see [Lab 2.2](../week-02-wireless-and-networks/class-1.md) |
+
+> **বাংলা অনুবাদ**
+>
+> - **শুধু বিন্দু আসে:** নাম বা পাসওয়ার্ড ভুল। বড়-ছোট হাতের অক্ষর আলাদা, শেষে ফাঁকা জায়গা নয়।
+> - **স্ক্যানে নেটওয়ার্ক নেই:** সেটি ৫ GHz। ESP32-S3 শুধু **২.৪ GHz** পারে, রাউটারে চালু করুন।
+> - **টেবিলে চলে, হলে চলে না:** −৮০ dBm এর নিচে খুব দুর্বল। রাউটার বা অ্যান্টেনা সরান।
+> - **যুক্ত, কিন্তু ইন্টারনেট নেই:** হোটেল বা অফিসের লগইন পাতা। IT এর লোকের কাছে আলাদা নেটওয়ার্ক চান।
+> - **প্রতি রাতে কেটে যায়:** স্বাভাবিক। প্রোগ্রামকে নিজেই ঠিক করতে হবে (Lab 2.2)।
+
+## 7. MQTT
+
+The number in `failed, code ...` tells you the reason:
+
+| Code | Meaning | Do this |
+|---|---|---|
+| −4 (Lab 3.1) | no answer in time | is the server running? Same network? |
+| −2 | cannot reach the server | write the IP address of the PC, not `localhost`. Allow port 1883 in the [firewall](../server/README.md#step-6-connect-your-esp32) |
+| −3 or −1, again and again | the connection breaks | **two devices with the same name** throw each other out. Give every device its own name |
+| 4 or 5 | user name or password is wrong | compare `secrets.h` with `settings.env` |
+
+| You see | Reason | Do this |
+|---|---|---|
+| `NOT sent:` | the message is bigger than the buffer, or the connection is gone | `mqtt.setBufferSize(512)` or more |
+| Connected, but no message in MQTTX | another topic | listen to `iot/#`. Compare every letter |
+| The order does nothing | it is not good JSON | write `{"relay1": 1}` with straight quotes `"` |
+| An old order comes again after a restart | it was sent as **retained** | send orders without "Retain". Delete it with an empty retained message |
+| TLS fails, `certificate` in the text | wrong time or wrong certificate | first get the time from the internet (NTP), then connect |
+
+> **বাংলা অনুবাদ**
+>
+> **`failed, code` এর সংখ্যাই কারণ বলে দেয়:**
+> - **−4:** সময়মতো উত্তর নেই। সার্ভার চলছে? একই নেটওয়ার্ক?
+> - **−2:** সার্ভারে পৌঁছানো যায় না। `localhost` নয়, পিসির IP ঠিকানা লিখুন। ফায়ারওয়ালে ১৮৮৩ পোর্ট খুলুন।
+> - **−৩ বা −১ বারবার:** একই নামের **দুটি ডিভাইস** একে অন্যকে বের করে দেয়। প্রতিটির আলাদা নাম দিন।
+> - **৪ বা ৫:** ইউজার বা পাসওয়ার্ড ভুল। `secrets.h` ও `settings.env` মেলান।
+>
+> **অন্য সমস্যা:** `NOT sent` হলে বাফার বাড়ান। MQTTX এ কিছু না এলে `iot/#` শুনুন। নির্দেশে কাজ না হলে JSON ঠিক আছে কি না দেখুন। রিস্টার্টের পর পুরনো নির্দেশ এলে সেটি **Retain** করে পাঠানো হয়েছিল। TLS ব্যর্থ হলে আগে ইন্টারনেট থেকে সময় নিন।
+
+## 8. HTTP
+
+| Code | Meaning | Do this |
+|---|---|---|
+| 200 | OK | nothing |
+| 400 | the server does not understand you | check the address and the values |
+| 401, 403 | the key is wrong | copy the API key again |
+| 404 | this page does not exist | check the address |
+| 429 | too many requests | wait longer between two messages |
+| 500 and more | the server has a problem | try again later |
+| −1 | no connection | Wi-Fi? Correct server name? |
+| −11 | no answer in time | try again. Slow network |
+
+ThingSpeak answers `0`? Then it did not save the value. With the free plan wait at least 15 seconds.
+
+> **বাংলা অনুবাদ**
+>
+> ২০০ ঠিক আছে। ৪০০ ঠিকানা বা মান ভুল। ৪০১, ৪০৩ কী (API key) ভুল। ৪০৪ ঠিকানা নেই। ৪২৯ খুব ঘন ঘন পাঠাচ্ছেন। ৫০০ বা বেশি হলে সমস্যা সার্ভারের। −১ সংযোগ নেই। −১১ সময়মতো উত্তর আসেনি।
+>
+> ThingSpeak `0` উত্তর দিলে মানটি সংরক্ষণ হয়নি। ফ্রি প্ল্যানে কমপক্ষে ১৫ সেকেন্ড অপেক্ষা করুন।
+
+## 9. Modbus
+
+| Code | Meaning | Do this |
+|---|---|---|
+| `0xE2` | no answer | power, A and B changed, address, baud rate |
+| `0xE3` | the message is broken (CRC) | parity, noise, 120 Ω at both ends |
+| `0xE0` | another device answered | two devices with the same address |
+| `0x01` | this function does not exist | try function 03 or 04, read the manual |
+| `0x02` | this register does not exist | register minus 1. Some manuals start counting at 1 |
+| `0x03` | wrong number of registers | read fewer registers at one time |
+
+**The value is strange?** 65,535 or 65,534 is often a **negative** number (−1, −2). A very big jump can mean that the two halves of a 32-bit number are in the wrong order. 254 in place of 25.4 only needs ÷ 10.
+
+> **বাংলা অনুবাদ**
+>
+> - **0xE2:** উত্তর নেই: পাওয়ার, A ও B উল্টো, ঠিকানা, বড রেট।
+> - **0xE3:** মেসেজ ভাঙা: প্যারিটি, গোলমাল, দুই মাথায় ১২০ ওহম।
+> - **0xE0:** একই ঠিকানার দুটি ডিভাইস।
+> - **0x01:** ফাংশন ০৩ বা ০৪ চেষ্টা করুন। **0x02:** রেজিস্টার নম্বর থেকে ১ বাদ দিন, কিছু ম্যানুয়াল ১ থেকে গোনে। **0x03:** একবারে কম রেজিস্টার পড়ুন।
+>
+> **মান অদ্ভুত?** ৬৫,৫৩৫ বা ৬৫,৫৩৪ প্রায়ই **ঋণাত্মক** সংখ্যা (−১, −২)। হঠাৎ অনেক বড় মান মানে ৩২-বিট সংখ্যার দুই অর্ধেক উল্টো ক্রমে থাকতে পারে। ২৫.৪ এর জায়গায় ২৫৪ হলে শুধু ১০ দিয়ে ভাগ করুন।
+
+## 10. Server and dashboard
+
+| You see | Reason | Do this |
+|---|---|---|
+| `Cannot connect to the Docker daemon` or `error during connect` | Docker Desktop is closed | open it and wait until the engine is running |
+| `couldn't find env file` | `settings.env` is missing, or you are in the wrong folder | go to the `server` folder. Copy the example file |
+| One program is not `running` | look into its messages | `docker compose --env-file settings.env logs --tail 50 telegraf` |
+| Grafana says `No data` | wrong time, site or device | choose "Last 15 minutes". Choose your site and device at the top |
+| The message is in MQTTX, but not in Grafana | the number is a text | send `28.4`, not `"28.4"`. Telegraf ignores texts |
+| Every value is 6 hours wrong | world time (UTC) and Bangladesh time | send UTC. Grafana changes it to the time of your browser |
+| No message on the phone | wrong bot token or chat ID | do [Lab 3.3](../week-03-cloud-and-dashboards/class-2.md) again, step by step |
+
+More answers are in the [server guide](../server/README.md#problems-and-answers).
+
+> **বাংলা অনুবাদ**
+>
+> - **Docker daemon:** Docker Desktop বন্ধ। খুলে ইঞ্জিন চালু হওয়া পর্যন্ত অপেক্ষা করুন।
+> - **env file নেই:** `server` ফোল্ডারে যান, উদাহরণ ফাইলটি কপি করুন।
+> - **No data:** "Last 15 minutes" দিন, ওপরে নিজের সাইট ও ডিভাইস বাছুন।
+> - **MQTTX এ আসে, Grafana তে আসে না:** সংখ্যাটি লেখা হিসেবে যাচ্ছে। `"28.4"` নয়, `28.4` পাঠান।
+> - **৬ ঘণ্টার পার্থক্য:** UTC সময় পাঠান, Grafana নিজেই ব্রাউজারের সময়ে বদলে নেয়।
+> - **ফোনে মেসেজ আসে না:** বট টোকেন বা চ্যাট আইডি ভুল, Lab 3.3 আবার ধাপে ধাপে করুন।
+
+## 11. Ask for help in the right way
+
+You tried for one hour? Then ask. A good question gets an answer in minutes:
+
+1. **What I want:** "The LED must go on when I press the button."
+2. **What I see:** the exact text or a photo. Not "it does not work".
+3. **What I tried:** "Another button, same result."
+4. **My wiring:** a photo or a drawing with pin numbers.
+5. **My program:** the complete code, but **without passwords and keys**.
+
+Often you find the answer yourself while you write the question.
+
+**Where:** your teacher and classmates, the [Arduino forum](https://forum.arduino.cc), the [ESP32 forum](https://esp32.com). An AI assistant is also fine. But check its answer with the manual, and never paste passwords or customer data.
+
+> **বাংলা অনুবাদ**
+>
+> এক ঘণ্টা চেষ্টা করেছেন? এবার জিজ্ঞেস করুন। ভালো প্রশ্নের উত্তর কয়েক মিনিটেই পাওয়া যায়:  
+> ১. **কী চাই:** "বোতাম চাপলে LED জ্বলবে।"  
+> ২. **কী দেখছি:** হুবহু লেখা বা ছবি। শুধু "কাজ করে না" নয়।  
+> ৩. **কী চেষ্টা করেছি:** "অন্য বোতামেও একই ফল।"  
+> ৪. **তারের সংযোগ:** ছবি বা পিন নম্বরসহ আঁকা।  
+> ৫. **প্রোগ্রাম:** পুরো কোড, তবে **পাসওয়ার্ড ও কী বাদ দিয়ে**।
+>
+> প্রশ্নটি লিখতে গিয়েই অনেক সময় নিজে উত্তর পেয়ে যাবেন।
+>
+> **কোথায়:** শিক্ষক ও সহপাঠী, Arduino ফোরাম, ESP32 ফোরাম। AI সহকারীকেও জিজ্ঞেস করতে পারেন, তবে উত্তর ম্যানুয়ালের সাথে মেলান এবং পাসওয়ার্ড বা গ্রাহকের তথ্য কখনো দেবেন না।

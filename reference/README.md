@@ -1,8 +1,13 @@
-# Reference: pins, formulas, commands and sources
+# Reference: pins, formulas, program patterns, commands and sources
 
-[Course home](../README.md) · [Word list English and Bangla](word-list.md) · [Server guide](../server/README.md)
+[Course home](../README.md)
 
-> **বাংলা:** দ্রুত দেখার পাতা: পিন, সূত্র, কমান্ড ও তথ্যের উৎস। ছাপিয়ে টেবিলের পাশে রাখুন। শব্দের অর্থের জন্য [শব্দতালিকা](word-list.md) দেখুন।
+- [It does not work! Find the mistake step by step](troubleshooting.md)
+- [Word list English and Bangla](word-list.md)
+- [Server guide](../server/README.md)
+- On this page: [pins](#pins-of-the-esp32-s3-in-this-course) · [formulas](#formulas) · [program patterns](#six-program-patterns) · [MQTT](#mqtt-topics) · [Modbus](#modbus) · [commands](#commands) · [sources](#where-the-numbers-come-from)
+
+> **বাংলা:** দ্রুত দেখার পাতা: পিন, সূত্র, প্রোগ্রামের ছয়টি নিয়ম, কমান্ড ও তথ্যের উৎস। ছাপিয়ে টেবিলের পাশে রাখুন। কিছু কাজ না করলে [সমস্যা সমাধানের পাতা](troubleshooting.md), আর শব্দের অর্থের জন্য [শব্দতালিকা](word-list.md) দেখুন।
 
 ## Pins of the ESP32-S3 in this course
 
@@ -37,11 +42,111 @@ Do not use: 0, 3, 45, 46 (start of the board), 19, 20 (USB), 26 to 37 (memory), 
 
 > **বাংলা:** সবচেয়ে বেশি ব্যবহৃত সূত্র ও উদাহরণ। প্রতিটি সূত্র একবার নিজের সংখ্যা দিয়ে হিসাব করে দেখুন।
 
+## Six program patterns
+
+These small pieces are in almost every program of this course. The complete sketch is [patterns.ino](code/patterns/patterns.ino).
+
+**1. Safe start.** First OFF, then output. So the pump never starts for a moment.
+
+```cpp
+digitalWrite(PUMP_PIN, LOW);
+pinMode(PUMP_PIN, OUTPUT);
+```
+
+**2. A job every 2 seconds, without `delay()`.** The program stays free for other work.
+
+```cpp
+if (now - lastSend >= 2000) {
+  lastSend = now;
+```
+
+**3. Trust a button only after 30 ms.** One press is one press.
+
+```cpp
+if (reading != lastReading) {
+  lastReading = reading;
+  lastChange = now;
+}
+if (now - lastChange >= 30 && reading != trusted) {
+```
+
+**4. Two limits.** The pump does not switch on and off all the time.
+
+```cpp
+if (soil < 35) return true;      // dry: start
+if (soil > 60) return false;     // wet: stop
+return pumpOn;                   // in the middle: stay as you are
+```
+
+**5. Never believe a broken sensor.** Under 3.6 mA the wire is broken.
+
+```cpp
+float mA = analogReadMilliVolts(PRESSURE_PIN) / 120.0;
+if (mA < 3.6 || mA > 21.0) return false;   // broken wire or short circuit
+bar = (mA - 4) / 16 * 10;                  // the sensor goes from 0 to 10 bar
+```
+
+**6. An average makes a jumping value quiet.**
+
+```cpp
+long sum = 0;
+for (int i = 0; i < 50; i++) sum += analogReadMilliVolts(pin);
+return sum / 50.0;
+```
+
+> **বাংলা অনুবাদ**
+>
+> এই ছোট অংশগুলো কোর্সের প্রায় সব প্রোগ্রামে আছে:  
+> ১. **নিরাপদ শুরু:** আগে OFF, তারপর আউটপুট। তাই পাম্প এক মুহূর্তের জন্যও চালু হয় না।  
+> ২. **`delay()` ছাড়া ২ সেকেন্ড পর পর কাজ:** প্রোগ্রাম অন্য কাজের জন্য মুক্ত থাকে।  
+> ৩. **বোতামকে ৩০ ms পরে বিশ্বাস করুন:** এক চাপ মানে এক চাপ।  
+> ৪. **দুটি সীমা:** পাম্প বারবার অন-অফ হয় না।  
+> ৫. **নষ্ট সেন্সরকে কখনো বিশ্বাস করবেন না:** ৩.৬ mA এর কম মানে তার ছেঁড়া।  
+> ৬. **গড়:** লাফানো মানকে শান্ত করে।
+
 ## MQTT topics
 
 `iot/<site>/<device>/` + `telemetry` (live values), `history` (values with time), `status` (online or offline), `state` (outputs), `cmd` (orders), `alert`, `health`.
 
 > **বাংলা:** টপিকের নিয়ম: সাইট, ডিভাইস, তারপর মেসেজের ধরন। নির্দেশ পাঠাতে `cmd`, মান দেখতে `telemetry`।
+
+## Modbus
+
+| Function | What it does |
+|---|---|
+| 01 / 02 | read outputs (coils) / read digital inputs |
+| 03 / 04 | read holding registers / read input registers |
+| 05 / 06 | write one output / write one register |
+| 15 / 16 | write many outputs / write many registers |
+
+Normal settings: 9600 baud, 8 data bits, no parity, 1 stop bit (8N1). Every device needs its own address from 1 to 247. The numbers of the errors are in [troubleshooting](troubleshooting.md#9-modbus).
+
+> **বাংলা:** ০৩ ও ০৪ দিয়ে রেজিস্টার পড়া, ০৬ দিয়ে একটি রেজিস্টার লেখা, ০৫ দিয়ে একটি আউটপুট চালানো। সাধারণ সেটিং ৯৬০০ বড, 8N1। প্রতিটি ডিভাইসের আলাদা ঠিকানা (১ থেকে ২৪৭) লাগে।
+
+## Commands
+
+**Server** (in the folder `server`):
+
+| You want to | Command |
+|---|---|
+| start | `docker compose --env-file settings.env up -d` |
+| see what runs | `docker compose --env-file settings.env ps` |
+| read the messages of one program | `docker compose --env-file settings.env logs --tail 50 telegraf` |
+| stop, the data stays | `docker compose --env-file settings.env down` |
+
+**Tools** (in the main folder of the course):
+
+| You want to | Command |
+|---|---|
+| fake devices for the server | `python tools/device_simulator.py --password YOUR_PASSWORD` |
+| a fake Modbus sensor | `python tools/modbus_slave_sim.py --port COM5` |
+| read a Modbus TCP device | `python tools/modbus_tcp_read.py 192.168.0.120` |
+| compare before and after | `python tools/before_after.py --demo` |
+| find the IP address of your PC | `ipconfig` |
+
+**Git** (in your project folder): `git add .` then `git commit -m "What I changed"` then `git push`. The first time: see [Week 13](../week-12-15-capstone/week-13-build.md).
+
+> **বাংলা:** সার্ভার চালু, দেখা ও বন্ধ করার কমান্ড `server` ফোল্ডারে চালান। টুলগুলো কোর্সের মূল ফোল্ডারে চালান। Git এ তিনটি ধাপ: `add`, `commit`, `push`।
 
 ## Where the numbers come from
 

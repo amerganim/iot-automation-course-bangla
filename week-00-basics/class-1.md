@@ -191,6 +191,8 @@ Most beginner problems are bad connections. Push every wire in well.
 | "Failed to connect" | Hold the BOOT button. Press RST one time. Release BOOT. Upload again |
 | Upload is OK but no light | Turn the LED around. The long leg goes to the resistor side |
 
+More problems and answers: [find the mistake step by step](../reference/troubleshooting.md).
+
 > **বাংলা অনুবাদ**
 >
 > ১. Arduino IDE ও ESP32 core ইনস্টল করুন।  

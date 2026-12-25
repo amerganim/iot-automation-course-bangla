@@ -38,7 +38,9 @@ This is independent study material. It is not an official course of any school o
 3. Do the quiz without looking. Do the homework.
 4. Tick the checklist. Something is missing? Repeat only this part.
 
-> **বাংলা:** ১) আগে ইংরেজি, তারপর বাংলা পড়ে মেলান। ২) সেদিনই ল্যাব করুন। ৩) না দেখে কুইজ ও বাড়ির কাজ করুন। ৪) চেকলিস্টে টিক দিন, যা বাকি শুধু সেটুকু আবার পড়ুন।
+**It does not work?** That is normal. Use the page [find the mistake step by step](reference/troubleshooting.md).
+
+> **বাংলা:** ১) আগে ইংরেজি, তারপর বাংলা পড়ে মেলান। ২) সেদিনই ল্যাব করুন। ৩) না দেখে কুইজ ও বাড়ির কাজ করুন। ৪) চেকলিস্টে টিক দিন, যা বাকি শুধু সেটুকু আবার পড়ুন। কিছু কাজ না করলে [ধাপে ধাপে ভুল খোঁজার পাতাটি](reference/troubleshooting.md) দেখুন।
 
 ## Please know this
 

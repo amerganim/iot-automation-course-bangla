@@ -138,6 +138,8 @@ docker compose --env-file settings.env cp influxdb:/tmp/backup ./backup
 | Grafana is empty | Is the simulator running? Choose "Last 15 minutes" at the top right |
 | I changed a file in `node-red/` but nothing happened | The flow is copied only at the first start. Change it in the browser and press **Deploy** |
 
+The device does not connect, or Grafana shows no data? See [MQTT](../reference/troubleshooting.md#7-mqtt) and [server and dashboard](../reference/troubleshooting.md#10-server-and-dashboard).
+
 > **বাংলা:**
 > - পোর্ট ব্যস্ত দেখালে অন্য প্রোগ্রাম বন্ধ করুন অথবা `docker-compose.yml` এ প্রথম সংখ্যাটি বদলান।
 > - পাসওয়ার্ড বদলালেও পুরনোটি কাজ করলে `down -v` দিয়ে শূন্য থেকে শুরু করুন (সব ডেটা মুছে যাবে)।

@@ -175,5 +175,18 @@ class PriceSheet(unittest.TestCase):
         self.assertEqual(self.cell("B29"), 7.5)
 
 
+class ReferencePage(unittest.TestCase):
+    """GitHub compiles patterns.ino. The page must show the same lines."""
+
+    def test_patterns_are_the_compiled_code(self):
+        page = (ROOT / "reference/README.md").read_text(encoding="utf-8")
+        sketch = (ROOT / "reference/code/patterns/patterns.ino").read_text(encoding="utf-8")
+        code = {line.strip() for line in sketch.splitlines()}
+        blocks = re.findall(r"```cpp\n(.*?)```", page, re.S)
+        self.assertEqual(len(blocks), 6)
+        for line in "".join(blocks).splitlines():
+            self.assertIn(line.strip(), code)
+
+
 if __name__ == "__main__":
     unittest.main()
