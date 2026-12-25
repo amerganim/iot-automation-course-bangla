@@ -44,9 +44,12 @@ Prices are from shop pages in Bangladesh in December 2026. Check again before yo
 | Breadboard, jumper wires, LEDs, resistors, buttons, USB data cable, multimeter | Week 0 | ask your shop |
 | DHT22 temperature and humidity sensor | Week 1 | 250 to 330 |
 | RS-485 module for 3.3 V | Week 2 | 450 to 700 |
+| Second ESP32-S3 board (only for Labs 2.3 and 2.4) | Week 2 | 950 to 1,490 |
 | LoRa SX1278 (Ra-02), two pieces | Week 2 | 730 to 1,290 each |
+| Relay module 5 V | Week 3 | 55 to 120 |
 | MPU6050 vibration sensor | Week 5 | 200 to 375 |
 | Capacitive soil sensor | Week 6 | 270 to 430 |
+| Float switch and flow meter YF-S201 | Weeks 6 and 12 | 110 to 150 and 350 to 500 |
 | RC522 RFID reader | Week 8 | 180 to 215 |
 | NEO-6M GPS | Week 8 | 400 to 590 |
 | PZEM-004T energy meter | Week 9 | about 1,750 |
