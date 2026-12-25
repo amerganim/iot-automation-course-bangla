@@ -2,7 +2,7 @@
 //
 // Wiring:
 //   soil sensor AOUT -> GPIO 4        tank float switch -> GPIO 47 and GND
-//   flow meter (YF-S201) -> GPIO 7    pump relay -> GPIO 40
+//   flow meter (YF-S201) -> GPIO 7    pump relay -> GPIO 41
 //   setup button -> GPIO 6 and GND    status LED -> GPIO 15
 // The YF-S201 gives 5 V pulses. Use two resistors: 10k in series, 20k to GND.
 #pragma once
@@ -14,7 +14,7 @@
 
 const int SOIL_PIN = 4;
 const int FLOW_PIN = 7;
-const int PUMP_PIN = 40;
+const int PUMP_PIN = 41;                 // never GPIO 40: it is HIGH at every start
 const int TANK_PIN = 47;
 const float PULSES_PER_LITER = 450.0;    // check it with a 10 liter bucket
 

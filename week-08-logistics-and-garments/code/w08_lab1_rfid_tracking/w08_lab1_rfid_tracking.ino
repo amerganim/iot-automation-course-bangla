@@ -7,14 +7,14 @@
 // Wiring (RC522 module, 3.3 V only!):
 //   3.3V -> 3V3   GND -> GND    SDA(SS) -> GPIO 10   MOSI -> GPIO 11
 //   SCK -> GPIO 12   MISO -> GPIO 13   RST -> GPIO 14
-//   buzzer (+) -> GPIO 42, buzzer (-) -> GND
+//   buzzer (+) -> GPIO 39, buzzer (-) -> GND
 
 #include <SPI.h>
 #include <MFRC522.h>
 
 const char *STATION = "sewing-line-3";
 const int PIN_SS = 10, PIN_MOSI = 11, PIN_SCK = 12, PIN_MISO = 13, PIN_RST = 14;
-const int BUZZER_PIN = 42;
+const int BUZZER_PIN = 39;
 const unsigned long SAME_CARD_TIME = 3000;   // do not read one card again and again
 
 MFRC522 reader(PIN_SS, PIN_RST);

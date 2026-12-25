@@ -91,6 +91,7 @@ Every system in this course is a chain:
 | Address `0x45`, not `0x44` | another version of the sensor | change the address in the program |
 | Analog value is always 4095 | more than 3.1 V at the pin | **unplug.** Check the voltage divider and its GND |
 | Analog value is always 0 | no signal, or wrong pin | use GPIO 4 or 5. Measure at the pin |
+| The soil value does not change, or only very slowly | a bad copy of the sensor. There are many | test it in the air and in a glass of water, see [Lab 6.1](../week-06-precision-agriculture/class-1.md). Then take another sensor |
 | The value jumps | noise, long cable | common GND, shorter cable, average of 50 readings, not beside a motor cable |
 | `FAULT: wire is broken` (4–20 mA) | no current | is 24 V at the sensor? Is plus on plus? |
 | The button counts 3 times | the contact shakes | 30 ms debounce, see [Lab 1.2](../week-01-iot-foundations/class-1.md) |
@@ -106,6 +107,7 @@ Every system in this course is a chain:
 > - **মিটার উত্তর দেয় না (Lab 9.1):** ৫ ভোল্টের দিক আপনি দেখুন, ২২০ ভোল্টের দিক ইলেকট্রিশিয়ান দেখবেন।
 > - **সবসময় 4095:** পিনে ৩.১ ভোল্টের বেশি। **প্লাগ খুলুন**, ভোল্টেজ ডিভাইডার ও GND দেখুন।
 > - **সবসময় 0:** সিগন্যাল নেই বা ভুল পিন। GPIO 4 বা 5 ব্যবহার করুন।
+> - **মাটির মান বদলায় না, বা খুব ধীরে বদলায়:** সেন্সরটি খারাপ নকল, এমন অনেক আছে। বাতাসে ও এক গ্লাস পানিতে পরীক্ষা করুন ([Lab 6.1](../week-06-precision-agriculture/class-1.md)), তারপর অন্য সেন্সর নিন।
 > - **মান লাফায়:** GND এক করুন, তার ছোট করুন, ৫০ বারের গড় নিন, মোটরের তার থেকে দূরে রাখুন।
 > - **৪–২০ mA তে FAULT:** সেন্সরে ২৪ ভোল্ট আছে? প্লাস ঠিক জায়গায়?
 > - **বোতাম ৩ বার গোনে:** ৩০ ms ডিবাউন্স দিন।
@@ -118,9 +120,11 @@ Every system in this course is a chain:
 |---|---|---|
 | The relay is ON when it should be OFF | the module turns on with LOW | in the program change the two lines `RELAY_ON` and `RELAY_OFF` (or `PUMP_ON` and `PUMP_OFF`) |
 | The pump starts for a moment after every power cut | OFF is written too late, or before `pinMode` | the first two lines of `setup()`: `pinMode`, then at once `digitalWrite` with OFF. See the [first pattern](README.md#six-program-patterns) |
+| The relay clicks at every start or upload | it is on GPIO 40 (HIGH at every start), or the pin has no fixed voltage until the program runs | use GPIO 41 or 42. It still clicks? Put 10 kΩ from the pin to GND. If your module turns on with LOW: 10 kΩ from the pin to 3.3 V |
+| The relay never goes OFF, its lamp stays on | the module wants a 5 V signal, the ESP32 gives 3.3 V | take a module that works with 3.3 V. Has it a jumper between `VCC` and `JD-VCC`? Take the jumper off, then `VCC` to 3.3 V and `JD-VCC` to 5 V |
 | It clicks, but the pump does not run | the wire is on NC, or no pump supply | use COM and **NO**. Measure 12 V at the pump |
 | The board restarts when the pump starts | the pump pulls the voltage down | own supply for the pump, diode at the pump, no common thin wires |
-| The relay stays ON for ever | the contact is welded, the load is too big | new relay. For a bigger load use a contactor |
+| The lamp goes off, but the pump still runs | the contact is welded, the load is too big | new relay. For a bigger load use a contactor |
 | The buzzer only clicks | it is a **passive** buzzer | our programs need an **active** buzzer |
 | A fan runs backwards | plus and minus changed (DC) | change the two wires. For a 3-phase motor: electrician |
 
@@ -130,9 +134,11 @@ Every system in this course is a chain:
 >
 > - **রিলে উল্টো কাজ করে:** মডিউলটি LOW এ চালু হয়। প্রোগ্রামে `RELAY_ON` ও `RELAY_OFF` (বা `PUMP_ON` ও `PUMP_OFF`) এর মান অদলবদল করুন।
 > - **বিদ্যুৎ এলেই পাম্প এক মুহূর্ত চালু হয়:** `setup()` এর প্রথম দুই লাইনে আগে `pinMode`, তারপর সাথে সাথে OFF দিয়ে `digitalWrite` লিখুন।
+> - **প্রতিবার চালু বা আপলোডের সময় রিলে ক্লিক করে:** রিলে GPIO 40 এ আছে (চালু হওয়ার সময় এটি HIGH হয়), অথবা প্রোগ্রাম শুরু না হওয়া পর্যন্ত পিনে নির্দিষ্ট ভোল্টেজ থাকে না। GPIO 41 বা 42 ব্যবহার করুন। তবুও ক্লিক করলে পিন থেকে GND তে ১০ কিলোওহম দিন। মডিউল LOW এ চালু হলে ১০ কিলোওহম দিন পিন থেকে ৩.৩ ভোল্টে।
+> - **রিলে কখনো বন্ধ হয় না, তার বাতিও জ্বলে থাকে:** মডিউলটি ৫ ভোল্টের সিগন্যাল চায়, ESP32 দেয় ৩.৩ ভোল্ট। ৩.৩ ভোল্টে চলে এমন মডিউল নিন। `VCC` ও `JD-VCC` এর মাঝে জাম্পার থাকলে সেটি খুলে `VCC` তে ৩.৩ ভোল্ট আর `JD-VCC` তে ৫ ভোল্ট দিন।
 > - **ক্লিক করে, পাম্প চলে না:** COM ও **NO** ব্যবহার করুন, পাম্পে ১২ ভোল্ট মাপুন।
 > - **পাম্প চালু হলে বোর্ড রিস্টার্ট:** পাম্পের আলাদা সাপ্লাই ও ডায়োড দিন।
-> - **রিলে আর বন্ধ হয় না:** কন্টাক্ট জোড়া লেগে গেছে, লোড বেশি ছিল। নতুন রিলে, বড় লোডে কন্টাক্টর।
+> - **বাতি নিভে যায়, তবুও পাম্প চলে:** কন্টাক্ট জোড়া লেগে গেছে, লোড বেশি ছিল। নতুন রিলে, বড় লোডে কন্টাক্টর।
 > - **বাজার (buzzer) শুধু টিক শব্দ করে:** এটি passive ধরনের। আমাদের প্রোগ্রামে **active** ধরনের লাগবে।
 > - **ফ্যান উল্টো ঘোরে:** DC হলে দুই তার বদলান। ৩-ফেজ মোটর হলে ইলেকট্রিশিয়ান।
 >

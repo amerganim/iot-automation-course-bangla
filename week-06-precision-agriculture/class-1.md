@@ -99,12 +99,13 @@ For this lab you need only the soil sensor: VCC to 3V3, GND to GND, AOUT to **GP
 
 1. Take two cups of soil from your field. Dry one in the sun for two days. Put water in the other until it is full.
 2. Upload [w06_lab1_soil_calibration.ino](code/w06_lab1_soil_calibration/w06_lab1_soil_calibration.ino).
-3. Put the sensor in the dry cup. Wait 1 minute. Type `d`.
-4. Put it in the wet cup. Wait 1 minute. Type `w`.
+3. **Test the new sensor first.** Hold it in the air and read the mV. Then put it in a glass of water, only up to the line. In a few seconds the number must fall a lot, for example from 2,500 to 1,200 mV. It stays the same, or it falls very slowly? Then it is a bad copy. There are many of them, so take another one.
+4. Put the sensor in the dry cup. Wait 1 minute. Type `d`.
+5. Put it in the wet cup. Wait 1 minute. Type `w`.
 
 **You should see** `Saved: dry = ... mV`, then `Saved: wet = ... mV`, and then lines like `1850 mV  ->  50 % moisture`.
 
-5. Write the two numbers on paper. You need them in Lab 6.2.
+6. Write the two numbers on paper. You need them in Lab 6.2.
 
 | Problem | What to do |
 |---|---|
@@ -116,9 +117,10 @@ For this lab you need only the soil sensor: VCC to 3V3, GND to GND, AOUT to **GP
 >
 > ১. জমি থেকে দুই কাপ মাটি নিন। এক কাপ দুই দিন রোদে শুকান, অন্য কাপ পানিতে পুরো ভেজান।  
 > ২. কোড আপলোড করুন।  
-> ৩. শুকনা মাটিতে সেন্সর দিন, ১ মিনিট অপেক্ষা করে `d` লিখুন।  
-> ৪. ভেজা মাটিতে দিন, ১ মিনিট অপেক্ষা করে `w` লিখুন।  
-> ৫. সংখ্যা দুটি কাগজে লিখে রাখুন, Lab 6.2 তে লাগবে।
+> ৩. **আগে নতুন সেন্সরটি পরীক্ষা করুন।** বাতাসে ধরে mV পড়ুন। তারপর দাগ পর্যন্ত এক গ্লাস পানিতে ডুবান। কয়েক সেকেন্ডেই সংখ্যাটি অনেক কমবে, যেমন ২,৫০০ থেকে ১,২০০ mV। না কমলে বা খুব ধীরে কমলে সেটি খারাপ নকল। বাজারে এমন অনেক আছে, তাই অন্য একটি নিন।  
+> ৪. শুকনা মাটিতে সেন্সর দিন, ১ মিনিট অপেক্ষা করে `d` লিখুন।  
+> ৫. ভেজা মাটিতে দিন, ১ মিনিট অপেক্ষা করে `w` লিখুন।  
+> ৬. সংখ্যা দুটি কাগজে লিখে রাখুন, Lab 6.2 তে লাগবে।
 >
 > মানগুলো ফ্ল্যাশে জমা থাকে, তাই বিদ্যুৎ চলে গেলেও হারায় না।
 

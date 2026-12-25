@@ -10,7 +10,7 @@
 //            "DallasTemperature" and "OneWire"
 // Wiring   : DS18B20 red -> 3V3, black -> GND, yellow -> GPIO 6
 //            4.7k resistor between GPIO 6 and 3V3
-//            buzzer (+) -> GPIO 42, buzzer (-) -> GND
+//            buzzer (+) -> GPIO 39, buzzer (-) -> GND
 // No sensor at home? Write PRACTICE = true.
 
 #include <WiFi.h>
@@ -25,7 +25,7 @@
 const char *SITE = "coldstore1";
 const char *DEVICE = "room01";
 const int SENSOR_PIN = 6;
-const int BUZZER_PIN = 42;
+const int BUZZER_PIN = 39;
 const unsigned long READ_TIME = 10000;   // demo: 10 s. Real life: 60 s.
 const bool PRACTICE = false;             // true = make a practice value. In a real room always false!
 

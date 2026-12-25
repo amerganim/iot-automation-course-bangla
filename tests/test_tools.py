@@ -218,6 +218,25 @@ class SafeStart(unittest.TestCase):
                         self.assertRegex(after, rf"digitalWrite\({pin}, \w+_OFF\)|setPumps\(PUMP_NONE\)", file.name)
         self.assertEqual(found, 8)
 
+    def test_relays_and_buzzers_are_on_quiet_pins(self):
+        """The chip makes GPIO 40 HIGH at every start, before our program runs.
+        GPIO 41 and 42 stay quiet, GPIO 39 is LOW. Source: see reference/README.md."""
+        allowed = {name: (41, 42) for name in self.RELAYS} | {"BUZZER_PIN": (39,), "ALARM_PIN": (39,)}
+        found = 0
+        for file in sorted(f for f in ROOT.rglob("*") if f.suffix in (".ino", ".h", ".md", ".svg")):
+            text = file.read_text(encoding="utf-8")
+            for line in text.splitlines():
+                if "GPIO 40" in line:                   # only a warning, never a wiring
+                    self.assertIn("HIGH", line, file.name)
+            if file.suffix in (".ino", ".h"):
+                code = re.sub(r"//.*", "", text)
+                self.assertNotRegex(code, r'(?i)pin\w* = 40\b|\{"[^"]+", 40,', file.name)
+                for name, number in re.findall(r"\b(\w+_PIN) = (\d+)", code):
+                    if name in allowed:
+                        found += 1
+                        self.assertIn(int(number), allowed[name], f"{file.name}: {name}")
+        self.assertEqual(found, 12)                     # 8 relays and 4 buzzers
+
 
 if __name__ == "__main__":
     unittest.main()

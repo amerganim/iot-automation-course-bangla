@@ -6,7 +6,7 @@
 // Wiring:
 //   soil sensor AOUT -> GPIO 4   (practice: a 10k potentiometer)
 //   tank float switch between GPIO 47 and GND (closed = water is there)
-//   relay module IN -> GPIO 40   (practice: an LED with a 220 ohm resistor)
+//   relay module IN -> GPIO 41   (practice: an LED with a 220 ohm resistor)
 //   unlock button between GPIO 6 and GND
 //
 // Safety: in this lab use a small 5 V or 12 V DC pump. Not 220 V.
@@ -15,7 +15,7 @@
 
 const int SOIL_PIN = 4;
 const int TANK_PIN = 47;
-const int PUMP_PIN = 40;
+const int PUMP_PIN = 41;
 const int BUTTON_PIN = 6;
 
 const int DRY_MV = 2600;                 // write your numbers from Lab 6.1

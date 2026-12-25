@@ -1,10 +1,10 @@
 // Six program patterns that you need in every professional device.
 // The page reference/README.md explains them.
 //
-// Wiring: pump relay -> GPIO 40, button -> GPIO 6 and GND,
+// Wiring: pump relay -> GPIO 41, button -> GPIO 6 and GND,
 //         4-20 mA sensor with 120 ohm -> GPIO 5
 
-const int PUMP_PIN = 40;
+const int PUMP_PIN = 41;
 const int BUTTON_PIN = 6;
 const int PRESSURE_PIN = 5;
 

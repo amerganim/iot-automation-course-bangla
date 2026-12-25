@@ -5,7 +5,7 @@
 //
 // Practice without 220 V:
 //   potentiometer on GPIO 4 = power of other machines (0 to 3000 W)
-//   three LEDs (220 ohm) on GPIO 40, 41 and 15 = our three machines
+//   three LEDs (220 ohm) on GPIO 41, 42 and 15 = our three machines
 
 #include "load_logic.h"
 
@@ -13,8 +13,8 @@ const int POT_PIN = 4;
 
 Load loads[] = {
   // name, pin, watts, priority (1 = most important)
-  {"water pump", 40, 750, 1},
-  {"air cooler", 41, 900, 2},
+  {"water pump", 41, 750, 1},
+  {"air cooler", 42, 900, 2},
   {"water heater", 15, 1000, 3},
 };
 const int LOAD_COUNT = sizeof(loads) / sizeof(loads[0]);

@@ -25,11 +25,11 @@
 | GPIO | Direction | Part | Safe state at the start |
 |---|---|---|---|
 | *4* | *input, analog* | *soil sensor* | *-* |
-| *40* | *output* | *relay for the pump* | *OFF* |
+| *41* | *output* | *relay for the pump* | *OFF* |
 
-Do not use GPIO 0, 3, 45, 46 (start of the board), 19 and 20 (USB), and 26 to 37 (memory).
+Do not use GPIO 0, 3, 45, 46 (start of the board), 19 and 20 (USB), and 26 to 37 (memory). No relay on GPIO 40: it is HIGH at every start.
 
-> **বাংলা:** এই পিনগুলো ব্যবহার করবেন না: 0, 3, 45, 46 (বোর্ড চালুর জন্য), 19 ও 20 (USB), 26 থেকে 37 (মেমোরি)।
+> **বাংলা:** এই পিনগুলো ব্যবহার করবেন না: 0, 3, 45, 46 (বোর্ড চালুর জন্য), 19 ও 20 (USB), 26 থেকে 37 (মেমোরি)। GPIO 40 এ রিলে নয়: চালু হওয়ার সময় এটি নিজে নিজে HIGH হয়।
 
 ## Parts
 

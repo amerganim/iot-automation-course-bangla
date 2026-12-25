@@ -119,7 +119,7 @@ Our controller gives a dose of half a second, and then waits one minute. More th
 You can do this lab without a sensor. Prepare it like Lab 2.6, Way B:
 
 1. In [w06_lab4_ph_dosing.ino](code/w06_lab4_ph_dosing/w06_lab4_ph_dosing.ino) change `USB_PRACTICE` to `1`. Choose **USB CDC On Boot > Enabled**. Connect both USB ports.
-2. Two LEDs (220 Ω): acid on GPIO 40, base on GPIO 41.
+2. Two LEDs (220 Ω): acid on GPIO 41, base on GPIO 42.
 3. Start the simulator on the COM/UART port:
 
 ```powershell

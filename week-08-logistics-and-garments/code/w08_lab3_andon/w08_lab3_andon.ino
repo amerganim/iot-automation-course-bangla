@@ -6,11 +6,11 @@
 //
 // Wiring (all buttons to GND):
 //   GPIO 6  = machine problem     GPIO 7 = no material     GPIO 47 = solved
-//   GPIO 15 = LED (220 ohm)       GPIO 42 = buzzer
+//   GPIO 15 = LED (220 ohm)       GPIO 39 = buzzer
 
 const char *LINE = "line-3";
 const int MACHINE_PIN = 6, MATERIAL_PIN = 7, SOLVED_PIN = 47;
-const int LED_PIN = 15, BUZZER_PIN = 42;
+const int LED_PIN = 15, BUZZER_PIN = 39;
 const unsigned long STEADY_TIME = 30;
 
 struct Button {

@@ -45,7 +45,7 @@
 <circle cx='170' cy='439.0' r='5' fill='#1d2939'/>
 <circle cx='510' cy='439.0' r='5' fill='#1d2939'/>
 <text x='524' y='444.0' font-size='15' text-anchor='start' font-weight='400' fill='#101828' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>GND</text>
-<text x='158' y='478.0' font-size='15' text-anchor='end' font-weight='600' fill='#ffffff' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>GPIO 40</text>
+<text x='158' y='478.0' font-size='15' text-anchor='end' font-weight='600' fill='#ffffff' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>GPIO 41</text>
 <line x1='170' y1='473.0' x2='510' y2='473.0' stroke='#e8710a' stroke-width='3'/>
 <circle cx='170' cy='473.0' r='5' fill='#e8710a'/>
 <circle cx='510' cy='473.0' r='5' fill='#e8710a'/>

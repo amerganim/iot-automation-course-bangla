@@ -20,12 +20,12 @@
 | 15 | LED |
 | 16 / 17 / 18 | RS-485: direction / TX / RX |
 | 21 | LoRa DIO0 |
-| 40 / 41 | relay 1 / relay 2 |
-| 42 | buzzer |
+| 39 | buzzer |
+| 41 / 42 | relay 1 / relay 2 |
 
-Do not use: 0, 3, 45, 46 (start of the board), 19, 20 (USB), 26 to 37 (memory), 43, 44 (serial port).
+Do not use: 0, 3, 45, 46 (start of the board), 19, 20 (USB), 26 to 37 (memory), 43, 44 (serial port). **No relay on GPIO 40:** the chip makes this pin HIGH at every start.
 
-> **বাংলা:** এই কোর্সে কোন পিন কী কাজে লাগে। ০, ৩, ৪৫, ৪৬, ১৯, ২০, ২৬ থেকে ৩৭, ৪৩ ও ৪৪ ব্যবহার করবেন না।
+> **বাংলা:** এই কোর্সে কোন পিন কী কাজে লাগে। ০, ৩, ৪৫, ৪৬, ১৯, ২০, ২৬ থেকে ৩৭, ৪৩ ও ৪৪ ব্যবহার করবেন না। **GPIO 40 এ রিলে নয়:** প্রতিবার চালু হওয়ার সময় চিপ নিজেই এটিকে HIGH করে দেয়।
 
 ## Formulas
 
@@ -154,6 +154,8 @@ Facts change. Numbers were checked in December 2026. Prices are from Bangladeshi
 
 | Topic | Source |
 |---|---|
+| GPIO 40 is HIGH at the start | [Espressif hardware guide](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html#io-pad-status-after-chip-initialization-in-the-usb-otg-download-boot-mode) (there GPIO 40 has the name MTDO) |
+| Bad copies of soil sensors | [atomic14](https://www.atomic14.com/esp32/sensors/capacitive-soil/) |
 | Electricity prices | [TBS](https://www.tbsnews.net/bangladesh/energy/retail-power-tariff-hiked-tk152-amid-subsidy-cuts-1453181) |
 | Net metering | [pv magazine 2025](https://www.pv-magazine.com/2025/09/10/bangladesh-revises-net-metering-rules-to-expand-solar/), [2026](https://www.pv-magazine.com/2026/09/02/bangladesh-introduces-0-086-kwh-tariff-for-net-metered-rooftop-solar/) |
 | Compressed air leaks | [Compressed Air Challenge](https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf) |

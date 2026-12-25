@@ -81,7 +81,7 @@ You see: you already know most parts! This week you put them together.
 
 ### Lab 10.1: Set up a device with your phone
 
-1. Connect: LED (220 Ω) to **GPIO 15**, button between **GPIO 6** and GND, relay module to **GPIO 40**.
+1. Connect: LED (220 Ω) to **GPIO 15**, button between **GPIO 6** and GND, relay module to **GPIO 41**.
 2. In [config.h](code/w10_pro_firmware/config.h) change `SETUP_PASSWORD`. Use 8 letters or more.
 3. In the Arduino IDE choose **Tools > Flash Size** (8 MB or 16 MB, see your board) and **Tools > Partition Scheme > 8M with spiffs (3MB APP/1.5MB SPIFFS)**.
 4. Upload [w10_pro_firmware.ino](code/w10_pro_firmware/w10_pro_firmware.ino). The LED blinks fast. The device waits for you.
@@ -103,7 +103,7 @@ To change the settings later: hold the button on GPIO 6 and press RST.
 
 > **বাংলা অনুবাদ**
 >
-> ১. LED → GPIO 15, বোতাম → GPIO 6 ও GND, রিলে → GPIO 40।  
+> ১. LED → GPIO 15, বোতাম → GPIO 6 ও GND, রিলে → GPIO 41।  
 > ২. `config.h` এ `SETUP_PASSWORD` বদলান (৮ অক্ষর বা বেশি)।  
 > ৩. Flash Size এবং Partition Scheme ঠিক করুন।  
 > ৪. আপলোড করুন। LED দ্রুত মিটমিট করবে, মানে ডিভাইস সেটআপের অপেক্ষায় আছে।  

@@ -7,7 +7,7 @@
 //   - commands from the dashboard to a relay
 //
 // Libraries: "PubSubClient" by Nick O'Leary, "ArduinoJson" by Benoit Blanchon
-// Wiring   : relay module IN -> GPIO 40 (or an LED with a 220 ohm resistor)
+// Wiring   : relay module IN -> GPIO 41 (or an LED with a 220 ohm resistor)
 
 #include <WiFi.h>
 #include <PubSubClient.h>
@@ -16,7 +16,7 @@
 
 const char *SITE = "farm1";
 const char *DEVICE = "node01";
-const int RELAY_PIN = 40;
+const int RELAY_PIN = 41;
 const unsigned long SEND_TIME = 10000;
 
 // Many relay modules turn on with LOW. Then change these two lines.

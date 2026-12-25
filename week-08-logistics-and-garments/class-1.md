@@ -175,7 +175,7 @@ The most important rule: **nobody gets punished for pressing the button.** If pe
 
 ### Lab 8.3: Build an andon
 
-1. Connect three buttons to GND: machine **GPIO 6**, material **GPIO 7**, solved **GPIO 47**. LED (220 Ω) on **GPIO 15**, active buzzer on **GPIO 42** (plus) and GND.
+1. Connect three buttons to GND: machine **GPIO 6**, material **GPIO 7**, solved **GPIO 47**. LED (220 Ω) on **GPIO 15**, active buzzer on **GPIO 39** (plus) and GND.
 2. Upload [w08_lab3_andon.ino](code/w08_lab3_andon/w08_lab3_andon.ino).
 3. Press "machine". Wait 20 seconds. Press "solved".
 
@@ -200,7 +200,7 @@ After one month you have a list: which problem, which line, how many minutes. Th
 >
 > সবচেয়ে জরুরি নিয়ম: **বোতাম চাপার জন্য কাউকে শাস্তি দেওয়া যাবে না।** মানুষ ভয় পেলে বোতামটি আর কেউ চাপবে না।
 >
-> **ল্যাব:** তিনটি বোতাম: মেশিন GPIO 6, মাল GPIO 7, সমাধান GPIO 47। LED GPIO 15 এ, active বাজার (buzzer) GPIO 42 (প্লাস) ও GND তে। "মেশিন" চেপে ২০ সেকেন্ড পর "সমাধান" চাপুন। মোট অপেক্ষার সময় দেখাবে।
+> **ল্যাব:** তিনটি বোতাম: মেশিন GPIO 6, মাল GPIO 7, সমাধান GPIO 47। LED GPIO 15 এ, active বাজার (buzzer) GPIO 39 (প্লাস) ও GND তে। "মেশিন" চেপে ২০ সেকেন্ড পর "সমাধান" চাপুন। মোট অপেক্ষার সময় দেখাবে।
 >
 > এক মাস পর আপনার হাতে একটি তালিকা থাকবে: কোন সমস্যা, কোন লাইন, কত মিনিট। এই তালিকার দাম হার্ডওয়্যারের চেয়েও বেশি।
 

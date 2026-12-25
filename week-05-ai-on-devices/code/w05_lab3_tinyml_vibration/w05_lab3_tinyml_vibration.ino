@@ -3,7 +3,7 @@
 // The model is in model.h. Python made this file from your data.
 // The board decides by itself. It does not need the internet.
 //
-// Wiring: the same as Lab 5.2, and a buzzer or LED on GPIO 42.
+// Wiring: the same as Lab 5.2, and a buzzer or LED on GPIO 39.
 
 #include <Wire.h>
 #include <Adafruit_MPU6050.h>
@@ -13,7 +13,7 @@
 
 const int SAMPLES = 200;
 const unsigned long SAMPLE_TIME = 5000;
-const int ALARM_PIN = 42;
+const int ALARM_PIN = 39;
 const int NEED_IN_ROW = 3;               // 3 bad seconds one after another
 
 Adafruit_MPU6050 mpu;

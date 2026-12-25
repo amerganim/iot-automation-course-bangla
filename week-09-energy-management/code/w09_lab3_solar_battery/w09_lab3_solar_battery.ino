@@ -3,7 +3,7 @@
 // Library: "Adafruit INA219"
 // Wiring : INA219 VCC -> 3V3, GND -> GND (also battery minus), SDA -> 8, SCL -> 9
 //          battery plus -> fuse -> INA219 VIN+,  INA219 VIN- -> load plus
-//          relay for the load -> GPIO 40
+//          relay for the load -> GPIO 41
 // The normal INA219 module can measure up to 26 V and 3.2 A.
 //
 // Safety: a 12 V battery can start a fire in a short circuit. Always use a fuse.
@@ -12,7 +12,7 @@
 #include <Adafruit_INA219.h>
 #include "battery_logic.h"
 
-const int LOAD_PIN = 40;
+const int LOAD_PIN = 41;
 
 // Many relay modules turn on with LOW. Then change these two lines.
 const int RELAY_ON = HIGH;

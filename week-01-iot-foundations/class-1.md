@@ -89,10 +89,12 @@ In this course every pin has a fixed job. So you can join labs together later.
 | 6 | button, DHT22 or DS18B20 | 16 | RS-485 direction |
 | 7 | counter, flow meter | 17, 18 | serial TX, RX |
 | 8, 9 | I2C: SDA, SCL | 21 | LoRa DIO0 |
-| 10 to 13 | SPI: CS, MOSI, SCK, MISO | 40, 41 | relay 1, relay 2 |
-| 42 | buzzer | 47 | tank switch, reject button |
+| 10 to 13 | SPI: CS, MOSI, SCK, MISO | 39 | buzzer |
+| 41, 42 | relay 1, relay 2 | 47 | tank switch, reject button |
 
 **Do not use these pins:** 0, 3, 45, 46 (used at start), 19, 20 (USB), 26 to 37 (memory), 43, 44 (USB serial).
+
+**Never put a relay on GPIO 40.** At every start the chip itself makes this pin HIGH, before your program runs. A pump could start alone.
 
 > **বাংলা অনুবাদ**
 >
@@ -101,6 +103,8 @@ In this course every pin has a fixed job. So you can join labs together later.
 > এই কোর্সে প্রতিটি পিনের কাজ নির্দিষ্ট করা আছে। তাই পরে কয়েকটি ল্যাব একসাথে জোড়া দিতে পারবেন। উপরের টেবিলটি খাতায় লিখে রাখুন।
 >
 > **যে পিনগুলো ব্যবহার করবেন না:** 0, 3, 45, 46 (চালু হওয়ার সময় লাগে), 19, 20 (USB), 26 থেকে 37 (মেমরি), 43, 44 (USB সিরিয়াল)।
+>
+> **GPIO 40 এ কখনো রিলে লাগাবেন না।** প্রতিবার চালু হওয়ার সময়, আপনার প্রোগ্রাম শুরু হওয়ার আগেই, চিপ নিজে এই পিনকে HIGH করে দেয়। তখন পাম্প একা একাই চালু হতে পারে।
 
 ## 5. Do two jobs at the same time
 

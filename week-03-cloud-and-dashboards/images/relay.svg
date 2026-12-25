@@ -15,7 +15,7 @@
 <text x='570.0' y='322.9' font-size='14' text-anchor='middle' font-weight='700' fill='#173b7a' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'></text>
 <text x='570' y='336' font-size='14' text-anchor='middle' font-weight='700' fill='#7a271a' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>12 V supply for the pump</text>
 <text x='158' y='135' font-size='14' text-anchor='end' font-weight='600' fill='#ffffff' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>5V</text>
-<text x='158' y='169' font-size='14' text-anchor='end' font-weight='600' fill='#ffffff' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>GPIO 40</text>
+<text x='158' y='169' font-size='14' text-anchor='end' font-weight='600' fill='#ffffff' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>GPIO 41</text>
 <text x='158' y='203' font-size='14' text-anchor='end' font-weight='600' fill='#ffffff' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>GND</text>
 <text x='292' y='135' font-size='14' text-anchor='start' font-weight='600' fill='#173b7a' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>VCC</text>
 <text x='292' y='169' font-size='14' text-anchor='start' font-weight='600' fill='#173b7a' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>IN</text>

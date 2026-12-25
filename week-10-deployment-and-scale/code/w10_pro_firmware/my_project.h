@@ -3,7 +3,7 @@
 #pragma once
 #include <ArduinoJson.h>
 
-const int RELAY_PIN = 40;
+const int RELAY_PIN = 41;                   // never GPIO 40: it is HIGH at every start
 
 // Many relay modules turn on with LOW. Then change these two lines.
 const int RELAY_ON = HIGH;

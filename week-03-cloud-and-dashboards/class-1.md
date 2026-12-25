@@ -122,6 +122,8 @@ An ESP32 pin cannot drive a pump. A **relay** is a switch. A small signal opens 
 - Practice only with 12 V DC or less.
 - Many relay modules turn on with LOW, not with HIGH. Test your module first. If it is LOW, change the two lines `RELAY_ON` and `RELAY_OFF` in the program.
 - At the start, the program must put the relay OFF **before** everything else. The order is important: first `pinMode`, then at once `digitalWrite` with OFF. The ESP32 ignores `digitalWrite` before `pinMode`.
+- Our relays are on GPIO 41 and 42, never on GPIO 40. The chip makes GPIO 40 HIGH at every start, before the program runs.
+- The ESP32 gives a signal of only 3.3 V. Some 5 V modules then switch ON, but never OFF again. Ask the shop for a module that works with 3.3 V, and test it without a pump (step 7 of the lab).
 - For 220 V, a licensed electrician uses an industrial relay or contactor in a closed panel.
 
 > **বাংলা অনুবাদ**
@@ -138,12 +140,14 @@ An ESP32 pin cannot drive a pump. A **relay** is a switch. A small signal opens 
 > - ১২ ভোল্ট DC বা তার কমে অনুশীলন করুন।
 > - অনেক রিলে মডিউল HIGH এ নয়, LOW এ চালু হয়। আগে পরীক্ষা করে নিন। LOW হলে প্রোগ্রামে `RELAY_ON` ও `RELAY_OFF` এর মান অদলবদল করুন।
 > - প্রোগ্রামের একদম শুরুতেই রিলে OFF করতে হবে। ক্রমটি জরুরি: আগে `pinMode`, তারপর সাথে সাথে OFF দিয়ে `digitalWrite`। `pinMode` এর আগে লেখা `digitalWrite` ESP32 মানে না।
+> - আমাদের রিলে থাকে GPIO 41 ও 42 এ, কখনো GPIO 40 এ নয়। প্রতিবার চালু হওয়ার সময় প্রোগ্রামের আগেই চিপ GPIO 40 কে HIGH করে দেয়।
+> - ESP32 এর সিগন্যাল মাত্র ৩.৩ ভোল্ট। কিছু ৫ ভোল্টের মডিউল তখন চালু হয়, কিন্তু আর বন্ধ হয় না। দোকানে বলুন ৩.৩ ভোল্টে চলে এমন মডিউল চাই, আর আগে পাম্প ছাড়া পরীক্ষা করুন (ল্যাবের ৭ নম্বর ধাপ)।
 > - ২২০ ভোল্টের কাজ লাইসেন্সধারী ইলেকট্রিশিয়ান বন্ধ প্যানেলের ভিতরে শিল্পমানের রিলে বা কন্টাক্টর দিয়ে করবেন।
 
 ## Lab 3.1: A professional MQTT device
 
 1. Install the libraries `PubSubClient` and `ArduinoJson`.
-2. Connect a relay module (or an LED with 220 Ω) to **GPIO 40**.
+2. Connect a relay module (or an LED with 220 Ω) to **GPIO 41**.
 3. Make `secrets.h` in the folder [w03_lab1_mqtt_telemetry](code/w03_lab1_mqtt_telemetry). For the first test, use the public broker: host `broker.hivemq.com`, port `1883`, empty user and empty password.
 4. In the program change `SITE` to your own word, for example `rahim-test-73`. Other people use the same public broker.
 5. Upload. In MQTTX subscribe to `iot/rahim-test-73/#`.
@@ -155,19 +159,21 @@ An ESP32 pin cannot drive a pump. A **relay** is a switch. A small signal opens 
 ```
 
 6. Publish `{"relay1": 1}` to `iot/rahim-test-73/node01/cmd`. The relay clicks. The `state` topic shows `{"relay1":1}`.
-7. Pull out the USB cable. Wait about 20 seconds. The status changes to `offline`. The broker did this for your board.
+7. Test the new module now, still without a pump. Send ON and OFF five times: it must click every time. Send OFF and press RST five times: it must stay quiet. Something is different? See [relay problems](../reference/troubleshooting.md#5-relay-pump-and-motor).
+8. Pull out the USB cable. Wait about 20 seconds. The status changes to `offline`. The broker did this for your board.
 
 **Look at the `state` message.** The dashboard does not guess. The device tells what really happened. This is a professional habit.
 
 > **বাংলা অনুবাদ**
 >
 > ১. `PubSubClient` ও `ArduinoJson` লাইব্রেরি ইনস্টল করুন।  
-> ২. **GPIO 40** এ রিলে মডিউল (অথবা LED) লাগান।  
+> ২. **GPIO 41** এ রিলে মডিউল (অথবা LED) লাগান।  
 > ৩. `secrets.h` বানান। প্রথম পরীক্ষায় পাবলিক ব্রোকার ব্যবহার করুন, user ও password খালি রাখুন।  
 > ৪. কোডে `SITE` এর জায়গায় নিজের আলাদা একটি শব্দ লিখুন, কারণ এই ব্রোকার অনেকেই ব্যবহার করে।  
 > ৫. আপলোড করে MQTTX এ নিজের টপিক সাবস্ক্রাইব করুন।  
 > ৬. `cmd` টপিকে `{"relay1": 1}` পাঠালে রিলে চালু হবে।  
-> ৭. USB তার খুলে ফেলুন। প্রায় ২০ সেকেন্ড পর status হয়ে যাবে `offline`। এই কাজটি ব্রোকার করেছে।
+> ৭. এখনই পাম্প ছাড়া নতুন মডিউলটি পরীক্ষা করুন। পাঁচবার ON ও OFF পাঠান: প্রতিবার টিক শব্দ হবে। OFF পাঠিয়ে পাঁচবার RST চাপুন: কোনো শব্দ হবে না। অন্য রকম হলে [রিলের সমস্যা](../reference/troubleshooting.md#5-relay-pump-and-motor) দেখুন।  
+> ৮. USB তার খুলে ফেলুন। প্রায় ২০ সেকেন্ড পর status হয়ে যাবে `offline`। এই কাজটি ব্রোকার করেছে।
 >
 > **`state` মেসেজটি লক্ষ করুন।** ড্যাশবোর্ড অনুমান করে না। আসলে কী ঘটেছে তা ডিভাইস নিজে জানায়। এটি পেশাদার অভ্যাস।
 

@@ -46,7 +46,7 @@ So every machine gets a **priority**:
 No 220 V. Three LEDs are our machines.
 
 1. Potentiometer: middle leg to **GPIO 4**, outer legs to 3V3 and GND. It means "power of all other machines", from 0 to 3,000 W.
-2. LEDs with 220 Ω: pump **GPIO 40**, cooler **GPIO 41**, heater **GPIO 15**.
+2. LEDs with 220 Ω: pump **GPIO 41**, cooler **GPIO 42**, heater **GPIO 15**.
 3. Upload [w09_lab2_load_manager.ino](code/w09_lab2_load_manager/w09_lab2_load_manager.ino). The limit is 3,500 W. Our three machines need 750 + 900 + 1,000 = 2,650 W.
 4. Turn the potentiometer slowly up.
 
@@ -101,7 +101,7 @@ A lead-acid battery that is often completely empty dies in some months. So a gua
 
 1. Install the library `Adafruit INA219`.
 2. **A fuse comes first**, close to the battery plus. For this lab use 3 A or less.
-3. Connect like the picture: SDA **GPIO 8**, SCL **GPIO 9**, relay for the load **GPIO 40**. Battery minus and ESP32 GND must be connected.
+3. Connect like the picture: SDA **GPIO 8**, SCL **GPIO 9**, relay for the load **GPIO 41**. Battery minus and ESP32 GND must be connected.
 4. Upload [w09_lab3_solar_battery.ino](code/w09_lab3_solar_battery/w09_lab3_solar_battery.ino).
 
 **You should see:** `12.48 V  0.85 A  10.6 W  used 0.42 Wh  load on`

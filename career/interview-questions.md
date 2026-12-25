@@ -105,9 +105,9 @@ A timer that restarts the board when the program hangs. The program must say "I 
 <details>
 <summary>12. What must an output do after a power cut?</summary>
 
-It must start in the **safe** state, normally OFF. The first two lines of the program do this: `pinMode`, then at once `digitalWrite` with OFF. Then it waits. It must not continue where it stopped, because a person can have a hand in the machine now. And if it was locked because of a fault, it must still be locked.
+It must start in the **safe** state, normally OFF. The first two lines of the program do this: `pinMode`, then at once `digitalWrite` with OFF. The pin itself must also be quiet while the chip starts. Then it waits. It must not continue where it stopped, because a person can have a hand in the machine now. And if it was locked because of a fault, it must still be locked.
 
-> **বাংলা:** **নিরাপদ** অবস্থায় শুরু করবে, সাধারণত OFF। প্রোগ্রামের প্রথম দুই লাইনেই তা হয়: `pinMode`, তারপর সাথে সাথে OFF দিয়ে `digitalWrite`। তারপর অপেক্ষা করে। আগের জায়গা থেকে চালু হওয়া যাবে না, কারণ তখন কারও হাত মেশিনের ভিতরে থাকতে পারে। আর সমস্যার কারণে আগে লক হয়ে থাকলে লকই থাকতে হবে।
+> **বাংলা:** **নিরাপদ** অবস্থায় শুরু করবে, সাধারণত OFF। প্রোগ্রামের প্রথম দুই লাইনেই তা হয়: `pinMode`, তারপর সাথে সাথে OFF দিয়ে `digitalWrite`। চিপ চালু হওয়ার সময় পিনটিও শান্ত থাকতে হবে। তারপর অপেক্ষা করে। আগের জায়গা থেকে চালু হওয়া যাবে না, কারণ তখন কারও হাত মেশিনের ভিতরে থাকতে পারে। আর সমস্যার কারণে আগে লক হয়ে থাকলে লকই থাকতে হবে।
 </details>
 
 ## C. Communication

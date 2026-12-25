@@ -4,7 +4,7 @@
 //
 // Library: "ModbusMaster"
 // Wiring : RS-485 module like Lab 2.6 (TX 17, RX 18, DE+RE 16)
-//          acid pump relay -> GPIO 40, base pump relay -> GPIO 41
+//          acid pump relay -> GPIO 41, base pump relay -> GPIO 42
 //          unlock button between GPIO 6 and GND
 //
 // No sensor? Set USB_PRACTICE to 1 and run tools/modbus_slave_sim.py
@@ -22,7 +22,7 @@
 #endif
 
 const int TX_PIN = 17, RX_PIN = 18, DIRECTION_PIN = 16;
-const int ACID_PIN = 40, BASE_PIN = 41, BUTTON_PIN = 6;
+const int ACID_PIN = 41, BASE_PIN = 42, BUTTON_PIN = 6;
 
 // Many relay modules turn on with LOW. Then change these two lines.
 const int RELAY_ON = HIGH;

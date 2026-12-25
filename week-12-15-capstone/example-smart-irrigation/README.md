@@ -30,7 +30,7 @@ Karim (an example) has a plant nursery with 600 pots. One worker waters by hand,
 | Capacitive soil sensor | 1 + 1 spare | 270 to 430 each |
 | Flow meter YF-S201 | 1 | 350 to 500 |
 | Float switch for the tank | 1 | 110 to 150 |
-| Relay module 5 V | 1 | 55 to 120 |
+| Relay module 5 V that works with a 3.3 V signal | 1 | 55 to 120 |
 | 12 V DC pump, 12 V supply with fuse, 5 V converter | 1 | ask your shop |
 | Button, LED, resistors 220 Ω, 10 kΩ, 20 kΩ | 1 | ask your shop |
 | Box IP65, cable glands, terminals, hose, clips | 1 | ask your shop |
@@ -45,12 +45,14 @@ The first five lines are together about 1,700 to 2,700 taka. The boring parts (p
 
 - The YF-S201 gives 5 V pulses, but the ESP32 takes only 3.3 V. So: yellow wire → 10 kΩ → GPIO 7, and 20 kΩ from GPIO 7 to GND.
 - The pump has its **own** 12 V supply with a fuse. The relay only switches the plus wire of the pump. A diode at the pump protects the relay contact (stripe to plus).
+- The relay is on GPIO 41, never on GPIO 40. The chip makes GPIO 40 HIGH at every start, and the pump would run for a moment.
 - **A 220 V pump?** Then the relay switches only the coil of a contactor, and a licensed electrician builds this part.
 
 > **বাংলা অনুবাদ**
 >
 > - YF-S201 এর পালস ৫ ভোল্টের, কিন্তু ESP32 নেয় মাত্র ৩.৩ ভোল্ট। তাই: হলুদ তার → ১০ কিলোওহম → GPIO 7, আর GPIO 7 থেকে GND তে ২০ কিলোওহম।
 > - পাম্পের **নিজের** ১২ ভোল্ট সাপ্লাই ও ফিউজ থাকবে। রিলে শুধু পাম্পের প্লাস তার অন-অফ করে। পাম্পের দুই মাথায় একটি ডায়োড দিন (দাগ প্লাসের দিকে)।
+> - রিলে থাকে GPIO 41 এ, কখনো GPIO 40 এ নয়। প্রতিবার চালু হওয়ার সময় চিপ GPIO 40 কে HIGH করে দেয়, তখন পাম্প এক মুহূর্ত চলে।
 > - **২২০ ভোল্টের পাম্প?** তাহলে রিলে শুধু কন্টাক্টরের কয়েল চালাবে, আর সেই অংশ লাইসেন্সধারী ইলেকট্রিশিয়ান বানাবেন।
 
 ## 4. How it thinks
@@ -172,7 +174,7 @@ Do all tests with the pump in a bucket. Write your result and the date. After ev
 
 | # | I do this | This must happen | My result |
 |---|---|---|---|
-| 1 | power on, soil is wet | pump stays OFF, never a short ON | |
+| 1 | power on, ten times, soil is wet | pump stays OFF, never a short ON | |
 | 2 | sensor into dry soil | pump ON in 2 seconds | |
 | 3 | sensor into wet soil | pump OFF in 2 seconds | |
 | 4 | tank empty (open the float switch) while it pumps | pump OFF in 2 seconds, alert "water tank is empty" | |
@@ -246,7 +248,7 @@ The dead plants of one sick week can be worth more than the whole system. But th
 ## 11. Limits and next steps
 
 - One sensor sees only one pot. For a big bed use 2 or 3 sensors and take the middle value.
-- One pump, one zone. For more zones add valves on GPIO 41 and 42.
+- One pump, one zone. For more zones add valves on GPIO 42 and 21.
 - The course server speaks MQTT without TLS. Keep it inside your own network ([server guide](../../server/README.md)).
 
 **Ideas for version 2:** Node-RED reads the weather forecast and sends `skip_hours`; a solar panel; LoRa for a field without Wi-Fi.
