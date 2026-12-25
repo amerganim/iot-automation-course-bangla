@@ -130,6 +130,14 @@ def main():
   |> max()''')
     check("The Flux question from the lesson works", any(r["device"] == "node01" for r in rows), f"{len(rows)} devices")
 
+    # The question from Week 14: how many messages arrived?
+    rows = ask_influx(settings, '''from(bucket: "iot")
+  |> range(start: -7d)
+  |> filter(fn: (r) => r._measurement == "telemetry" and r._field == "soil")
+  |> count()''')
+    counted = [int(r["_value"]) for r in rows if r["site"] == SITE and r["device"] == "node01"]
+    check("The counting question from Week 14 works", bool(counted) and counted[0] >= 5, f"{counted}")
+
     # 4) Node-RED: one alert for every problem. No alert for old data.
     wait_for(lambda: len(alerts) >= 3, 20)
     found = sorted((topic.split("/")[2], a["rule"], a["level"]) for topic, a in alerts)

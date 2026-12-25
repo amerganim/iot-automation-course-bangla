@@ -17,6 +17,7 @@
 #include "../week-09-energy-management/code/w09_lab2_load_manager/load_logic.h"
 #include "../week-09-energy-management/code/w09_lab3_solar_battery/battery_logic.h"
 #include "../week-12-15-capstone/example-smart-irrigation/firmware/capstone_smart_irrigation/flow_logic.h"
+#include "../week-12-15-capstone/example-smart-irrigation/firmware/capstone_smart_irrigation/orders.h"
 
 int passed = 0, failed = 0;
 #define CHECK(condition)                                              \
@@ -229,6 +230,48 @@ void testFlow() {
   CHECK(foundAt >= 20000 && foundAt <= 23000);          // 15 s to start + 5 s to check
 }
 
+void testOrders() {
+  Orders orders;
+  IrrigationController c;
+  float soil = 50;                                      // not dry, not wet
+  auto pump = [&](uint32_t now) { return c.update(now, orders.soilForRules(now, soil), true, true); };
+  CHECK(!pump(1000));                                   // nothing to do
+  orders.waterNow(2000, 300000);                        // a person wants 5 minutes
+  CHECK(pump(2000));
+  CHECK(pump(2000 + 299000));
+  CHECK(!pump(2000 + 300000));                          // after 5 minutes it stops
+  CHECK(!pump(2000 + 301000));                          // and it stays off
+  soil = 20;
+  CHECK(!pump(2000 + 302000));                          // dry now, but it must rest
+  CHECK(c.reason == REASON_RESTING);
+  CHECK(pump(2000 + 300000 + 1800000));                 // the automatic mode works again
+  orders.waterNow(2200000, 0);                          // "stop now"
+  CHECK(!pump(2200000));
+
+  Orders longest;                                       // 10 minutes is a good run, not a timeout
+  IrrigationController d;
+  longest.waterNow(500, 600000);
+  CHECK(d.update(1000, longest.soilForRules(1000, 50), true, true));
+  CHECK(!d.update(601000, longest.soilForRules(601000, 50), true, true));
+  CHECK(d.reason == REASON_SOIL_WET);
+
+  Orders noTank;                                        // safety is stronger than an order
+  IrrigationController e;
+  noTank.waterNow(1000, 300000);
+  CHECK(!e.update(1000, noTank.soilForRules(1000, 50), true, false));
+  CHECK(e.reason == REASON_TANK_EMPTY);
+
+  Orders rain;
+  CHECK(rain.soilForRules(1000, 20) == 20);
+  rain.skip(1000, 3600000);
+  CHECK(rain.soilForRules(2000, 20) == 100);            // wait for the rain
+  CHECK(rain.soilForRules(3601000, 20) == 20);          // one hour later: normal again
+  rain.autoMode = false;
+  CHECK(rain.soilForRules(5000000, 20) == 100);
+  rain.waterNow(5000000, 60000);
+  CHECK(rain.soilForRules(5000001, 20) == 0);           // a person can still water
+}
+
 int main() {
   testIrrigation();
   testPh();
@@ -241,6 +284,7 @@ int main() {
   testFeatures();
   testModel();
   testFlow();
+  testOrders();
   printf("%d checks passed, %d failed\n", passed, failed);
   return failed ? 1 : 0;
 }

@@ -5,11 +5,13 @@ import struct
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "week-12-15-capstone/example-smart-irrigation/analytics"))
 
+import before_after
 import check_signature
 import device_simulator
 import digital_twin_motor
@@ -54,6 +56,37 @@ class ModbusTcp(unittest.TestCase):
         self.assertEqual(modbus_tcp_read.read_answer(answer), [451, 7, 1])
         with self.assertRaises(ValueError):
             modbus_tcp_read.read_answer(bytes.fromhex("000100000003018302"))
+
+
+class BeforeAfter(unittest.TestCase):
+    def days(self, values, start=datetime(2026, 12, 1)):
+        return [(start + timedelta(days=d, hours=h), v) for d, v in enumerate(values) for h in range(24)]
+
+    def test_reads_the_csv_of_grafana(self):
+        rows = ["sep=,", '"Time","soil"', "2026-12-01 10:00:00,28.3 C", "2026-12-01T11:00:00,29", "2026-12-01 12:00:00,"]
+        self.assertEqual(before_after.read_csv(rows),
+                         [(datetime(2026, 12, 1, 10), 28.3), (datetime(2026, 12, 1, 11), 29.0)])
+        milliseconds = str(int(datetime(2026, 12, 1, 10).timestamp() * 1000))
+        self.assertEqual(before_after.read_time(milliseconds), datetime(2026, 12, 1, 10))
+
+    def test_clear_result(self):
+        before, after = before_after.compare(self.days([40, 41, 39, 99, 30, 31, 32]), datetime(2026, 12, 4, 9))
+        self.assertEqual((before, after), ([40, 41, 39], [30, 31, 32]))      # the day of the change is not used
+        self.assertIn("clear result", before_after.judge(before, after))
+
+    def test_careful_answers(self):
+        self.assertIn("too short", before_after.judge([40, 41], [30, 31, 32]))
+        self.assertIn("Measure longer", before_after.judge([40, 41, 30], [30, 31, 32]))
+
+    def test_half_days_do_not_count(self):
+        points = self.days([40, 40, 40]) + [(datetime(2026, 12, 4, h), 5.0) for h in range(6)]
+        self.assertEqual(len(before_after.one_number_per_day(points)), 3)
+
+    def test_counter_with_a_restart(self):
+        points = [(datetime(2026, 12, 1, h), float(h)) for h in range(12)]                 # 0 to 11
+        points += [(datetime(2026, 12, 1, h), float(h - 12)) for h in range(12, 24)]       # restart, again 0 to 11
+        day = before_after.one_number_per_day(points, counter=True)
+        self.assertEqual(list(day.values()), [22.0])
 
 
 class Signature(unittest.TestCase):

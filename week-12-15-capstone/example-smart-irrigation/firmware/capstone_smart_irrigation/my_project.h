@@ -10,6 +10,7 @@
 #include <Preferences.h>
 #include "irrigation_logic.h"
 #include "flow_logic.h"
+#include "orders.h"
 
 const int SOIL_PIN = 4;
 const int FLOW_PIN = 7;
@@ -23,15 +24,14 @@ const int PUMP_OFF = LOW;
 
 IrrigationController controller;
 FlowGuard flowGuard;
+Orders orders;
 Preferences fieldBox;
 
-int dryMv = 2600, wetMv = 1100;          // calibration (Lab 6.1)
+int dryMv = 2600, wetMv = 1100;          // start values. Calibrate your own sensor!
+int soilMv = 0;                          // what the sensor says now
 float soil = 0;                          // percent
 bool sensorOk = false;
 bool tankHasWater = false;
-bool autoMode = true;
-uint32_t manualStart = 0, manualMs = 0;  // "water now" from the dashboard
-uint32_t skipStart = 0, skipMs = 0;      // "rain is coming, wait" from the server
 uint32_t lastControl = 0;
 volatile uint32_t flowPulses = 0;
 
@@ -60,27 +60,20 @@ void runControl() {
 
   long sum = 0;
   for (int i = 0; i < 32; i++) sum += analogReadMilliVolts(SOIL_PIN);
-  int mv = sum / 32;
-  sensorOk = mv > wetMv - 500 && mv < dryMv + 400;
-  soil = constrain(100.0f * (dryMv - mv) / (dryMv - wetMv), 0.0f, 100.0f);
+  soilMv = sum / 32;
+  sensorOk = soilMv > wetMv - 500 && soilMv < dryMv + 400;
+  soil = constrain(100.0f * (dryMv - soilMv) / (dryMv - wetMv), 0.0f, 100.0f);
   tankHasWater = digitalRead(TANK_PIN) == LOW;
 
-  if (manualMs > 0 && now - manualStart >= manualMs) manualMs = 0;
-  if (skipMs > 0 && now - skipStart >= skipMs) skipMs = 0;
-
-  // The safety rules are always the same. We change only the soil value.
-  float soilForLogic = soil;
-  if (!autoMode || skipMs > 0) soilForLogic = 100;     // "wet": do not start
-  if (manualMs > 0) soilForLogic = 0;                  // "dry": please start
-
   bool noWater = flowGuard.update(now, controller.pumpOn, flowPulses);
-  bool pump = controller.update(now, soilForLogic, sensorOk, tankHasWater && !noWater);
+  bool pump = controller.update(now, orders.soilForRules(now, soil), sensorOk, tankHasWater && !noWater);
   digitalWrite(PUMP_PIN, pump ? PUMP_ON : PUMP_OFF);
 }
 
 // 3) Measurements for the server.
 void readValues(JsonDocument &message) {
   message["soil"] = round(soil * 10) / 10.0;
+  message["soil_mv"] = soilMv;                         // you need it for the calibration
   message["pump"] = controller.pumpOn ? 1 : 0;
   message["liters"] = round(flowPulses / PULSES_PER_LITER * 10) / 10.0;
   message["tank_ok"] = tankHasWater ? 1 : 0;
@@ -90,23 +83,23 @@ void readValues(JsonDocument &message) {
 }
 
 // 4) Orders from the dashboard. Examples:
-//    {"water_minutes": 5}          water now for 5 minutes (safety rules stay on)
+//    {"water_minutes": 5}          water now for 5 minutes (1 to 10). 0 = stop now
 //    {"skip_hours": 12}            rain is coming: do not start for 12 hours
 //    {"auto": 0}                   automatic mode off
 //    {"start_below": 30, "stop_above": 55}
+//    {"calibrate": "dry"}          the sensor is in dry soil now
+//    {"calibrate": "wet"}          the sensor is in wet soil now
 //    {"unlock": 1}                 a person checked the pump
 void handleCommand(JsonDocument &command) {
   if (command["water_minutes"].is<int>()) {
-    int minutes = constrain(command["water_minutes"].as<int>(), 0, 60);
-    manualStart = millis();
-    manualMs = minutes * 60000UL;
+    int minutes = constrain(command["water_minutes"].as<int>(), 0, 10);
+    orders.waterNow(millis(), minutes * 60000UL);
   }
   if (command["skip_hours"].is<int>()) {
     int hours = constrain(command["skip_hours"].as<int>(), 0, 72);
-    skipStart = millis();
-    skipMs = hours * 3600000UL;
+    orders.skip(millis(), hours * 3600000UL);
   }
-  if (command["auto"].is<int>()) autoMode = command["auto"].as<int>() == 1;
+  if (command["auto"].is<int>()) orders.autoMode = command["auto"].as<int>() == 1;
 
   float start = command["start_below"] | controller.settings.startBelow;
   float stop = command["stop_above"] | controller.settings.stopAbove;
@@ -115,6 +108,15 @@ void handleCommand(JsonDocument &command) {
     controller.settings.stopAbove = stop;
     fieldBox.putFloat("startBelow", start);
     fieldBox.putFloat("stopAbove", stop);
+  }
+  const char *point = command["calibrate"] | "";
+  if (strcmp(point, "dry") == 0 && soilMv > wetMv + 200) {   // dry and wet must be different
+    dryMv = soilMv;
+    fieldBox.putInt("dry", dryMv);
+  }
+  if (strcmp(point, "wet") == 0 && soilMv < dryMv - 200) {
+    wetMv = soilMv;
+    fieldBox.putInt("wet", wetMv);
   }
   if (command["unlock"].is<int>() && command["unlock"].as<int>() == 1) {
     controller.unlock();
