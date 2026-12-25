@@ -160,12 +160,12 @@ Always do the simple things too: a closed box, no open USB port, and a different
 In many offices the printer, the guests' phones and the PLC are in one network. If one phone has a virus, the virus can reach the machines.
 
 ```mermaid
-flowchart LR
+flowchart TD
+    M[Machine network<br>PLC, sensors] --> F{Firewall}
+    O[Office network] --> F
     G[Guest Wi-Fi] --> I[Internet]
-    O[Office network] --> F{Firewall}
-    M[Machine network: PLC, sensors] --> F
-    F --> I
     F --> S[IoT server]
+    F --> I
 ```
 
 - Machines get their own network. This is called a **zone** or VLAN.

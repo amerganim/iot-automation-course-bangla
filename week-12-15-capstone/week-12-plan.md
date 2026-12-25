@@ -90,10 +90,10 @@ One picture with boxes and arrows. Write on every arrow: what goes there, and ho
 flowchart TD
     S[Soil sensor] -->|0-3 V| E[ESP32-S3]
     T[Float switch] -->|on / off| E
-    E -->|relay| P[Pump]
     E -->|Wi-Fi, MQTT| V[Server]
+    E -->|relay| P[Pump]
     V --> G[Dashboard]
-    V -->|Telegram| H[Phone]
+    V --> H[Telegram<br>on the phone]
 ```
 
 **Which network?** (from Week 2)

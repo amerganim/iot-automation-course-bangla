@@ -37,7 +37,7 @@ flowchart TD
     T --> I[(InfluxDB)]
     I --> G[Grafana]
     M --> N[Node-RED]
-    N -->|alert| P[Your phone]
+    N --> P[Alert on<br>your phone]
 ```
 
 | Program | Job | Like |

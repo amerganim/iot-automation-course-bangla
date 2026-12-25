@@ -43,16 +43,15 @@ A prototype answers: "Is it possible?" A product answers: "Can the customer **tr
 You do not write everything new for every customer. A professional has a **template**. In ours, you change only one file: [my_project.h](code/w10_pro_firmware/my_project.h).
 
 ```mermaid
-flowchart LR
-    P[my_project.h<br>YOUR rules] --> C[Control task<br>10 times per second]
-    P --> Q[offline_queue.h<br>saves in flash]
-    Q --> M[MQTT with TLS]
-    S[setup_portal.h<br>phone setup] --> F[settings.h<br>flash]
-    F --> M
-    O[ota_update.h<br>safe update] --> M
-    W[Watchdog] -.-> C
-    W -.-> M
+flowchart TD
+    P[my_project.h<br>YOUR rules] --> Q[offline_queue.h<br>saves in flash]
+    Q --> M[Main loop<br>sends by MQTT]
+    P --> C[Control task<br>10 times per second]
+    W[Watchdog] -.-> M
+    W -.-> C
 ```
+
+The control task also works without internet. The watchdog looks at both. If one of them hangs, the board restarts.
 
 | File | Job | Learned in |
 |---|---|---|
@@ -68,6 +67,8 @@ You see: you already know most parts! This week you put them together.
 > **বাংলা অনুবাদ**
 >
 > প্রতিটি গ্রাহকের জন্য সবকিছু নতুন করে লিখবেন না। পেশাদারের একটি **টেমপ্লেট** থাকে। আমাদের টেমপ্লেটে শুধু একটি ফাইল বদলাতে হয়: `my_project.h`।
+>
+> কন্ট্রোল টাস্ক ইন্টারনেট ছাড়াও কাজ করে। ওয়াচডগ দুটি অংশেই নজর রাখে। কোনোটি আটকে গেলে বোর্ড রিস্টার্ট হয়।
 >
 > - `my_project.h`: আপনার সেন্সর, নিয়ম ও নির্দেশ।
 > - `config.h`: ভার্সন, পিন, সেটআপের পাসওয়ার্ড।
