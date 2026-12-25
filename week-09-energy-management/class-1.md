@@ -94,7 +94,7 @@ The **PZEM-004T** measures voltage, current, power, energy and power factor. It 
 
 ![Wiring for PZEM-004T](images/pzem.svg)
 
-**Do this lab together with an electrician.** He connects the 220 V side with the main switch **off**, inside a closed plastic box. You touch only the 5 V side.
+**Do this lab together with an electrician.** The electrician connects the 220 V side with the main switch **off**, inside a closed plastic box. You touch only the 5 V side.
 
 1. Install the library `PZEM004Tv30`.
 2. PZEM 5V to 5V, GND to GND, PZEM RX to **GPIO 17**. PZEM TX is a 5 V signal, so it needs two resistors: TX → 1 kΩ → **GPIO 18**, and 2 kΩ from GPIO 18 to GND.

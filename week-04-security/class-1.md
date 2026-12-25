@@ -145,7 +145,7 @@ People often mix these three words:
 
 If you change one letter in a file, the hash becomes totally different.
 
-**Replay attack.** An attacker cannot read or change your message `pump=on`. But he can record it and send it again tomorrow! So every message needs a **counter**. The receiver accepts only a bigger number than before.
+**Replay attack.** An attacker cannot read or change your message `pump=on`. But the attacker can record it and send it again tomorrow! So every message needs a **counter**. The receiver accepts only a bigger number than before.
 
 > **বাংলা অনুবাদ**
 >

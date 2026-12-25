@@ -112,7 +112,7 @@ Now you can plan. MTBF is low? The machine needs better care or better parts. MT
 1. List all machines. Which one stops the **whole** line? Start there.
 2. How does it usually fail? Bearing, belt, heat, oil?
 3. Choose one sensor for this failure.
-4. Decide **before** the alarm: who gets the message, and what does he do?
+4. Decide **before** the alarm: who gets the message, and what must this person do?
 
 > **বাংলা অনুবাদ**
 >

@@ -10,7 +10,7 @@
 
 ## 1. Training and exam
 
-Think about school. The teacher gives 100 questions with answers for practice. For the exam he uses **new** questions. If he uses the same questions, students only learn the answers by heart.
+Think about school. The teacher gives 100 questions with answers for practice. The exam has **new** questions. With the same questions, students only learn the answers by heart.
 
 A model is the same. We split the data:
 
@@ -84,7 +84,7 @@ Now use your own file: write `my_data.csv` in place of the sample file.
 | Job | Worse mistake |
 |---|---|
 | Fire alarm | A missed fire |
-| Message to a manager at night | A false alarm. After 10 false alarms he turns it off |
+| Message to a manager at night | A false alarm. After 10 false alarms the manager turns it off |
 
 **A famous trap.** A machine is good for 99 days and bad for 1 day. A stupid model that always says "normal" is 99% correct. And it is useless. So never look only at "percent correct".
 

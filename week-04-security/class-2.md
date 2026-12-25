@@ -13,7 +13,7 @@
 
 Every program has mistakes. One day you must repair yours. With 100 devices in 20 villages, you cannot go with a USB cable. **OTA** (over the air) sends the new program through the internet.
 
-OTA is also the biggest door for an attacker. If he can send a program, he owns all your devices. So a safe update has these steps:
+OTA is also the biggest door for an attacker. If attackers can send a program, they own all your devices. So a safe update has these steps:
 
 ```mermaid
 flowchart TD

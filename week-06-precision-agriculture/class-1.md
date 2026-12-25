@@ -241,9 +241,9 @@ Many farmers keep rice fields under water all the time. This costs much diesel o
 3. When the water is **15 cm below the soil surface**, irrigate again until there are about 5 cm of water on the field.
 4. **Exception:** from one week before to one week after flowering, always keep water on the field.
 
-**Where IoT helps:** a distance or pressure sensor in the pipe measures the level. LoRa sends it to the pump owner. He sees all fields on one page and starts the pump only where it is needed.
+**Where IoT helps:** a distance or pressure sensor in the pipe measures the level. LoRa sends it to the pump owner. The owner sees all fields on one page and starts the pump only where it is needed.
 
-In Bangladesh one pump often serves many farmers. So the **pump owner** is your customer, not every single farmer. He pays the electricity bill.
+In Bangladesh one pump often serves many farmers. So the **pump owner** is your customer, not every single farmer. The owner pays the electricity bill.
 
 > **বাংলা অনুবাদ**
 >

@@ -234,7 +234,7 @@ Buyers from Europe and America send auditors. They ask for **proof**, not for wo
 2. The network was off for 20 minutes. Which time must be in the database: the time of measuring or the time of arrival?
 3. A sensor shows 0.6 °C in ice water. What do you do?
 4. Why does the geofence have a margin?
-5. A friend wants to sell truck tracking to many companies. What does he need first?
+5. A friend wants to sell truck tracking to many companies. What does your friend need first?
 
 <details>
 <summary>Answers (উত্তর)</summary>

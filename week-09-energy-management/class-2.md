@@ -127,7 +127,7 @@ A lead-acid battery that is often completely empty dies in some months. So a gua
 
 **Solar irrigation.** With solar you do not need a battery. Pump when the sun shines, and store **water** in a high tank. Water is the cheapest battery! Your controller from Week 6 fits here: tank level, soil, dry-run protection.
 
-**Solar for a factory roof.** Factories use much power at daytime, exactly when the sun shines. In Bangladesh **net metering** lets them sell extra power to the grid. The rules changed in 2025: also single-phase customers can join, and the system can be as big as the sanctioned load. In September 2026 a better price for extra power was announced: 10.50 taka per unit for three years, for systems that are installed by 28 February 2027. Read the newest rules at [SREDA](https://www.sreda.gov.bd) before you promise something.
+**Solar for a factory roof.** Factories use much power at daytime, exactly when the sun shines. In Bangladesh **net metering** lets them sell extra power to the grid. The rules changed in 2025: also single-phase customers can join, and the system can be as big as the sanctioned load. In September 2026 a better price for extra power was announced: 10.50 taka per unit until 28 February 2030, for systems that are installed by 28 February 2027. Read the newest rules at [SREDA](https://www.sreda.gov.bd) before you promise something.
 
 **Your part as an IoT engineer:** monitoring. Dust, a broken string or a dead inverter can cost 20% of the energy for months, and nobody sees it. Compare the real energy with the expected energy every day. That is again a digital twin (Week 7).
 
@@ -141,7 +141,7 @@ A lead-acid battery that is often completely empty dies in some months. So a gua
 >
 > **সোলার সেচ:** ব্যাটারি লাগে না। রোদ থাকলে পাম্প চালিয়ে উঁচু ট্যাংকে **পানি** জমান। পানিই সবচেয়ে সস্তা ব্যাটারি!
 >
-> **কারখানার ছাদে সোলার:** কারখানা দিনে বেশি বিদ্যুৎ খায়, ঠিক যখন রোদ থাকে। **নেট মিটারিং** এ বাড়তি বিদ্যুৎ গ্রিডে বিক্রি করা যায়। ২০২৫ সালে নিয়ম বদলেছে: সিঙ্গেল ফেজ গ্রাহকও পারবেন এবং অনুমোদিত লোডের সমান বড় সিস্টেম করা যায়। সেপ্টেম্বর ২০২৬ এ ঘোষণা এসেছে: ২৮ ফেব্রুয়ারি ২০২৭ এর মধ্যে বসানো সিস্টেমের বাড়তি বিদ্যুতের দাম তিন বছর প্রতি ইউনিট ১০.৫০ টাকা। প্রতিশ্রুতি দেওয়ার আগে SREDA তে নতুন নিয়ম পড়ুন।
+> **কারখানার ছাদে সোলার:** কারখানা দিনে বেশি বিদ্যুৎ খায়, ঠিক যখন রোদ থাকে। **নেট মিটারিং** এ বাড়তি বিদ্যুৎ গ্রিডে বিক্রি করা যায়। ২০২৫ সালে নিয়ম বদলেছে: সিঙ্গেল ফেজ গ্রাহকও পারবেন এবং অনুমোদিত লোডের সমান বড় সিস্টেম করা যায়। সেপ্টেম্বর ২০২৬ এ ঘোষণা এসেছে: ২৮ ফেব্রুয়ারি ২০২৭ এর মধ্যে বসানো সিস্টেমের বাড়তি বিদ্যুতের দাম ২৮ ফেব্রুয়ারি ২০৩০ পর্যন্ত প্রতি ইউনিট ১০.৫০ টাকা। প্রতিশ্রুতি দেওয়ার আগে SREDA তে নতুন নিয়ম পড়ুন।
 >
 > **IoT ইঞ্জিনিয়ার হিসেবে আপনার কাজ:** পর্যবেক্ষণ। ধুলা বা নষ্ট ইনভার্টারে মাসের পর মাস ২০% বিদ্যুৎ নষ্ট হতে পারে, কেউ দেখে না। প্রতিদিন আসল আর প্রত্যাশিত বিদ্যুৎ তুলনা করুন।
 

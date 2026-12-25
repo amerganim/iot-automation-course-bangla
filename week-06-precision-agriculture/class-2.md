@@ -234,7 +234,7 @@ An oxygen sensor needs cleaning and calibration again and again. Sell this work 
 - Cost: 1,080 × 6.04 taka = 6,523 taka per season
 - Smart control saves 30%: **about 1,960 taka per season**
 
-If your system costs 15,000 taka, the electricity alone needs more than 7 seasons to pay it back. A farmer will say no, and he is right!
+If your system costs 15,000 taka, the electricity alone needs more than 7 seasons to pay it back. A farmer will say no, and that is the right answer!
 
 **Example B: one fish pond.** The fish are worth 300,000 taka. The aerator stops at 3 at night, and nobody knows. An alarm system for 12,000 taka that saves the fish **one time** has paid for itself 25 times.
 
@@ -264,7 +264,7 @@ If your system costs 15,000 taka, the electricity alone needs more than 7 season
 2. The internet is off. Should the irrigation controller stop working?
 3. Why does the pH controller wait after every dose?
 4. When is the oxygen in a pond lowest?
-5. A customer wants to save 2,000 taka per year with a system for 20,000 taka. What do you tell him?
+5. A customer wants to save 2,000 taka per year with a system for 20,000 taka. What do you tell this customer?
 
 <details>
 <summary>Answers (উত্তর)</summary>

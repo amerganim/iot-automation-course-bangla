@@ -172,7 +172,7 @@ Every 70 seconds one shirt comes out: 3,600 ÷ 70 = **51 per hour**. Give the sl
 
 ## 5. Andon: help in one second
 
-A needle breaks. The operator raises her hand. The supervisor is far away and does not see it. Eight minutes are gone, and 30 people behind her have less work.
+A needle breaks. The operator raises a hand. The supervisor is far away and does not see it. Eight minutes are gone, and 30 people further down the line have less work.
 
 **Andon** is a Japanese idea. The operator presses a button. A light turns on, and the mechanic gets a message. We measure two times:
 - how long until somebody **comes**
