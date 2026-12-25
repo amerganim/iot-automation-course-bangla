@@ -46,7 +46,7 @@ Two numbers are important:
 
 ```text
 Rain in 2 days: 0.0 mm (chance 0 %)
-The field loses about 2.6 mm of water today.
+The field loses about 2.5 mm of water today.
 Decision: watering is allowed.
 ```
 
