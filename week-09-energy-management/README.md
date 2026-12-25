@@ -42,9 +42,9 @@
 |---|---|---|
 | PZEM-004T v3 (100 A version with a clamp) | 9.1 | read the lesson and use the [device simulator](../tools/device_simulator.py) |
 | 10k potentiometer, 3 LEDs with 220 Ω | 9.2 | - |
-| INA219 module, relay module, 12 V battery **with fuse** | 9.3 | a 9 V or 12 V DC adapter in place of the battery |
+| INA219 module, relay module, small 12 V lamp or fan, 12 V battery **with fuse** | 9.3 | a 9 V or 12 V DC adapter in place of the battery |
 
-> **বাংলা:** PZEM-004T v3 (ক্ল্যাম্পসহ ১০০ অ্যাম্পিয়ার ভার্সন), একটি পটেনশিওমিটার, ৩টি LED, INA219 মডিউল, রিলে মডিউল এবং **ফিউজসহ** ১২ ভোল্ট ব্যাটারি লাগবে। ব্যাটারি না থাকলে ৯ বা ১২ ভোল্টের DC অ্যাডাপ্টার দিয়েও Lab 9.3 করা যায়।
+> **বাংলা:** PZEM-004T v3 (ক্ল্যাম্পসহ ১০০ অ্যাম্পিয়ার ভার্সন), একটি পটেনশিওমিটার, ৩টি LED, INA219 মডিউল, রিলে মডিউল, ১২ ভোল্টের ছোট বাতি বা ফ্যান এবং **ফিউজসহ** ১২ ভোল্ট ব্যাটারি লাগবে। ব্যাটারি না থাকলে ৯ বা ১২ ভোল্টের DC অ্যাডাপ্টার দিয়েও Lab 9.3 করা যায়।
 
 ## New words
 

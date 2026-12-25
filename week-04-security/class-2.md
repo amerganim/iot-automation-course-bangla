@@ -30,6 +30,8 @@ flowchart TD
 
 The flash memory has two places for a program. The old one stays until the new one is good. If the power goes off in the middle, nothing is lost.
 
+Lab 4.3 does all steps up to the restart. The last part, going back to the old program by itself, is in the template of [Week 10](../week-10-deployment-and-scale/class-2.md#4-managing-a-fleet).
+
 **Never update all devices together.** First 1 device, then 5, then 20, then all. Wait one day between the steps.
 
 > **বাংলা অনুবাদ**
@@ -46,6 +48,8 @@ The flash memory has two places for a program. The old one stays until the new o
 > ৬. সার্ভারে পৌঁছাতে না পারলে পুরনো প্রোগ্রামে ফিরে যাওয়া।
 >
 > ফ্ল্যাশ মেমরিতে প্রোগ্রামের জন্য দুটি জায়গা থাকে। নতুনটি ভালো প্রমাণিত না হওয়া পর্যন্ত পুরনোটি থেকে যায়।
+>
+> Lab 4.3 এ রিস্টার্ট পর্যন্ত সব ধাপ আছে। শেষ অংশটি, অর্থাৎ নিজে নিজে পুরনো প্রোগ্রামে ফিরে যাওয়া, আছে [Week 10](../week-10-deployment-and-scale/class-2.md#4-managing-a-fleet) এর টেমপ্লেটে।
 >
 > **কখনো সব ডিভাইস একসাথে আপডেট করবেন না।** প্রথমে ১টি, তারপর ৫টি, তারপর ২০টি, তারপর সব। প্রতি ধাপের মাঝে একদিন অপেক্ষা করুন।
 

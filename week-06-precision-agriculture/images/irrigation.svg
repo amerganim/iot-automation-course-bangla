@@ -50,5 +50,5 @@
 <circle cx='170' cy='473.0' r='5' fill='#e8710a'/>
 <circle cx='510' cy='473.0' r='5' fill='#e8710a'/>
 <text x='524' y='478.0' font-size='15' text-anchor='start' font-weight='400' fill='#101828' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>IN</text>
-<text x='380.0' y='525' font-size='14' text-anchor='middle' font-weight='600' fill='#b42318' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>The pump has its own 12 V supply. Do not take pump power from the ESP32.</text>
+<text x='380.0' y='525' font-size='14' text-anchor='middle' font-weight='600' fill='#b42318' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>The pump has its own supply: 5 V for a 5 V pump, 12 V for a 12 V pump.</text>
 </svg>

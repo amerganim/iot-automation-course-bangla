@@ -26,7 +26,7 @@ Karim (an example) has a plant nursery with 600 pots. One worker waters by hand,
 
 | Part | Pieces | About (BDT, Dec 2026) |
 |---|---|---|
-| ESP32-S3 board (8 MB flash or more) | 1 | 950 to 1,490 |
+| ESP32-S3 board (8 MB flash or more) | 1 | 940 to 1,760 |
 | Capacitive soil sensor | 1 + 1 spare | 270 to 430 each |
 | Flow meter YF-S201 | 1 | 350 to 500 |
 | Float switch for the tank | 1 | 110 to 150 |
@@ -35,23 +35,23 @@ Karim (an example) has a plant nursery with 600 pots. One worker waters by hand,
 | Button, LED, resistors 220 Ω, 4.7 kΩ, 10 kΩ, 20 kΩ | 1 | ask your shop |
 | Box IP65, cable glands, terminals, hose, clips | 1 | ask your shop |
 
-The first five lines are together about 1,700 to 2,700 taka. The boring parts (pump, box, supply, hose) can cost as much again.
+The first five lines are together about 2,000 to 3,400 taka, with the spare sensor. The boring parts (pump, box, supply, hose) can cost as much again.
 
-> **বাংলা:** প্রথম পাঁচটির মোট দাম প্রায় ১,৭০০ থেকে ২,৭০০ টাকা। পাম্প, বাক্স, পাওয়ার সাপ্লাই ও পাইপে আরও ততটাই লাগতে পারে। দাম ডিসেম্বর ২০২৬ এর, কেনার আগে দেখে নিন।
+> **বাংলা:** বাড়তি সেন্সরসহ প্রথম পাঁচটির মোট দাম প্রায় ২,০০০ থেকে ৩,৪০০ টাকা। পাম্প, বাক্স, পাওয়ার সাপ্লাই ও পাইপে আরও ততটাই লাগতে পারে। দাম ডিসেম্বর ২০২৬ এর, কেনার আগে দেখে নিন।
 
 ## 3. Wiring
 
 ![Wiring of the irrigation controller](images/wiring.svg)
 
 - The YF-S201 gives 5 V pulses, but the ESP32 takes only 3.3 V. So: yellow wire → 10 kΩ → GPIO 7, and 20 kΩ from GPIO 7 to GND. Also put 4.7 kΩ between the yellow and the red wire. Some versions of this sensor can only pull the signal down, and this resistor pulls it up again.
-- The pump has its **own** 12 V supply with a fuse. The relay only switches the plus wire of the pump. A diode at the pump protects the relay contact (stripe to plus).
+- The pump has its **own** 12 V supply with a fuse. The relay only switches the plus wire of the pump: 12 V plus → fuse → COM, and NO → pump plus ([picture in Week 3](../../week-03-cloud-and-dashboards/class-1.md#5-relay-control-a-big-load)). A diode at the pump protects the relay contact (stripe to plus).
 - The relay is on GPIO 41, never on GPIO 40. The chip makes GPIO 40 HIGH at every start, and the pump would run for a moment.
 - **A 220 V pump?** Then the relay switches only the coil of a contactor, and a licensed electrician builds this part.
 
 > **বাংলা অনুবাদ**
 >
 > - YF-S201 এর পালস ৫ ভোল্টের, কিন্তু ESP32 নেয় মাত্র ৩.৩ ভোল্ট। তাই: হলুদ তার → ১০ কিলোওহম → GPIO 7, আর GPIO 7 থেকে GND তে ২০ কিলোওহম। হলুদ ও লাল তারের মাঝেও ৪.৭ কিলোওহম দিন। এই সেন্সরের কিছু ভার্সন সিগন্যাল শুধু নিচে নামাতে পারে, এই রেজিস্টর তাকে আবার উপরে তোলে।
-> - পাম্পের **নিজের** ১২ ভোল্ট সাপ্লাই ও ফিউজ থাকবে। রিলে শুধু পাম্পের প্লাস তার অন-অফ করে। পাম্পের দুই মাথায় একটি ডায়োড দিন (দাগ প্লাসের দিকে)।
+> - পাম্পের **নিজের** ১২ ভোল্ট সাপ্লাই ও ফিউজ থাকবে। রিলে শুধু পাম্পের প্লাস তার অন-অফ করে: ১২ ভোল্টের প্লাস → ফিউজ → COM, আর NO → পাম্পের প্লাস ([Week 3 এর ছবি](../../week-03-cloud-and-dashboards/class-1.md#5-relay-control-a-big-load))। পাম্পের দুই মাথায় একটি ডায়োড দিন (দাগ প্লাসের দিকে)।
 > - রিলে থাকে GPIO 41 এ, কখনো GPIO 40 এ নয়। প্রতিবার চালু হওয়ার সময় চিপ GPIO 40 কে HIGH করে দেয়, তখন পাম্প এক মুহূর্ত চলে।
 > - **২২০ ভোল্টের পাম্প?** তাহলে রিলে শুধু কন্টাক্টরের কয়েল চালাবে, আর সেই অংশ লাইসেন্সধারী ইলেকট্রিশিয়ান বানাবেন।
 

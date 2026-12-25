@@ -4,6 +4,7 @@
 
 class BatteryGuard {
  public:
+  // Numbers for a 12 V lead-acid battery. For an adapter see the table in Lab 9.3.
   float cutVolts = 11.8f;        // lower than this: turn off the load
   float returnVolts = 12.6f;     // higher than this: turn it on again
   uint32_t waitMs = 10000;       // a motor start makes a short voltage drop. Wait.

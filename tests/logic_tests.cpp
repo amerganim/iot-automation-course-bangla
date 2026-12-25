@@ -164,6 +164,22 @@ void testBattery() {
   CHECK(!empty.update(20000, 12.3f));
   CHECK(!empty.update(30000, 12.8f));
   CHECK(empty.update(40000, 12.8f));                    // the sun came back
+
+  BatteryGuard lesson;                                  // the test of Lab 9.3: a full battery must look empty
+  lesson.cutVolts = 15.0f;
+  lesson.returnVolts = 16.0f;
+  for (uint32_t t = 0; t <= 60000; t += 1000) CHECK(!lesson.update(t, 12.8f));
+
+  BatteryGuard normal, adapter9, adapter12;             // the table for adapters in Lab 9.3
+  adapter9.cutVolts = 8.0f;
+  adapter9.returnVolts = 8.6f;
+  adapter12.cutVolts = 11.0f;
+  adapter12.returnVolts = 11.6f;
+  for (uint32_t t = 0; t <= 60000; t += 1000) {
+    CHECK(!normal.update(t, 9.0f));                     // 9 V looks like an empty battery
+    CHECK(adapter9.update(t, 9.0f));
+    CHECK(adapter12.update(t, 12.0f));
+  }
 }
 
 void testAnomaly() {

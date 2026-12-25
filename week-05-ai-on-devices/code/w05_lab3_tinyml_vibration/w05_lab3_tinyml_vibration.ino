@@ -14,7 +14,7 @@
 const int SAMPLES = 200;
 const unsigned long SAMPLE_TIME = 5000;
 const int ALARM_PIN = 39;
-const int NEED_IN_ROW = 3;               // 3 bad seconds one after another
+const int NEED_IN_ROW = 3;               // 3 bad seconds one after another. Real machine: 10
 
 Adafruit_MPU6050 mpu;
 float ax[SAMPLES], ay[SAMPLES], az[SAMPLES];

@@ -119,11 +119,11 @@ Buy only the set for the next weeks. Do not buy everything on the first day. Pri
 | INA219 current sensor | 1 | 160 |
 | PZEM-004T v3 energy meter with clamp | 1 | about 1,750 |
 | **Sum** | | **about 3,100 to 3,800** |
-| Only for Lab 9.3: 9 V or 12 V DC adapter, or a 12 V battery **with fuse** | 1 | ask your shop |
+| Only for Lab 9.3: small 12 V lamp or fan, and a 9 V or 12 V DC adapter (or a 12 V battery **with fuse**) | 1 | ask your shop |
 | For the final project "irrigation": flow meter YF-S201 | 1 | 350 to 500 |
 | Only for real pH measurements: pH sensor with module | 1 | about 2,650 |
 
-> **বাংলা:** **সেট ৩:** মাটির সেন্সর, ছোট পাম্প, ফ্লোট সুইচ, RC522, DS18B20, GPS, INA219 ও PZEM-004T এনার্জি মিটার, মোট প্রায় ৩,১০০ থেকে ৩,৮০০ টাকা। সবগুলো একসাথে কিনবেন না: যে বিষয়ে কাজ করতে চান (খামার, কারখানা, গাড়ি বা বিদ্যুৎ) সেটির যন্ত্রাংশ আগে কিনুন।
+> **বাংলা:** **সেট ৩:** মাটির সেন্সর, ছোট পাম্প, ফ্লোট সুইচ, RC522, DS18B20, GPS, INA219 ও PZEM-004T এনার্জি মিটার, মোট প্রায় ৩,১০০ থেকে ৩,৮০০ টাকা। Lab 9.3 এর জন্য আরও লাগবে ১২ ভোল্টের ছোট বাতি বা ফ্যান এবং ৯ বা ১২ ভোল্টের অ্যাডাপ্টার (অথবা **ফিউজসহ** ব্যাটারি)। সবগুলো একসাথে কিনবেন না: যে বিষয়ে কাজ করতে চান (খামার, কারখানা, গাড়ি বা বিদ্যুৎ) সেটির যন্ত্রাংশ আগে কিনুন।
 
 ### Set 4: for people who want to work in factories
 

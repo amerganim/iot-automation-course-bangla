@@ -148,6 +148,8 @@ problem:  97 %   thinking time: ... us   ALARM
 
 The thinking time is in microseconds. 1000 microseconds are 1 millisecond.
 
+The program waits for 3 bad seconds one after another, so you see the alarm quickly. For a real machine write `NEED_IN_ROW = 10` (see part 3).
+
 5. **Test like a professional:** try 5 situations that were not in your training. Hold the table. Change the fan speed. Put the fan on a soft cloth. When does the model fail? Write it down.
 
 > **বাংলা অনুবাদ**
@@ -155,7 +157,7 @@ The thinking time is in microseconds. 1000 microseconds are 1 millisecond.
 > ১. নতুন `model.h` ফাইলটি ল্যাবের ফোল্ডারে কপি করুন। পুরনোটির জায়গায় বসবে।  
 > ২. সংযোগ Lab 5.2 এর মতোই। **GPIO 39** এ একটি **active** বাজার (buzzer) বা LED লাগান।  
 > ৩. আপলোড করুন। ইন্টারনেট লাগবে না।  
-> ৪. ফ্যান স্বাভাবিক চালান, তারপর আবার পাখায় টেপ লাগিয়ে চালান। সমস্যা হলে শতাংশ বেড়ে যাবে এবং ALARM আসবে।  
+> ৪. ফ্যান স্বাভাবিক চালান, তারপর আবার পাখায় টেপ লাগিয়ে চালান। সমস্যা হলে শতাংশ বেড়ে যাবে এবং ALARM আসবে। এই প্রোগ্রাম পরপর ৩টি খারাপ সেকেন্ডের অপেক্ষা করে। আসল মেশিনের জন্য `NEED_IN_ROW = 10` লিখুন।  
 > ৫. **পেশাদারের মতো পরীক্ষা করুন:** ট্রেনিং এ ছিল না এমন ৫টি অবস্থা চেষ্টা করুন। টেবিল ধরে রাখুন, ফ্যানের গতি বদলান, নরম কাপড়ের ওপর রাখুন। মডেল কখন ভুল করে তা লিখে রাখুন।
 
 ## 5. Two diseases of a model

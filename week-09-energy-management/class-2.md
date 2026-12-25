@@ -101,12 +101,28 @@ A lead-acid battery that is often completely empty dies in some months. So a gua
 
 1. Install the library `Adafruit INA219`.
 2. **A fuse comes first**, close to the battery plus. For this lab use 3 A or less.
-3. Connect like the picture: SDA **GPIO 8**, SCL **GPIO 9**, relay for the load **GPIO 41**. Battery minus and ESP32 GND must be connected.
-4. Upload [w09_lab3_solar_battery.ino](code/w09_lab3_solar_battery/w09_lab3_solar_battery.ino).
+3. Connect the thick wires like the picture: battery plus → fuse → VIN+ → VIN- → COM of the relay → NO → load plus → load minus → battery minus. Our load is a small 12 V lamp or fan (less than 2 A).
+4. Connect the thin wires: SDA **GPIO 8**, SCL **GPIO 9**, IN of the relay **GPIO 41**. Battery minus and ESP32 GND must be connected.
+5. Check plus and minus one more time. Connect the battery as the **last** part.
+6. Upload [w09_lab3_solar_battery.ino](code/w09_lab3_solar_battery/w09_lab3_solar_battery.ino).
 
 **You should see:** `12.48 V  0.85 A  10.6 W  used 0.42 Wh  load on`
 
-5. **Test the guard without an empty battery:** change `cutVolts` in [battery_logic.h](code/w09_lab3_solar_battery/battery_logic.h) to `15.0` and upload. Now every battery looks empty: the load does not start, and you see `load OFF (battery is low)`. Then change it back to `11.8`.
+7. **Test the guard without an empty battery:** in [battery_logic.h](code/w09_lab3_solar_battery/battery_logic.h) change `cutVolts` to `15.0f` and `returnVolts` to `16.0f`, and upload. Now every battery looks empty: the load does not start, and you see `load OFF (battery is low)`. Then write the old numbers again.
+
+**Why does the INA219 come before the relay?** The board must see the battery also when the load is off. Only then it knows when the battery is good again.
+
+**You see `load OFF` with a good battery?** Press RST. The board must see the battery when it starts.
+
+**You use an adapter and not a battery?** Then write other numbers in `battery_logic.h`. If not, a 9 V adapter looks like an empty battery:
+
+| You use | `cutVolts` | `returnVolts` |
+|---|---|---|
+| 12 V lead-acid battery | `11.8f` | `12.6f` |
+| 12 V adapter | `11.0f` | `11.6f` |
+| 9 V adapter | `8.0f` | `8.6f` |
+
+For a LiFePO4 battery take the numbers from its manual.
 
 **Danger:** a 12 V battery does not give an electric shock, but a short circuit makes hundreds of amps. The wire glows and starts a fire. Take off metal rings and watches.
 
@@ -114,9 +130,17 @@ A lead-acid battery that is often completely empty dies in some months. So a gua
 >
 > ১. `Adafruit INA219` লাইব্রেরি ইনস্টল করুন।  
 > ২. **আগে ফিউজ**, ব্যাটারির প্লাসের একদম কাছে। এই ল্যাবে ৩ অ্যাম্পিয়ার বা কম।  
-> ৩. ছবি দেখে সংযোগ দিন। ব্যাটারির মাইনাস ও ESP32 এর GND যুক্ত থাকতে হবে।  
-> ৪. আপলোড করলে ভোল্ট, অ্যাম্পিয়ার, ওয়াট ও খরচ হওয়া শক্তি দেখাবে।  
-> ৫. **খালি ব্যাটারি ছাড়াই পরীক্ষা:** `cutVolts` এর মান `15.0` করে আপলোড করুন। এখন সব ব্যাটারিই খালি মনে হবে: লোড চালু হবে না এবং `load OFF (battery is low)` দেখাবে। তারপর আবার `11.8` করুন।
+> ৩. ছবি দেখে মোটা তারগুলো লাগান: ব্যাটারির প্লাস → ফিউজ → VIN+ → VIN- → রিলের COM → NO → লোডের প্লাস → লোডের মাইনাস → ব্যাটারির মাইনাস। লোড হবে ১২ ভোল্টের ছোট বাতি বা ফ্যান (২ অ্যাম্পিয়ারের কম)।  
+> ৪. চিকন তারগুলো লাগান: SDA **GPIO 8**, SCL **GPIO 9**, রিলের IN **GPIO 41**। ব্যাটারির মাইনাস ও ESP32 এর GND যুক্ত থাকতে হবে।  
+> ৫. প্লাস ও মাইনাস আরেকবার মিলিয়ে নিন। ব্যাটারি লাগাবেন **সবার শেষে**।  
+> ৬. আপলোড করলে ভোল্ট, অ্যাম্পিয়ার, ওয়াট ও খরচ হওয়া শক্তি দেখাবে।  
+> ৭. **খালি ব্যাটারি ছাড়াই পরীক্ষা:** `cutVolts` এর মান `15.0f` ও `returnVolts` এর মান `16.0f` করে আপলোড করুন। এখন সব ব্যাটারিই খালি মনে হবে: লোড চালু হবে না এবং `load OFF (battery is low)` দেখাবে। তারপর আগের মান আবার লিখুন।
+>
+> **INA219 রিলের আগে কেন?** লোড বন্ধ থাকলেও বোর্ডকে ব্যাটারির ভোল্টেজ দেখতে হবে। না হলে ব্যাটারি আবার ভালো হয়েছে কি না, সে জানতে পারবে না।
+>
+> **ভালো ব্যাটারি, তবু `load OFF`?** RST চাপুন। চালু হওয়ার সময়ই বোর্ডকে ব্যাটারি দেখতে হয়।
+>
+> **ব্যাটারির বদলে অ্যাডাপ্টার?** তাহলে `battery_logic.h` এ উপরের টেবিলের মান লিখুন। না হলে ৯ ভোল্টের অ্যাডাপ্টারকে খালি ব্যাটারি মনে হবে। LiFePO4 ব্যাটারির মান তার ম্যানুয়ালে পাবেন।
 >
 > **বিপদ:** ১২ ভোল্ট ব্যাটারিতে শক লাগে না, কিন্তু শর্ট সার্কিটে শত শত অ্যাম্পিয়ার কারেন্ট যায়। তার লাল হয়ে আগুন ধরে যায়। ধাতব আংটি ও ঘড়ি খুলে রাখুন।
 

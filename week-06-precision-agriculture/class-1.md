@@ -209,36 +209,52 @@ The brain is in the file [irrigation_logic.h](code/w06_lab2_smart_irrigation/irr
 
 ## 5. From LED to a real pump
 
+**First the small pump from your shopping list.** The relay is only a switch in its plus wire:
+
+1. Read the label of the pump: 5 V or 12 V? Its supply must have the same voltage. **A 5 V pump breaks with 12 V.**
+2. The pump has its **own** supply. For a 5 V pump take an old phone charger and an old USB cable. Pull out the charger, then cut the cable. Red is normally plus and black is minus. Measure it with the multimeter.
+3. Supply plus → COM of the relay. NO → pump plus. Pump minus → supply minus. See the [picture in Week 3](../week-03-cloud-and-dashboards/class-1.md#5-relay-control-a-big-load).
+4. Put the pump completely under water before it runs. Relay and ESP32 stay dry, higher than the water.
+
+**Later the big pump:**
+
 ```mermaid
 flowchart TD
     E[ESP32<br>3.3 V] --> R[Relay module<br>or 24 V relay]
     R --> K[Contactor<br>in a closed panel]
     K --> P[220 V or 3-phase pump]
-    T[Float switch] --> E
-    T -.->|also stops directly| K
+    T[Float switch 1] --> E
+    F[Float switch 2] -->|stops directly| K
 ```
 
 | Load | Switch it with |
 |---|---|
-| Small 12 V DC pump or valve | relay module or MOSFET module |
+| Small DC pump or valve, 5 V or 12 V | relay module or MOSFET module |
 | 220 V pump, 1 HP and more | relay + **contactor** + overload protection. A licensed electrician does this |
 | Several zones with one pump | one 12 or 24 V **solenoid valve** for each zone |
 
 **Three professional tips:**
 
 1. A pump motor takes 5 to 7 times more current at the start. A small relay contact can weld together, and then the pump never stops. So use a contactor.
-2. Connect the float switch **two times**: to the ESP32 and directly into the contactor line. If the program hangs, the pump still stops.
+2. Use **two** float switches. Number 1 goes to the ESP32. Number 2 goes directly into the line of the contactor, and the electrician connects it. If the program hangs, the pump still stops. **Never connect one switch to both:** then 220 V can reach the ESP32 and your hand.
 3. A valve or relay coil makes a high voltage when it turns off. Put a diode (1N4007) across a DC coil. Most modules have it already.
 
 > **বাংলা অনুবাদ**
 >
-> - **ছোট ১২ ভোল্ট DC পাম্প বা ভালভ:** রিলে মডিউল বা MOSFET মডিউল দিয়ে চালান।
+> **আগে আপনার তালিকার ছোট পাম্প।** রিলে শুধু এর প্লাস তারের একটি সুইচ।  
+> ১. পাম্পের গায়ে দেখুন: ৫ নাকি ১২ ভোল্ট? সাপ্লাইও ঠিক তত ভোল্টের হতে হবে। **৫ ভোল্টের পাম্পে ১২ ভোল্ট দিলে নষ্ট হয়ে যায়।**  
+> ২. পাম্পের **নিজের** সাপ্লাই থাকবে। ৫ ভোল্টের পাম্পের জন্য পুরনো ফোন চার্জার ও পুরনো USB ক্যাবল নিন। আগে চার্জার খুলে রাখুন, তারপর ক্যাবল কাটুন। সাধারণত লাল তার প্লাস, কালো তার মাইনাস। মাল্টিমিটার দিয়ে মেপে নিন।  
+> ৩. সাপ্লাইয়ের প্লাস → রিলের COM। NO → পাম্পের প্লাস। পাম্পের মাইনাস → সাপ্লাইয়ের মাইনাস। [Week 3 এর ছবি](../week-03-cloud-and-dashboards/class-1.md#5-relay-control-a-big-load) দেখুন।  
+> ৪. চালানোর আগে পাম্প পুরোপুরি পানিতে ডোবান। রিলে ও ESP32 থাকবে শুকনো জায়গায়, পানির চেয়ে উঁচুতে।
+>
+> **কোন লোড কী দিয়ে অন-অফ করবেন:**
+> - **ছোট DC পাম্প বা ভালভ:** রিলে মডিউল বা MOSFET মডিউল দিয়ে চালান।
 > - **২২০ ভোল্টের ১ HP বা বড় পাম্প:** রিলে + **কন্টাক্টর** + ওভারলোড সুরক্ষা। এই কাজ লাইসেন্সধারী ইলেকট্রিশিয়ান করবেন।
 > - **এক পাম্পে কয়েকটি জোন:** প্রতিটি জোনে একটি ১২ বা ২৪ ভোল্টের **সলিনয়েড ভালভ**।
 >
 > **তিনটি পেশাদার পরামর্শ:**  
 > ১. চালু হওয়ার সময় মোটর ৫ থেকে ৭ গুণ বেশি কারেন্ট নেয়। ছোট রিলের কন্টাক্ট গলে জোড়া লেগে যেতে পারে, তখন পাম্প আর থামে না। তাই কন্টাক্টর ব্যবহার করুন।  
-> ২. ফ্লোট সুইচ **দুই জায়গায়** লাগান: ESP32 তে এবং সরাসরি কন্টাক্টরের লাইনে। প্রোগ্রাম আটকে গেলেও পাম্প বন্ধ হবে।  
+> ২. **দুটি** ফ্লোট সুইচ লাগান। ১ নম্বরটি যাবে ESP32 তে। ২ নম্বরটি ইলেকট্রিশিয়ান সরাসরি কন্টাক্টরের লাইনে লাগাবেন। প্রোগ্রাম আটকে গেলেও পাম্প বন্ধ হবে। **একই সুইচ কখনো দুই জায়গায় লাগাবেন না:** তাহলে ২২০ ভোল্ট ESP32 তে এবং আপনার হাতে চলে আসতে পারে।  
 > ৩. ভালভ বা রিলের কয়েল বন্ধ হওয়ার সময় উচ্চ ভোল্টেজ তৈরি করে। DC কয়েলের দুই মাথায় একটি ডায়োড (1N4007) দিন। বেশিরভাগ মডিউলে এটি আগে থেকেই থাকে।
 
 ## 6. Rice with less water: AWD
