@@ -50,7 +50,7 @@ Write only sentences that are **true for you**. In the interview they will ask a
 
 **Search words** (try all of them): *automation engineer, PLC engineer, maintenance engineer, instrumentation, SCADA engineer, IoT engineer, embedded engineer, utility engineer, energy manager, MES support*.
 
-**Places:** [bdjobs.com](https://bdjobs.com), LinkedIn, the web pages of large groups, sellers of PLC and drives, solar companies, panel builders, building management companies. And people: most good jobs are never published. Tell 20 people exactly what you can do.
+**Places:** [bdjobs.com](https://bdjobs.com), LinkedIn, the web pages of large groups, sellers of PLC and drives, solar companies, panel builders, building management companies. And people: many jobs are never published. Tell 20 people exactly what you can do.
 
 **Exercise (2 hours, very useful):** collect 10 job ads that you like. Make a table: which skill is in how many ads? The top 3 that you do not have are your plan for the next 3 months.
 
@@ -60,7 +60,7 @@ Write only sentences that are **true for you**. In the interview they will ask a
 >
 > **খোঁজার শব্দ:** automation engineer, PLC engineer, maintenance engineer, instrumentation, SCADA engineer, IoT engineer, embedded engineer, utility engineer, energy manager।
 >
-> **কোথায়:** bdjobs, LinkedIn, বড় গ্রুপের ওয়েবসাইট, PLC ও ড্রাইভ বিক্রেতা, সোলার কোম্পানি, প্যানেল নির্মাতা। আর মানুষ: বেশিরভাগ ভালো চাকরির বিজ্ঞাপনই হয় না। ২০ জনকে স্পষ্ট করে বলুন আপনি কী পারেন।
+> **কোথায়:** bdjobs, LinkedIn, বড় গ্রুপের ওয়েবসাইট, PLC ও ড্রাইভ বিক্রেতা, সোলার কোম্পানি, প্যানেল নির্মাতা। আর মানুষ: অনেক চাকরির বিজ্ঞাপনই হয় না। ২০ জনকে স্পষ্ট করে বলুন আপনি কী পারেন।
 >
 > **অনুশীলন:** পছন্দের ১০টি চাকরির বিজ্ঞাপন জোগাড় করুন। কোন দক্ষতা কয়টিতে চেয়েছে, টেবিল বানান। যে ৩টি আপনার নেই, সেগুলোই আগামী ৩ মাসের পরিকল্পনা।
 >

@@ -8,6 +8,10 @@ This is independent study material. It is not an official course of any school o
 
 **Start here:** [Safety, software and equipment list](start/README.md), then [Week 0](week-00-basics/README.md).
 
+**You need:** a PC with 8 GB memory, about 2,300 to 3,850 taka for the [first set of parts](start/README.md#equipment), and 10 to 17 hours in a week. You do not need to know anything before. The programs are free.
+
+> **বাংলা:** **যা লাগবে:** ৮ GB মেমরির একটি পিসি, [প্রথম সেট যন্ত্রাংশের](start/README.md#equipment) জন্য প্রায় ২,৩০০ থেকে ৩,৮৫০ টাকা এবং সপ্তাহে ১০ থেকে ১৭ ঘণ্টা সময়। আগে থেকে কিছু জানতে হবে না। প্রোগ্রামগুলো বিনামূল্যের।
+
 ## Course map
 
 | Week | Topic | You can do this afterwards |

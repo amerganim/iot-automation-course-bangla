@@ -46,7 +46,7 @@ The network in a truck or a factory is never perfect. A cheap logger sends a val
 A professional logger works like a careful person with a notebook:
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Measure] --> B[Write to flash<br>with date and time]
     B --> C{Network OK?}
     C -->|no| A

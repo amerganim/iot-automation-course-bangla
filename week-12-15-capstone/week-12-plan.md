@@ -87,7 +87,7 @@ The box "not now" is the most important one. It protects you from a project that
 One picture with boxes and arrows. Write on every arrow: what goes there, and how.
 
 ```mermaid
-flowchart LR
+flowchart TD
     S[Soil sensor] -->|0-3 V| E[ESP32-S3]
     T[Float switch] -->|on / off| E
     E -->|relay| P[Pump]

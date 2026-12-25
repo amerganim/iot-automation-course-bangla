@@ -23,7 +23,7 @@
 
 A prototype answers: "Is it possible?" A product answers: "Can the customer **trust** it?"
 
-**A simple rule for the price:** the prototype is 20% of the work. The way to a product is the other 80%. Calculate this in your offers!
+**A rule of thumb for the price:** the prototype is only about 20% of the work. The way to a product is the other 80%. Nobody measured this exactly, but it protects you from offers that are too cheap.
 
 > **বাংলা অনুবাদ**
 >
@@ -36,7 +36,7 @@ A prototype answers: "Is it possible?" A product answers: "Can the customer **tr
 >
 > প্রোটোটাইপ উত্তর দেয়: "এটি কি সম্ভব?" পণ্য উত্তর দেয়: "গ্রাহক কি এর ওপর **ভরসা** করতে পারেন?"
 >
-> **দাম ঠিক করার নিয়ম:** প্রোটোটাইপ কাজের ২০%, পণ্য বানাতে লাগে বাকি ৮০%। অফার দেওয়ার সময় এটি হিসাবে ধরুন!
+> **দাম ঠিক করার মোটামুটি নিয়ম:** প্রোটোটাইপ কাজের মাত্র ২০% এর মতো, পণ্য বানাতে লাগে বাকি ৮০%। কেউ এটি নিখুঁতভাবে মাপেনি, কিন্তু নিয়মটি আপনাকে খুব কম দামের অফার থেকে বাঁচাবে।
 
 ## 2. The professional template
 

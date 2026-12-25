@@ -31,7 +31,7 @@ Many factories say: "Our data must not leave the factory." Then a small PC insid
 ## 2. The five programs of our server
 
 ```mermaid
-flowchart LR
+flowchart TD
     D[ESP32 devices] -->|MQTT| M[Mosquitto]
     M --> T[Telegraf]
     T --> I[(InfluxDB)]

@@ -141,16 +141,7 @@ Write a list of 30 people who own or manage something: family, neighbours, shops
 
 ## 6. From the first call to the last payment
 
-```mermaid
-flowchart LR
-    A[Talk] --> B[Site survey]
-    B --> C[Offer]
-    C --> D[Signature<br>50 % advance]
-    D --> E[Build<br>and FAT]
-    E --> F[Install<br>and SAT<br>40 %]
-    F --> G[Handover<br>10 % after 30 days]
-    G --> H[Support<br>every month]
-```
+**Talk → Site survey → Offer → Signature + 50% advance → Build + FAT → Install + SAT + 40% → Handover → last 10% after 30 days → Support every month**
 
 | Step | Paper | Why |
 |---|---|---|

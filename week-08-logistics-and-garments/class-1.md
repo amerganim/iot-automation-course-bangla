@@ -77,16 +77,9 @@ UHF readers are radio devices. For Bangladesh the list of the organization GS1 s
 
 ## 2. The way of a shirt
 
-```mermaid
-flowchart LR
-    A[Fabric store] --> B[Cutting]
-    B --> C[Bundles<br>with cards]
-    C --> D[Sewing lines]
-    D --> E[Quality check]
-    E --> F[Iron and pack]
-    F --> G[Shipping]
-    E -->|repair| D
-```
+**Fabric store → Cutting → Bundles with cards → Sewing lines → Quality check → Iron and pack → Shipping**
+
+A shirt with a mistake goes back from the quality check to the sewing line.
 
 The time problem is **between** the steps. The sewing of one shirt takes some minutes. But the bundle often waits for hours or days in a basket. This waiting material is called **WIP** (work in progress).
 
@@ -95,11 +88,11 @@ If you read the card at the end of every step, the server knows:
 - how long bundles wait, and where
 - if the order can ship on time
 
-You do not need a reader at every machine. Start with **3 points**: after cutting, after sewing, after packing. This already answers 80% of the questions of a merchandiser.
+You do not need a reader at every machine. Start with **3 points**: after cutting, after sewing, after packing. This already answers most questions of a merchandiser.
 
 > **বাংলা অনুবাদ**
 >
-> শার্টের পথ: কাপড়ের গুদাম → কাটিং → কার্ডসহ বান্ডেল → সেলাই লাইন → মান পরীক্ষা → ইস্ত্রি ও প্যাক → শিপমেন্ট।
+> শার্টের পথ: কাপড়ের গুদাম → কাটিং → কার্ডসহ বান্ডেল → সেলাই লাইন → মান পরীক্ষা → ইস্ত্রি ও প্যাক → শিপমেন্ট। ভুল থাকলে শার্টটি মান পরীক্ষা থেকে আবার সেলাই লাইনে ফিরে যায়।
 >
 > সময়ের সমস্যা ধাপগুলোর **মাঝখানে**। একটি শার্ট সেলাইয়ে কয়েক মিনিট লাগে, কিন্তু বান্ডেল ঝুড়িতে ঘণ্টার পর ঘণ্টা, কখনো কয়েক দিন পড়ে থাকে। এই অপেক্ষমাণ মালকে **WIP** বলে।
 >

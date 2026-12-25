@@ -12,7 +12,7 @@
 ## 1. The life of a device
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Material<br>copper, plastic] --> B[Factory<br>chips and boards]
     B --> C[Transport]
     C --> D[Use<br>electricity, repair]

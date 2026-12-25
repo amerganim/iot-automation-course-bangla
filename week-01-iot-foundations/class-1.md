@@ -27,7 +27,7 @@ A sensor alone is not IoT. IoT must give something **useful** to a person.
 ## 2. The parts of an IoT system
 
 ```mermaid
-flowchart LR
+flowchart TD
     S[Sensor] --> E[Device: ESP32-S3]
     E --> N[Network: Wi-Fi, LoRa, 4G]
     N --> C[Server or cloud]
@@ -45,7 +45,7 @@ flowchart LR
 | Dashboard | What must a person know? | Grafana, a phone message |
 | Actuator | What must change in the real world? | Water pump |
 
-Every project in this course has these six parts. When something does not work, check them one by one, from left to right.
+Every project in this course has these six parts. When something does not work, check them one by one, from the sensor to the dashboard.
 
 > **বাংলা অনুবাদ**
 >
@@ -58,7 +58,7 @@ Every project in this course has these six parts. When something does not work, 
 > - **ড্যাশবোর্ড:** মানুষকে দরকারি তথ্য দেখায় বা সতর্ক করে।
 > - **অ্যাকচুয়েটর:** বাস্তবে কাজ করে। যেমন পানির পাম্প।
 >
-> এই কোর্সের প্রতিটি প্রজেক্টে এই ছয়টি অংশ আছে। কিছু কাজ না করলে বাম থেকে ডানে একটি একটি করে পরীক্ষা করুন।
+> এই কোর্সের প্রতিটি প্রজেক্টে এই ছয়টি অংশ আছে। কিছু কাজ না করলে সেন্সর থেকে ড্যাশবোর্ড পর্যন্ত একটি একটি করে পরীক্ষা করুন।
 
 ## 3. Automation, IoT and Industrial IoT
 

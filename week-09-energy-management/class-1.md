@@ -125,9 +125,9 @@ If the 220 V side is off, you see `No answer from the meter.`
 
 An energy audit is detective work. You need a clamp meter, a notebook and one week of data.
 
-**Step 1: the list.** Write all loads: name, kW, hours per day, days per month. Multiply. Sort by units. Usually **5 of them use most of the energy**. Forget the phone chargers.
+**Step 1: the list.** Write all loads: name, kW, hours per day, days per month. Multiply. Sort by units. Usually **a few of them use most of the energy**. Forget the phone chargers.
 
-**Step 2: the night line.** Look at the power at 3 at night when nobody works. This is the **base load**. In many places it is 20 to 40% of the day, and nobody can say why. Go there at night with a torch and find out.
+**Step 2: the night line.** Look at the power at 3 at night when nobody works. This is the **base load**. It is often much bigger than people think, and nobody can say why. Go there at night with a torch and find out.
 
 **Step 3: the usual suspects:**
 
@@ -148,9 +148,9 @@ An energy audit is detective work. You need a clamp meter, a notebook and one we
 >
 > এনার্জি অডিট গোয়েন্দার কাজ। লাগবে একটি ক্ল্যাম্প মিটার, একটি নোটবুক এবং এক সপ্তাহের ডেটা।
 >
-> **ধাপ ১: তালিকা।** সব লোড লিখুন: নাম, কিলোওয়াট, দিনে কত ঘণ্টা, মাসে কত দিন। গুণ করে ইউনিট অনুযায়ী সাজান। সাধারণত **৫টি লোডই বেশিরভাগ বিদ্যুৎ খায়**। ফোনের চার্জারের কথা ভুলে যান।
+> **ধাপ ১: তালিকা।** সব লোড লিখুন: নাম, কিলোওয়াট, দিনে কত ঘণ্টা, মাসে কত দিন। গুণ করে ইউনিট অনুযায়ী সাজান। সাধারণত **অল্প কয়েকটি লোডই বেশিরভাগ বিদ্যুৎ খায়**। ফোনের চার্জারের কথা ভুলে যান।
 >
-> **ধাপ ২: রাতের রেখা।** রাত ৩টায় কেউ যখন কাজ করে না তখন কত বিদ্যুৎ চলছে দেখুন। একে **বেস লোড** বলে। অনেক জায়গায় এটি দিনের ২০ থেকে ৪০%, অথচ কেউ কারণ জানে না। রাতে টর্চ নিয়ে গিয়ে খুঁজে বের করুন।
+> **ধাপ ২: রাতের রেখা।** রাত ৩টায় কেউ যখন কাজ করে না তখন কত বিদ্যুৎ চলছে দেখুন। একে **বেস লোড** বলে। অনেক জায়গায় এটি মানুষ যা ভাবে তার চেয়ে অনেক বেশি, অথচ কেউ কারণ জানে না। রাতে টর্চ নিয়ে গিয়ে খুঁজে বের করুন।
 >
 > **ধাপ ৩: সাধারণ অপরাধী:** কম্প্রেসড এয়ারের লিক (খারাপ সিস্টেমে ২০ থেকে ৩০% বাতাস নষ্ট হয়), খালি চলা মোটর, এসির নোংরা ফিল্টার, অতিরিক্ত ঠান্ডা বা আলো, বাষ্পের লিক, কম পাওয়ার ফ্যাক্টর।
 >

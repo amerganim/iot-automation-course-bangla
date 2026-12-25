@@ -47,7 +47,7 @@ Take 30 photos. The last question is the most important one. Write the answer **
 ## 2. Pilot first, then grow
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[1 device<br>2 weeks] --> B[Pilot: 5 devices<br>1 month]
     B --> C{Success<br>numbers OK?}
     C -->|no| A

@@ -10,20 +10,16 @@ Everybody has problems, also after 20 years. A professional is not a person with
 
 ## 1. The method
 
-```mermaid
-flowchart LR
-    A[Power] --> B[Sensor]
-    B --> C[Board]
-    C --> D[Network]
-    D --> E[Broker]
-    E --> F[Database]
-    F --> G[Dashboard]
-```
+Every system in this course is a chain:
+
+**Power → Sensor → Board → Network → Broker → Database → Dashboard**
+
+> **বাংলা:** এই কোর্সের প্রতিটি সিস্টেম একটি শিকল: পাওয়ার → সেন্সর → বোর্ড → নেটওয়ার্ক → ব্রোকার → ডেটাবেস → ড্যাশবোর্ড।
 
 1. **Read the message.** The first error is the important one.
 2. **Ask: what did I change last?** Go back one step. Does it work again?
-3. **Measure the power first.** About half of all problems are a loose wire, a weak supply or a missing GND.
-4. **Cut the chain in the middle.** Dashboard is empty? Look at the middle first: does the message arrive in MQTTX? Yes: the mistake is on the right side. No: it is on the left side.
+3. **Measure the power first.** Very often it is only a loose wire, a weak supply or a missing GND.
+4. **Cut the chain in the middle.** Dashboard is empty? Look at the middle first: does the message arrive at the broker? You see it in MQTTX. Yes: the mistake comes **after** the broker. No: it comes **before** the broker.
 5. **Change only one thing, then test.** With three changes at once you learn nothing.
 6. **Use a good part for comparison.** Another cable, another sensor, the example program of the lab.
 7. **Write it down.** The same mistake comes back in six months.
@@ -32,8 +28,8 @@ flowchart LR
 >
 > ১. **মেসেজটি পড়ুন।** প্রথম ভুলটিই আসল।  
 > ২. **শেষে কী বদলেছি?** এক ধাপ পেছনে যান। আবার কাজ করছে?  
-> ৩. **আগে পাওয়ার মাপুন।** প্রায় অর্ধেক সমস্যা হলো ঢিলা তার, দুর্বল সাপ্লাই বা GND না থাকা।  
-> ৪. **শিকলটি মাঝখানে ভাগ করুন।** ড্যাশবোর্ড খালি? আগে মাঝখানে দেখুন: MQTTX এ মেসেজ আসে? এলে ভুল ডান দিকে, না এলে বাম দিকে।  
+> ৩. **আগে পাওয়ার মাপুন।** খুব প্রায়ই কারণটি শুধু ঢিলা তার, দুর্বল সাপ্লাই বা GND না থাকা।  
+> ৪. **শিকলটি মাঝখানে ভাগ করুন।** ড্যাশবোর্ড খালি? আগে মাঝখানে দেখুন: ব্রোকারে মেসেজ আসে? MQTTX এ দেখা যায়। এলে ভুল ব্রোকারের **পরে**, না এলে ব্রোকারের **আগে**।  
 > ৫. **একবারে একটি জিনিস বদলে পরীক্ষা করুন।** তিনটি একসাথে বদলালে কিছুই শেখা যায় না।  
 > ৬. **ভালো একটি অংশ দিয়ে মেলান:** অন্য ক্যাবল, অন্য সেন্সর, ল্যাবের উদাহরণ প্রোগ্রাম।  
 > ৭. **লিখে রাখুন।** ছয় মাস পরে একই ভুল আবার আসবে।

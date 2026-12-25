@@ -83,9 +83,9 @@ Buy only the set for the next weeks. Do not buy everything on the first day. Pri
 | Digital multimeter | 1 | 640 to 1,080 |
 | **Sum** | | **about 2,300 to 3,850** |
 
-**With Set 1 alone you can do about 35 of the 45 labs.** The page of every week tells you what to use in place of a missing part.
+**With Set 1 alone you can do 37 of the 45 labs.** In some of them an LED takes the place of a relay or pump, and the potentiometer takes the place of a sensor. Only eight labs need more parts: 2.3, 2.4, 5.2, 5.3, 8.1, 8.4, 9.1 and 9.3.
 
-> **বাংলা:** **সেট ১ (অবশ্যই লাগবে):** দুই USB পোর্টের ESP32-S3 বোর্ড, USB **ডেটা** ক্যাবল, ৮৩০ পয়েন্টের ব্রেডবোর্ড, জাম্পার তার, LED, বোতাম, রেজিস্টর, ১০ কিলোওহম পটেনশিওমিটার, DHT22, ডিজিটাল মাল্টিমিটার। মোট প্রায় ২,৩০০ থেকে ৩,৮৫০ টাকা। **শুধু এই সেট দিয়েই ৪৫টি ল্যাবের প্রায় ৩৫টি করা যায়।** যন্ত্রাংশ না থাকলে তার বদলে কী ব্যবহার করবেন, প্রতিটি সপ্তাহের পাতায় লেখা আছে।
+> **বাংলা:** **সেট ১ (অবশ্যই লাগবে):** দুই USB পোর্টের ESP32-S3 বোর্ড, USB **ডেটা** ক্যাবল, ৮৩০ পয়েন্টের ব্রেডবোর্ড, জাম্পার তার, LED, বোতাম, রেজিস্টর, ১০ কিলোওহম পটেনশিওমিটার, DHT22, ডিজিটাল মাল্টিমিটার। মোট প্রায় ২,৩০০ থেকে ৩,৮৫০ টাকা। **শুধু এই সেট দিয়েই ৪৫টি ল্যাবের ৩৭টি করা যায়।** কিছু ল্যাবে রিলে বা পাম্পের বদলে LED, আর সেন্সরের বদলে পটেনশিওমিটার ব্যবহার করবেন। শুধু আটটি ল্যাবে বাড়তি যন্ত্রাংশ লাগে: 2.3, 2.4, 5.2, 5.3, 8.1, 8.4, 9.1 ও 9.3।
 
 ### Set 2: Weeks 2 to 5
 
@@ -107,18 +107,20 @@ Buy only the set for the next weeks. Do not buy everything on the first day. Pri
 | Part | Pieces | About (BDT) |
 |---|---|---|
 | Capacitive soil sensor | 1 | 270 to 430 |
-| Small water pump, 3 to 6 V | 1 | 120 to 250 |
+| Small water pump for 5 V (often sold as "3 to 6 V") | 1 | 120 to 250 |
 | Float switch | 1 | 110 to 150 |
 | RC522 RFID reader with cards | 1 | 180 to 215 |
-| DS18B20 temperature sensor and resistor 4.7 kΩ | 1 | 105 to 220 |
+| DS18B20 temperature sensor | 1 | 95 to 210 |
+| Resistors 1 kΩ, 2 kΩ, 4.7 kΩ and 20 kΩ | 2 of each | about 80 |
 | NEO-6M GPS module | 1 | 400 to 590 |
 | INA219 current sensor | 1 | 160 |
 | PZEM-004T v3 energy meter with clamp | 1 | about 1,750 |
-| **Sum** | | **about 3,100 to 3,800** |
+| **Sum** | | **about 3,150 to 3,850** |
+| Only for Lab 9.3: 9 V or 12 V DC adapter, or a 12 V battery **with fuse** | 1 | ask your shop |
 | For the final project "irrigation": flow meter YF-S201 | 1 | 350 to 500 |
 | Only for real pH measurements: pH sensor with module | 1 | about 2,650 |
 
-> **বাংলা:** **সেট ৩:** মাটির সেন্সর, ছোট পাম্প, ফ্লোট সুইচ, RC522, DS18B20, GPS, INA219 ও PZEM-004T এনার্জি মিটার, মোট প্রায় ৩,১০০ থেকে ৩,৮০০ টাকা। সবগুলো একসাথে কিনবেন না: যে বিষয়ে কাজ করতে চান (খামার, কারখানা, গাড়ি বা বিদ্যুৎ) সেটির যন্ত্রাংশ আগে কিনুন।
+> **বাংলা:** **সেট ৩:** মাটির সেন্সর, ছোট পাম্প, ফ্লোট সুইচ, RC522, DS18B20, GPS, INA219 ও PZEM-004T এনার্জি মিটার, মোট প্রায় ৩,১৫০ থেকে ৩,৮৫০ টাকা। সবগুলো একসাথে কিনবেন না: যে বিষয়ে কাজ করতে চান (খামার, কারখানা, গাড়ি বা বিদ্যুৎ) সেটির যন্ত্রাংশ আগে কিনুন।
 
 ### Set 4: for people who want to work in factories
 
@@ -128,7 +130,7 @@ Buy only the set for the next weeks. Do not buy everything on the first day. Pri
 | Inductive proximity sensor for 24 V | 620 |
 | Optocoupler module (or optocoupler and resistors), 24 V relay | 30 to 50 each for single parts |
 | USB to RS-485 converter for your PC | up to 1,850 |
-| Later: a small used PLC | 8,000 to 24,500 for a new Delta PLC. Used is cheaper |
+| Later: a small used PLC | 8,000 to 24,500 for a new Delta PLC. A used one often costs less |
 
 > **বাংলা:** **সেট ৪ (কারখানায় কাজ করতে চাইলে):** ২৪ ভোল্টের বন্ধ ধরনের পাওয়ার সাপ্লাই, ইন্ডাক্টিভ সেন্সর, অপটোকাপলার, ২৪ ভোল্ট রিলে, পিসির জন্য USB থেকে RS-485 কনভার্টার। পরে একটি ছোট পুরনো PLC।
 

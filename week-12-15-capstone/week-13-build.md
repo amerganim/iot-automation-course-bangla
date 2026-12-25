@@ -167,7 +167,7 @@ Do not change ten things at once. **Cut the problem in half.**
 
 Look for the **first "no"**. The mistake is there, not later.
 
-**The rubber duck trick:** explain the problem aloud, line by line, to a friend or a toy duck. Half of all mistakes show themselves while you talk.
+**The rubber duck trick:** explain the problem aloud, line by line, to a friend or a toy duck. Many mistakes show themselves while you talk.
 
 **Ask for help like a professional:** what I want, what I see (exact text), what I tried, a photo of the wiring, the shortest program that shows the problem.
 
@@ -183,7 +183,7 @@ Look for the **first "no"**. The mistake is there, not later.
 >
 > **প্রথম "না"** কোথায় খুঁজুন। ভুল সেখানেই, পরে নয়।
 >
-> **রাবারের হাঁসের কৌশল:** সমস্যাটি জোরে জোরে, লাইন ধরে ধরে বন্ধু বা খেলনা হাঁসকে বোঝান। বলতে বলতেই অর্ধেক ভুল ধরা পড়ে।
+> **রাবারের হাঁসের কৌশল:** সমস্যাটি জোরে জোরে, লাইন ধরে ধরে বন্ধু বা খেলনা হাঁসকে বোঝান। বলতে বলতেই অনেক ভুল ধরা পড়ে।
 >
 > **পেশাদারের মতো সাহায্য চান:** কী চাই, কী দেখছি (হুবহু লেখা), কী চেষ্টা করেছি, তারের ছবি, আর সবচেয়ে ছোট প্রোগ্রাম যাতে সমস্যাটি দেখা যায়।
 

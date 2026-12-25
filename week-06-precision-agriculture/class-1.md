@@ -17,7 +17,7 @@ Normal farming gives every part of the field the same water on the same day. But
 The circle is always the same:
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Measure<br>soil, weather, tank] --> B[Decide<br>rules]
     B --> C[Act<br>pump, valve]
     C --> D[Check<br>did it work?]
@@ -199,7 +199,7 @@ The brain is in the file [irrigation_logic.h](code/w06_lab2_smart_irrigation/irr
 ## 5. From LED to a real pump
 
 ```mermaid
-flowchart LR
+flowchart TD
     E[ESP32<br>3.3 V] --> R[Relay module<br>or 24 V relay]
     R --> K[Contactor<br>in a closed panel]
     K --> P[220 V or 3-phase pump]

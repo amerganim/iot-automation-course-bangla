@@ -315,9 +315,9 @@ I speak with the responsible person. Then: switch off the main switch, **lock** 
 <details>
 <summary>37. A customer says: "I want AI in my factory." What do you answer?</summary>
 
-"Good. Which problem costs you the most money at the moment?" Then I look whether there is any data. Often a counter and an alarm solve 80% of the problem in two weeks. AI comes later, when we have good data and a question that a simple rule cannot answer.
+"Good. Which problem costs you the most money at the moment?" Then I look whether there is any data. Often a counter and an alarm already solve a big part of the problem. AI comes later, when we have good data and a question that a simple rule cannot answer.
 
-> **বাংলা:** "ভালো। এই মুহূর্তে কোন সমস্যায় আপনার সবচেয়ে বেশি টাকা যাচ্ছে?" তারপর দেখি কোনো ডেটা আছে কি না। অনেক সময় একটি কাউন্টার ও একটি অ্যালার্মেই দুই সপ্তাহে ৮০% সমস্যা মেটে। AI পরে আসবে, যখন ভালো ডেটা থাকবে এবং এমন প্রশ্ন থাকবে যার উত্তর সহজ নিয়মে মেলে না।
+> **বাংলা:** "ভালো। এই মুহূর্তে কোন সমস্যায় আপনার সবচেয়ে বেশি টাকা যাচ্ছে?" তারপর দেখি কোনো ডেটা আছে কি না। অনেক সময় একটি কাউন্টার ও একটি অ্যালার্মেই সমস্যার বড় অংশ মিটে যায়। AI পরে আসবে, যখন ভালো ডেটা থাকবে এবং এমন প্রশ্ন থাকবে যার উত্তর সহজ নিয়মে মেলে না।
 </details>
 
 <details>
