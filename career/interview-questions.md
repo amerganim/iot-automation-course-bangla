@@ -117,7 +117,7 @@ It must start in the **safe** state, normally OFF. The first two lines of the pr
 
 UART: 2 wires, two partners. I2C: 2 wires, many chips, each with an address, short distance. SPI: 4 wires, one extra select wire per chip, very fast, for displays and memory cards.
 
-> **বাংলা:** UART: ২ তার, দুজনের মধ্যে। I2C: ২ তার, অনেক চিপ, প্রতিটির ঠিকানা আছে, অল্প দূরত্ব। SPI: ৪ তার, প্রতি চিপে একটি বাড়তি সিলেক্ট তার, খুব দ্রুত, ডিসপ্লে ও মেমোরি কার্ডের জন্য।
+> **বাংলা:** UART: ২ তার, দুজনের মধ্যে। I2C: ২ তার, অনেক চিপ, প্রতিটির ঠিকানা আছে, অল্প দূরত্ব। SPI: ৪ তার, প্রতি চিপে একটি বাড়তি সিলেক্ট তার, খুব দ্রুত, ডিসপ্লে ও মেমরি কার্ডের জন্য।
 </details>
 
 <details>
@@ -183,7 +183,7 @@ One device that sends every 10 seconds makes 8,640 rows per day. Excel becomes s
 
 Store and forward. The device writes every value with **its own time** into flash or a memory card. When the network is back, it sends the old values in order. It deletes a value only after the broker has confirmed it (QoS 1).
 
-> **বাংলা:** স্টোর অ্যান্ড ফরওয়ার্ড। ডিভাইস প্রতিটি মান **নিজের সময়সহ** ফ্ল্যাশ বা মেমোরি কার্ডে লেখে। নেটওয়ার্ক ফিরলে পুরনো মানগুলো ক্রমে পাঠায়। ব্রোকার নিশ্চিত করার পরই (QoS 1) মোছে।
+> **বাংলা:** স্টোর অ্যান্ড ফরওয়ার্ড। ডিভাইস প্রতিটি মান **নিজের সময়সহ** ফ্ল্যাশ বা মেমরি কার্ডে লেখে। নেটওয়ার্ক ফিরলে পুরনো মানগুলো ক্রমে পাঠায়। ব্রোকার নিশ্চিত করার পরই (QoS 1) মোছে।
 </details>
 
 <details>
@@ -333,7 +333,7 @@ Payback = 60,000 ÷ 8,000 = 7.5 months. Under one year is usually very good. But
 
 Tell a **real** one, in four sentences: what happened, what was the reason, how did I repair it, what do I do differently now. Example: "My device lost all data when the router was off. I had tested only with a good network. I added a memory with 10,000 values. Since then I pull the plug in every test."
 
-> **বাংলা:** একটি **সত্যি** ভুলের কথা চার বাক্যে বলুন: কী হয়েছিল, কারণ কী, কীভাবে ঠিক করেছি, এখন কী আলাদা করি। উদাহরণ: "রাউটার বন্ধ হলে আমার ডিভাইসের সব ডেটা হারিয়ে গিয়েছিল। আমি শুধু ভালো নেটওয়ার্কে পরীক্ষা করেছিলাম। পরে ১০,০০০ মানের মেমোরি যোগ করি। এখন প্রতিটি পরীক্ষায় নিজেই প্লাগ খুলে দেখি।"
+> **বাংলা:** একটি **সত্যি** ভুলের কথা চার বাক্যে বলুন: কী হয়েছিল, কারণ কী, কীভাবে ঠিক করেছি, এখন কী আলাদা করি। উদাহরণ: "রাউটার বন্ধ হলে আমার ডিভাইসের সব ডেটা হারিয়ে গিয়েছিল। আমি শুধু ভালো নেটওয়ার্কে পরীক্ষা করেছিলাম। পরে ১০,০০০ মানের মেমরি যোগ করি। এখন প্রতিটি পরীক্ষায় নিজেই প্লাগ খুলে দেখি।"
 </details>
 
 <details>

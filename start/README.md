@@ -149,7 +149,7 @@ Buy only the set for the next weeks. Do not buy everything on the first day. Pri
 
 **How to buy:** (1) Read the complete name on the page: 3.3 V or 5 V? With antenna? With **soldered** pins? (2) A buzzer must be the **active** type. A passive one only clicks with our programs. (3) Ask for the relay module: "Does it work with an ESP32?" The signal of the ESP32 is only 3.3 V. (4) Buy cheap parts two times, because one will die. (5) Test everything on the first day, then you can still give it back.
 
-> **বাংলা:** **হাতের যন্ত্রপাতি:** ছোট স্ক্রু ড্রাইভার, তার কাটা ও ছেলার প্লায়ার্স, সোল্ডারিং আয়রন ([ঝালাই শেখার পাতা](../reference/soldering.md)), পরে ক্রিম্পিং টুল, লেবেল ও কেবল টাই, কারখানার জন্য সেফটি জুতা ও চশমা।
+> **বাংলা:** **হাতের যন্ত্রপাতি:** ছোট স্ক্রু ড্রাইভার, তার কাটা ও ছেলার প্লায়ার্স, সোল্ডারিং আয়রন ([ঝালাই শেখার পাতা](../reference/soldering.md)), পরে ক্রিম্পিং টুল, লেবেল ও ক্যাবল টাই, কারখানার জন্য সেফটি জুতা ও চশমা।
 >
 > **কেনার নিয়ম:** ১) পুরো নাম পড়ুন: ৩.৩ ভোল্ট নাকি ৫ ভোল্ট? অ্যান্টেনা আছে? পিন ঝালাই করা? ২) বাজার (buzzer) অবশ্যই **active** ধরনের কিনুন, passive হলে আমাদের প্রোগ্রামে শুধু টিক শব্দ হবে। ৩) রিলে মডিউল কেনার সময় জিজ্ঞেস করুন, "এটি কি ESP32 এর সাথে চলে?" ESP32 এর সিগন্যাল মাত্র ৩.৩ ভোল্ট। ৪) সস্তা যন্ত্রাংশ দুটি করে কিনুন, একটি নষ্ট হবেই। ৫) প্রথম দিনই সব পরীক্ষা করুন, তাহলে ফেরত দেওয়া যাবে।
 
