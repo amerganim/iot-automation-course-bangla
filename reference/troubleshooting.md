@@ -83,7 +83,11 @@ Every system in this course is a chain:
 
 | You see | Reason | Do this |
 |---|---|---|
-| `not found. Check the wires.` | SDA and SCL changed, or no GND | SDA = 8, SCL = 9. Measure 3.3 V at the sensor |
+| SHT31, MPU6050 or INA219 `not found` | SDA and SCL changed, or no GND | SDA = 8, SCL = 9. Measure 3.3 V at the sensor |
+| LoRa or RFID `not found` | one of the many wires is wrong, or the pins are not soldered | CS = 10 (the module calls it NSS or SDA), MOSI = 11, SCK = 12, MISO = 13, RST = 14. Only 3.3 V |
+| `No data from the GPS module` | TX and RX changed | GPS TX to GPIO 18, GPS RX to GPIO 17 |
+| GPS finds no satellites | you are inside a house | go outside and wait some minutes |
+| `No answer from the meter` (Lab 9.1) | the 220 V side is off, or TX and RX changed | check the 5 V side. The electrician checks the 220 V side |
 | Address `0x45`, not `0x44` | another version of the sensor | change the address in the program |
 | Analog value is always 4095 | more than 3.1 V at the pin | **unplug.** Check the voltage divider and its GND |
 | Analog value is always 0 | no signal, or wrong pin | use GPIO 4 or 5. Measure at the pin |
@@ -96,7 +100,10 @@ Every system in this course is a chain:
 
 > **বাংলা অনুবাদ**
 >
-> - **not found:** SDA = 8, SCL = 9, GND আছে কি না এবং সেন্সরে ৩.৩ ভোল্ট মাপুন।
+> - **SHT31, MPU6050 বা INA219 পাওয়া যায় না:** SDA = 8, SCL = 9, GND আছে কি না এবং সেন্সরে ৩.৩ ভোল্ট মাপুন।
+> - **LoRa বা RFID পাওয়া যায় না:** CS = 10 (মডিউলে লেখা থাকে NSS বা SDA), MOSI = 11, SCK = 12, MISO = 13, RST = 14 মেলান। শুধু ৩.৩ ভোল্ট, আর পিন ঝালাই করা কি না দেখুন।
+> - **GPS এর ডেটা নেই:** GPS TX → GPIO 18, GPS RX → GPIO 17। স্যাটেলাইট না পেলে ঘরের বাইরে গিয়ে কয়েক মিনিট অপেক্ষা করুন।
+> - **মিটার উত্তর দেয় না (Lab 9.1):** ৫ ভোল্টের দিক আপনি দেখুন, ২২০ ভোল্টের দিক ইলেকট্রিশিয়ান দেখবেন।
 > - **সবসময় 4095:** পিনে ৩.১ ভোল্টের বেশি। **প্লাগ খুলুন**, ভোল্টেজ ডিভাইডার ও GND দেখুন।
 > - **সবসময় 0:** সিগন্যাল নেই বা ভুল পিন। GPIO 4 বা 5 ব্যবহার করুন।
 > - **মান লাফায়:** GND এক করুন, তার ছোট করুন, ৫০ বারের গড় নিন, মোটরের তার থেকে দূরে রাখুন।
@@ -147,17 +154,17 @@ Every system in this course is a chain:
 
 ## 7. MQTT
 
-The number in `failed, code ...` tells you the reason:
+The Serial Monitor shows `failed` and a number. The number tells you the reason:
 
-| Code | Meaning | Do this |
+| Number | Meaning | Do this |
 |---|---|---|
-| −4 (Lab 3.1) | no answer in time | is the server running? Same network? |
-| −2 | cannot reach the server | write the IP address of the PC, not `localhost`. Allow port 1883 in the [firewall](../server/README.md#step-6-connect-your-esp32) |
-| −3 or −1, again and again | the connection breaks | **two devices with the same name** throw each other out. Give every device its own name |
+| −2 | cannot reach the server | is the server running? Write the IP address of the PC, not `localhost`. Allow port 1883 in the [firewall](../server/README.md#step-6-connect-your-esp32) |
+| −4 (Weeks 1 to 4), −1 (Week 8 and later) | no answer in time | weak Wi-Fi, or another program uses this port |
 | 4 or 5 | user name or password is wrong | compare `secrets.h` with `settings.env` |
 
 | You see | Reason | Do this |
 |---|---|---|
+| `Connecting... OK` comes again and again | **two devices with the same name** throw each other out | give every device its own name. Close the second copy |
 | `NOT sent:` | the message is bigger than the buffer, or the connection is gone | `mqtt.setBufferSize(512)` or more |
 | Connected, but no message in MQTTX | another topic | listen to `iot/#`. Compare every letter |
 | The order does nothing | it is not good JSON | write `{"relay1": 1}` with straight quotes `"` |
@@ -166,13 +173,12 @@ The number in `failed, code ...` tells you the reason:
 
 > **বাংলা অনুবাদ**
 >
-> **`failed, code` এর সংখ্যাই কারণ বলে দেয়:**
-> - **−4:** সময়মতো উত্তর নেই। সার্ভার চলছে? একই নেটওয়ার্ক?
-> - **−2:** সার্ভারে পৌঁছানো যায় না। `localhost` নয়, পিসির IP ঠিকানা লিখুন। ফায়ারওয়ালে ১৮৮৩ পোর্ট খুলুন।
-> - **−৩ বা −১ বারবার:** একই নামের **দুটি ডিভাইস** একে অন্যকে বের করে দেয়। প্রতিটির আলাদা নাম দিন।
-> - **৪ বা ৫:** ইউজার বা পাসওয়ার্ড ভুল। `secrets.h` ও `settings.env` মেলান।
+> **`failed` এর পাশের সংখ্যাই কারণ বলে দেয়:**
+> - **−2:** সার্ভারে পৌঁছানো যায় না। সার্ভার চলছে? `localhost` নয়, পিসির IP ঠিকানা লিখুন। ফায়ারওয়ালে 1883 পোর্ট খুলুন।
+> - **−4 (Week 1 থেকে 4) বা −1 (Week 8 থেকে):** সময়মতো উত্তর নেই। Wi-Fi দুর্বল, অথবা অন্য প্রোগ্রাম এই পোর্ট ব্যবহার করছে।
+> - **4 বা 5:** ইউজার বা পাসওয়ার্ড ভুল। `secrets.h` ও `settings.env` মেলান।
 >
-> **অন্য সমস্যা:** `NOT sent` হলে বাফার বাড়ান। MQTTX এ কিছু না এলে `iot/#` শুনুন। নির্দেশে কাজ না হলে JSON ঠিক আছে কি না দেখুন। রিস্টার্টের পর পুরনো নির্দেশ এলে সেটি **Retain** করে পাঠানো হয়েছিল। TLS ব্যর্থ হলে আগে ইন্টারনেট থেকে সময় নিন।
+> **অন্য সমস্যা:** `Connecting... OK` বারবার এলে একই নামের **দুটি ডিভাইস** একে অন্যকে বের করে দিচ্ছে, প্রতিটির আলাদা নাম দিন। `NOT sent` হলে বাফার বাড়ান। MQTTX এ কিছু না এলে `iot/#` শুনুন। নির্দেশে কাজ না হলে JSON ঠিক আছে কি না দেখুন। রিস্টার্টের পর পুরনো নির্দেশ এলে সেটি **Retain** করে পাঠানো হয়েছিল। TLS ব্যর্থ হলে আগে ইন্টারনেট থেকে সময় নিন।
 
 ## 8. HTTP
 

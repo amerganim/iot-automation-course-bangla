@@ -187,6 +187,13 @@ class ReferencePage(unittest.TestCase):
         for line in "".join(blocks).splitlines():
             self.assertIn(line.strip(), code)
 
+    def test_help_page_uses_the_real_messages(self):
+        page = (ROOT / "reference/troubleshooting.md").read_text(encoding="utf-8")
+        programs = "".join(f.read_text(encoding="utf-8") for f in ROOT.glob("week-*/**/*.ino"))
+        for message in ("No data from the GPS module", "No answer from the meter", "NOT sent:", "FAULT: wire is broken"):
+            self.assertIn("`" + message, page)
+            self.assertIn('"' + message, programs)
+
 
 if __name__ == "__main__":
     unittest.main()
