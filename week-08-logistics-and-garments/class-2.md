@@ -37,7 +37,7 @@ A **chain** is only as strong as its weakest link. Fish can be cold in the facto
 >
 > **জমে যাওয়াও বিপজ্জনক।** অনেক টিকা **একবার** জমলেই নষ্ট। তাই দুটি সীমা দরকার: বেশি গরম **এবং** বেশি ঠান্ডা।
 >
-> **দরজা খুললেই অ্যালার্ম দেবেন না।** আমাদের নিয়ম: তাপমাত্রা **টানা ৫ মিনিট** খারাপ থাকলে তবেই বাজার বাজবে।
+> **দরজা খুললেই অ্যালার্ম দেবেন না।** আমাদের নিয়ম: তাপমাত্রা **টানা ৫ মিনিট** খারাপ থাকলে তবেই বাজার (buzzer) বাজবে।
 
 ## 2. Never lose data: store and forward
 
@@ -78,14 +78,14 @@ flowchart TD
 ![Wiring for DS18B20](images/ds18b20.svg)
 
 1. Install the libraries `ArduinoMqttClient`, `ArduinoJson`, `OneWire` and `DallasTemperature`.
-2. Connect the sensor: red to 3V3, black to GND, yellow to **GPIO 6**. A **4.7 kΩ** resistor goes between yellow and 3V3. (No sensor? The program uses a practice value near 4 °C.)
+2. Connect the sensor: red to 3V3, black to GND, yellow to **GPIO 6**. A **4.7 kΩ** resistor goes between yellow and 3V3. (No sensor? Write `PRACTICE = true` in the program. Then it makes a value near 4 °C.)
 3. Your server from Week 3 must run. Make `secrets.h` in the folder [w08_lab2_cold_chain_logger](code/w08_lab2_cold_chain_logger).
 4. In the menu choose **Tools > Partition Scheme** with SPIFFS (the default is fine). Upload [w08_lab2_cold_chain_logger.ino](code/w08_lab2_cold_chain_logger/w08_lab2_cold_chain_logger.ino).
 
 **You should see** every 10 seconds:
 
 ```text
-Saved {"ts":1798185600,"temperature":4.31,"alarm":0}  waiting: 1
+Saved {"ts":1798185600,"temperature":4.31,"sensor_ok":1,"alarm":0}  waiting: 1
 Server has 1 more. Waiting: 0
 ```
 
@@ -103,13 +103,22 @@ docker compose --env-file settings.env start mosquitto
 
 The board sends all old messages. Open Grafana: **the line has no hole.**
 
+6. **Break the sensor.** Pull out the yellow wire. The program writes `SENSOR FAULT` and sends `"sensor_ok":0` without a temperature. After 5 minutes the buzzer starts.
+
+Your alert from [Lab 3.3](../week-03-cloud-and-dashboards/class-2.md) works here too. The phone gets `sensor does not work` at once, and after 5 minutes `the device sends an alarm`.
+
+**Never hide a fault.** Think about the opposite: in a real cold room the cable breaks, and the screen shows a nice 4 °C for three weeks. So a practice value must never start by itself. You must switch it on with your own hand.
+
 > **বাংলা অনুবাদ**
 >
 > ১. চারটি লাইব্রেরি ইনস্টল করুন।  
-> ২. সেন্সরের লাল → 3V3, কালো → GND, হলুদ → **GPIO 6**। হলুদ ও 3V3 এর মাঝে **৪.৭ কিলোওহম** রেজিস্টর। সেন্সর না থাকলে প্রোগ্রাম নিজেই ৪ ডিগ্রির কাছাকাছি মান তৈরি করবে।  
+> ২. সেন্সরের লাল → 3V3, কালো → GND, হলুদ → **GPIO 6**। হলুদ ও 3V3 এর মাঝে **৪.৭ কিলোওহম** রেজিস্টর। সেন্সর না থাকলে প্রোগ্রামে `PRACTICE = true` লিখুন, তখন এটি ৪ ডিগ্রির কাছাকাছি মান তৈরি করবে।  
 > ৩. Week 3 এর সার্ভার চালু রাখুন এবং `secrets.h` বানান।  
 > ৪. আপলোড করুন।  
-> ৫. **আসল পরীক্ষা:** ৫ মিনিটের জন্য ব্রোকার বন্ধ করুন। `waiting` সংখ্যা বাড়তে থাকবে। এবার বোর্ডের **RST** চাপুন, মেসেজগুলো তবুও থাকবে! ব্রোকার আবার চালু করলে বোর্ড সব পুরনো মেসেজ পাঠাবে। Grafana তে দেখুন: **রেখায় কোনো ফাঁক নেই।**
+> ৫. **আসল পরীক্ষা:** ৫ মিনিটের জন্য ব্রোকার বন্ধ করুন। `waiting` সংখ্যা বাড়তে থাকবে। এবার বোর্ডের **RST** চাপুন, মেসেজগুলো তবুও থাকবে! ব্রোকার আবার চালু করলে বোর্ড সব পুরনো মেসেজ পাঠাবে। Grafana তে দেখুন: **রেখায় কোনো ফাঁক নেই।**  
+> ৬. **সেন্সর নষ্ট করে দেখুন:** হলুদ তারটি খুলে ফেলুন। প্রোগ্রাম `SENSOR FAULT` লিখবে এবং তাপমাত্রা ছাড়া শুধু `"sensor_ok":0` পাঠাবে। ৫ মিনিট পর বাজার (buzzer) বাজবে। Lab 3.3 এর অ্যালার্ট এখানেও কাজ করে: ফোনে সাথে সাথে `sensor does not work` আসবে, আর ৫ মিনিট পর `the device sends an alarm`।
+>
+> **সমস্যা কখনো লুকাবেন না।** উল্টোটা ভাবুন: আসল কোল্ড স্টোরেজে তার ছিঁড়ে গেছে, অথচ পর্দায় তিন সপ্তাহ ধরে সুন্দর ৪ ডিগ্রি দেখাচ্ছে। তাই অনুশীলনের মান কখনো নিজে নিজে চালু হবে না, আপনাকে নিজের হাতে চালু করতে হবে।
 
 ## 3. Can you trust the sensor? The ice test
 

@@ -80,6 +80,10 @@ class IrrigationController {
     return false;
   }
 
+  // To remember the lock after a power cut: save isLocked(), and call lock() at the start.
+  bool isLocked() const { return locked; }
+  void lock() { locked = true; }
+
   // A person checked the pump, the pipe and the sensor.
   void unlock() {
     locked = false;

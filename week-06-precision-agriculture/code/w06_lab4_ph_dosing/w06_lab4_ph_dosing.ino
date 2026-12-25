@@ -37,6 +37,7 @@ uint8_t badReads = 0;
 unsigned long lastRead = 0;
 DosePump lastPump = PUMP_NONE;
 bool lastLocked = false;
+bool lastButton = false;
 
 void beforeSend() { digitalWrite(DIRECTION_PIN, HIGH); }
 void afterSend()  { digitalWrite(DIRECTION_PIN, LOW); }
@@ -82,7 +83,10 @@ void setup() {
 }
 
 void loop() {
-  if (digitalRead(BUTTON_PIN) == LOW) controller.unlock();
+  // Only a new press counts. A stuck button must not unlock again and again.
+  bool button = digitalRead(BUTTON_PIN) == LOW;
+  if (button && !lastButton) controller.unlock();
+  lastButton = button;
 
   // Reading Modbus can wait up to 2 seconds. So never read while a pump is on.
   if (lastPump == PUMP_NONE && millis() - lastRead >= 1000) {

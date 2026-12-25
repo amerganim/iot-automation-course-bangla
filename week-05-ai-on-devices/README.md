@@ -38,11 +38,11 @@ You do not need difficult mathematics this week. Python does the calculation. Yo
 
 ## Parts for this week
 
-ESP32-S3, MPU6050 vibration sensor, a small USB or 12 V DC fan, tape, 1 buzzer or LED.
+ESP32-S3, MPU6050 vibration sensor, a small USB or 12 V DC fan, tape, 1 **active** buzzer or LED.
 
 No sensor yet? Lab 5.1 needs no wiring. For training you can use the [practice data](code/vibration_sample.csv). A computer made this data. It is not from a real machine.
 
-> **বাংলা:** ESP32-S3, MPU6050 কম্পন সেন্সর, ছোট একটি USB বা ১২ ভোল্টের DC ফ্যান, টেপ এবং একটি বাজার বা LED লাগবে। সেন্সর না থাকলে Lab 5.1 তার ছাড়াই করা যায়, আর ট্রেনিং এর জন্য দেওয়া আছে অনুশীলনের ডেটা। এই ডেটা কম্পিউটারে বানানো, আসল মেশিনের নয়।
+> **বাংলা:** ESP32-S3, MPU6050 কম্পন সেন্সর, ছোট একটি USB বা ১২ ভোল্টের DC ফ্যান, টেপ এবং একটি **active** বাজার (buzzer) বা LED লাগবে। সেন্সর না থাকলে Lab 5.1 তার ছাড়াই করা যায়, আর ট্রেনিং এর জন্য দেওয়া আছে অনুশীলনের ডেটা। এই ডেটা কম্পিউটারে বানানো, আসল মেশিনের নয়।
 
 ## New words
 

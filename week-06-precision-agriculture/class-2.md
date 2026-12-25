@@ -133,11 +133,15 @@ python tools/modbus_slave_sim.py --port COM5
 
 **You should see:** `pH 7.20  sensor ok  doses this hour 1` and `>>> ACID pump on`, `>>> pumps off`.
 
+**After every start the controller first waits one mixing time** (15 seconds in this lab). Why? Maybe the power went off just after a dose, and the liquid is still mixing. Without this rule, ten short power cuts would give ten doses.
+
 > **বাংলা অনুবাদ**
 >
 > **বিপদ:** অ্যাসিড ও ক্ষার ত্বক ও চোখ পুড়িয়ে দেয়। এই ল্যাবে বোতলে **শুধু পানি** ব্যবহার করুন।
 >
 > সেন্সর ছাড়াই Lab 2.6 এর উপায় B এর মতো করে করতে পারেন। সিমুলেটরে `0 720` লিখলে pH ৭.২০ হবে এবং **অ্যাসিড** LED অল্প সময় জ্বলে ১৫ সেকেন্ড অপেক্ষা করবে। `0 600` দিলে শান্ত থাকবে। `0 480` দিলে **ক্ষার** LED জ্বলবে। এভাবে রেখে দিলে ১০টি ডোজের পর `LOCKED` দেখাবে।
+>
+> **প্রতিবার চালু হওয়ার পর কন্ট্রোলার আগে একবার মেশার সময়টুকু অপেক্ষা করে** (এই ল্যাবে ১৫ সেকেন্ড)। কারণ হয়তো ডোজ দেওয়ার ঠিক পরেই বিদ্যুৎ গিয়েছিল, তরল এখনও মিশছে। এই নিয়ম না থাকলে দশবার বিদ্যুৎ গেলে দশটি ডোজ পড়ে যেত।
 
 ## 4. Nutrients: what a cheap sensor can and cannot do
 

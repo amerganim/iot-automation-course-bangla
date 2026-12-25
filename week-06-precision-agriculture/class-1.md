@@ -178,6 +178,11 @@ Use the picture from Lab 6.1. For practice take a potentiometer in place of the 
 
 The brain is in the file [irrigation_logic.h](code/w06_lab2_smart_irrigation/irrigation_logic.h). It has no hardware code. So a PC can test it automatically. GitHub does this after every change in this course.
 
+**Two small details of a professional:**
+
+- Only a **new press** of the button unlocks. If the button is stuck, it cannot unlock again and again.
+- In this lab a restart also opens the lock. The [example project of Week 12](../week-12-15-capstone/example-smart-irrigation/README.md) keeps the lock in flash memory. So a power cut cannot delete it.
+
 **Before you connect a real pump:** many relay modules turn on with LOW. Then change `PUMP_ON` to `LOW` and `PUMP_OFF` to `HIGH`.
 
 > **বাংলা অনুবাদ**
@@ -193,6 +198,10 @@ The brain is in the file [irrigation_logic.h](code/w06_lab2_smart_irrigation/irr
 > ৬. তৃতীয়বারও ব্যর্থ হলে `LOCKED` হবে। GPIO 6 এর বোতাম চাপলে আবার চালু হবে।
 >
 > নিয়মগুলো `irrigation_logic.h` ফাইলে আছে। এতে হার্ডওয়্যারের কোড নেই, তাই পিসি নিজে নিজেই এটি পরীক্ষা করতে পারে।
+>
+> **পেশাদার কাজের দুটি ছোট বিষয়:**
+> - শুধু **নতুন করে চাপলে** বোতাম লক খোলে। বোতাম আটকে গেলে বারবার লক খুলে যাবে না।
+> - এই ল্যাবে রিস্টার্ট করলেও লক খুলে যায়। Week 12 এর উদাহরণ প্রজেক্টে লক ফ্ল্যাশ মেমোরিতে জমা থাকে, তাই বিদ্যুৎ গেলেও লক মুছে যায় না।
 >
 > **আসল পাম্প লাগানোর আগে:** অনেক রিলে LOW তে চালু হয়। তখন `PUMP_ON` ও `PUMP_OFF` এর মান অদলবদল করুন।
 

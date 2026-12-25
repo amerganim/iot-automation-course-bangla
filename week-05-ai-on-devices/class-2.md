@@ -135,7 +135,7 @@ A big camera model has millions of weights. Ours has 5. For many machine problem
 ### Lab 5.3: Your model on the board
 
 1. Copy your new `model.h` into the folder [w05_lab3_tinyml_vibration](code/w05_lab3_tinyml_vibration). It replaces the old file.
-2. The wiring is the same as Lab 5.2. Add a buzzer or LED (with 220 Ω) on **GPIO 42**.
+2. The wiring is the same as Lab 5.2. Add an **active** buzzer or an LED (with 220 Ω) on **GPIO 42**.
 3. Upload [w05_lab3_tinyml_vibration.ino](code/w05_lab3_tinyml_vibration/w05_lab3_tinyml_vibration.ino). Pull out the Wi-Fi router if you like. The board does not need it.
 4. Run the fan normally. Then put the tape on the blade again.
 
@@ -153,7 +153,7 @@ The thinking time is in microseconds. 1000 microseconds are 1 millisecond.
 > **বাংলা অনুবাদ**
 >
 > ১. নতুন `model.h` ফাইলটি ল্যাবের ফোল্ডারে কপি করুন। পুরনোটির জায়গায় বসবে।  
-> ২. সংযোগ Lab 5.2 এর মতোই। **GPIO 42** এ একটি বাজার বা LED লাগান।  
+> ২. সংযোগ Lab 5.2 এর মতোই। **GPIO 42** এ একটি **active** বাজার (buzzer) বা LED লাগান।  
 > ৩. আপলোড করুন। ইন্টারনেট লাগবে না।  
 > ৪. ফ্যান স্বাভাবিক চালান, তারপর আবার পাখায় টেপ লাগিয়ে চালান। সমস্যা হলে শতাংশ বেড়ে যাবে এবং ALARM আসবে।  
 > ৫. **পেশাদারের মতো পরীক্ষা করুন:** ট্রেনিং এ ছিল না এমন ৫টি অবস্থা চেষ্টা করুন। টেবিল ধরে রাখুন, ফ্যানের গতি বদলান, নরম কাপড়ের ওপর রাখুন। মডেল কখন ভুল করে তা লিখে রাখুন।

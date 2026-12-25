@@ -34,6 +34,7 @@ bool sensorOk = false;
 bool tankHasWater = false;
 uint32_t lastControl = 0;
 volatile uint32_t flowPulses = 0;
+bool savedLock = false, savedNoFlow = false, savedAuto = true;   // the same values as in flash
 
 void IRAM_ATTR countFlow() { flowPulses = flowPulses + 1; }
 
@@ -51,6 +52,21 @@ void startProject() {
   wetMv = fieldBox.getInt("wet", wetMv);
   controller.settings.startBelow = fieldBox.getFloat("startBelow", 35);
   controller.settings.stopAbove = fieldBox.getFloat("stopAbove", 60);
+
+  // A power cut must not delete a lock. A person must check the pump first.
+  savedLock = fieldBox.getBool("locked", false);
+  savedNoFlow = fieldBox.getBool("noFlow", false);
+  savedAuto = fieldBox.getBool("auto", true);
+  if (savedLock) controller.lock();
+  flowGuard.fault = savedNoFlow;
+  orders.autoMode = savedAuto;
+}
+
+// Writes to flash only when the value is new. Flash memory does not like many writes.
+void remember(const char *name, bool value, bool &saved) {
+  if (value == saved) return;
+  saved = value;
+  fieldBox.putBool(name, value);
 }
 
 // 2) Runs 10 times per second, also when there is no internet.
@@ -69,6 +85,10 @@ void runControl() {
   bool noWater = flowGuard.update(now, controller.pumpOn, flowPulses);
   bool pump = controller.update(now, orders.soilForRules(now, soil), sensorOk, tankHasWater && !noWater);
   digitalWrite(PUMP_PIN, pump ? PUMP_ON : PUMP_OFF);
+
+  remember("locked", controller.isLocked(), savedLock);
+  remember("noFlow", flowGuard.fault, savedNoFlow);
+  remember("auto", orders.autoMode, savedAuto);
 }
 
 // 3) Measurements for the server.

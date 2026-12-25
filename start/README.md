@@ -93,14 +93,14 @@ Buy only the set for the next weeks. Do not buy everything on the first day. Pri
 |---|---|---|
 | RS-485 module for 3.3 V | 1 | 450 to 700 |
 | Relay module 5 V | 1 | 55 to 120 |
-| Buzzer | 1 | 10 to 15 |
+| Buzzer, **active** type for 3 to 5 V | 1 | 15 |
 | MPU6050 vibration sensor | 1 | 200 to 375 |
 | Small 5 V fan (USB) | 1 | ask your shop |
 | **Sum** | | **about 700 to 1,200 and the fan** |
 | Only for Lab 2.3: a second ESP32 board | 1 | 940 to 1,760 |
 | Only for Lab 2.4: LoRa SX1278 (Ra-02) with antenna | 2 | 730 to 1,290 each |
 
-> **বাংলা:** **সেট ২:** RS-485 মডিউল (৩.৩ ভোল্ট), রিলে মডিউল, বাজার, MPU6050 ও ছোট USB ফ্যান, প্রায় ৭০০ থেকে ১,২০০ টাকা ও ফ্যানের দাম। দ্বিতীয় ESP32 শুধু Lab 2.3 এ, আর দুটি LoRa মডিউল শুধু Lab 2.4 এ লাগে। এগুলো না কিনলেও কোর্স শেষ করা যায়।
+> **বাংলা:** **সেট ২:** RS-485 মডিউল (৩.৩ ভোল্ট), রিলে মডিউল, **active** ধরনের বাজার (buzzer), MPU6050 ও ছোট USB ফ্যান, প্রায় ৭০০ থেকে ১,২০০ টাকা ও ফ্যানের দাম। দ্বিতীয় ESP32 শুধু Lab 2.3 এ, আর দুটি LoRa মডিউল শুধু Lab 2.4 এ লাগে। এগুলো না কিনলেও কোর্স শেষ করা যায়।
 
 ### Set 3: Weeks 6 to 9
 
@@ -144,10 +144,10 @@ Buy only the set for the next weeks. Do not buy everything on the first day. Pri
 | Crimping tool and ferrules, labels, cable ties | Week 10 | ask your shop |
 | Safety shoes, glasses | Week 16 | ask your shop |
 
-**How to buy:** (1) Read the complete name on the page: 3.3 V or 5 V? With antenna? With pins? (2) Buy cheap parts two times, because one will die. (3) Test everything on the first day, then you can still give it back.
+**How to buy:** (1) Read the complete name on the page: 3.3 V or 5 V? With antenna? With pins? (2) A buzzer must be the **active** type. A passive one only clicks with our programs. (3) Buy cheap parts two times, because one will die. (4) Test everything on the first day, then you can still give it back.
 
 > **বাংলা:** **হাতের যন্ত্রপাতি:** ছোট স্ক্রু ড্রাইভার, তার কাটা ও ছেলার প্লায়ার্স, সোল্ডারিং আয়রন, পরে ক্রিম্পিং টুল, লেবেল ও কেবল টাই, কারখানার জন্য সেফটি জুতা ও চশমা।
 >
-> **কেনার নিয়ম:** ১) পুরো নাম পড়ুন: ৩.৩ ভোল্ট নাকি ৫ ভোল্ট? অ্যান্টেনা আছে? পিন লাগানো? ২) সস্তা যন্ত্রাংশ দুটি করে কিনুন, একটি নষ্ট হবেই। ৩) প্রথম দিনই সব পরীক্ষা করুন, তাহলে ফেরত দেওয়া যাবে।
+> **কেনার নিয়ম:** ১) পুরো নাম পড়ুন: ৩.৩ ভোল্ট নাকি ৫ ভোল্ট? অ্যান্টেনা আছে? পিন লাগানো? ২) বাজার (buzzer) অবশ্যই **active** ধরনের কিনুন, passive হলে আমাদের প্রোগ্রামে শুধু টিক শব্দ হবে। ৩) সস্তা যন্ত্রাংশ দুটি করে কিনুন, একটি নষ্ট হবেই। ৪) প্রথম দিনই সব পরীক্ষা করুন, তাহলে ফেরত দেওয়া যাবে।
 
 **Next:** [Week 0: electricity and programming](../week-00-basics/README.md)

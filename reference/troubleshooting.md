@@ -95,7 +95,7 @@ Every system in this course is a chain:
 | `FAULT: wire is broken` (4–20 mA) | no current | is 24 V at the sensor? Is plus on plus? |
 | The button counts 3 times | the contact shakes | 30 ms debounce, see [Lab 1.2](../week-01-iot-foundations/class-1.md) |
 | Temperature is too high by 1 to 3 °C | the board warms the sensor | move the sensor away from the board |
-| DS18B20 shows −127 °C | no contact with the sensor | 4.7 kΩ between data and 3.3 V, check GND |
+| `SENSOR FAULT` (Lab 8.2) or DS18B20 shows −127 °C | no contact with the sensor | 4.7 kΩ between data and 3.3 V, check GND |
 | DS18B20 shows 85 °C | you read too early | wait for the measurement (0.75 s) |
 
 > **বাংলা অনুবাদ**
@@ -110,7 +110,7 @@ Every system in this course is a chain:
 > - **৪–২০ mA তে FAULT:** সেন্সরে ২৪ ভোল্ট আছে? প্লাস ঠিক জায়গায়?
 > - **বোতাম ৩ বার গোনে:** ৩০ ms ডিবাউন্স দিন।
 > - **তাপমাত্রা ১ থেকে ৩ ডিগ্রি বেশি:** বোর্ডের গরম লাগছে, সেন্সর দূরে সরান।
-> - **DS18B20 −১২৭:** সংযোগ নেই, ডেটা ও ৩.৩ ভোল্টের মাঝে ৪.৭ কিলোওহম দিন। **৮৫:** খুব তাড়াতাড়ি পড়েছেন, ০.৭৫ সেকেন্ড অপেক্ষা করুন।
+> - **`SENSOR FAULT` (Lab 8.2) বা DS18B20 −১২৭:** সংযোগ নেই, ডেটা ও ৩.৩ ভোল্টের মাঝে ৪.৭ কিলোওহম দিন। **৮৫:** খুব তাড়াতাড়ি পড়েছেন, ০.৭৫ সেকেন্ড অপেক্ষা করুন।
 
 ## 5. Relay, pump and motor
 
@@ -121,6 +121,7 @@ Every system in this course is a chain:
 | It clicks, but the pump does not run | the wire is on NC, or no pump supply | use COM and **NO**. Measure 12 V at the pump |
 | The board restarts when the pump starts | the pump pulls the voltage down | own supply for the pump, diode at the pump, no common thin wires |
 | The relay stays ON for ever | the contact is welded, the load is too big | new relay. For a bigger load use a contactor |
+| The buzzer only clicks | it is a **passive** buzzer | our programs need an **active** buzzer |
 | A fan runs backwards | plus and minus changed (DC) | change the two wires. For a 3-phase motor: electrician |
 
 **Relay contact with 220 V? Do not search for the mistake yourself.** Switch off, lock, and call the electrician.
@@ -132,6 +133,7 @@ Every system in this course is a chain:
 > - **ক্লিক করে, পাম্প চলে না:** COM ও **NO** ব্যবহার করুন, পাম্পে ১২ ভোল্ট মাপুন।
 > - **পাম্প চালু হলে বোর্ড রিস্টার্ট:** পাম্পের আলাদা সাপ্লাই ও ডায়োড দিন।
 > - **রিলে আর বন্ধ হয় না:** কন্টাক্ট জোড়া লেগে গেছে, লোড বেশি ছিল। নতুন রিলে, বড় লোডে কন্টাক্টর।
+> - **বাজার (buzzer) শুধু টিক শব্দ করে:** এটি passive ধরনের। আমাদের প্রোগ্রামে **active** ধরনের লাগবে।
 > - **ফ্যান উল্টো ঘোরে:** DC হলে দুই তার বদলান। ৩-ফেজ মোটর হলে ইলেকট্রিশিয়ান।
 >
 > **রিলেতে ২২০ ভোল্ট? নিজে ভুল খুঁজবেন না।** বন্ধ করে লক করুন এবং ইলেকট্রিশিয়ান ডাকুন।

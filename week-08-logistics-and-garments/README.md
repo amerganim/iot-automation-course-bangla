@@ -42,11 +42,11 @@ Garments are the biggest export of Bangladesh. If you solve one real problem on 
 | Part | Lab | Without it |
 |---|---|---|
 | RC522 RFID reader with 2 cards | 8.1 | read the code and the output text |
-| DS18B20 sensor and 4.7 kΩ resistor | 8.2 | the program uses a practice value |
-| 3 push buttons, LED, buzzer | 8.3 | wires in place of buttons |
+| DS18B20 sensor and 4.7 kΩ resistor | 8.2 | write `PRACTICE = true` in the program |
+| 3 push buttons, LED, **active** buzzer | 8.3 | wires in place of buttons |
 | NEO-6M GPS module | 8.4 | test the geofence with the examples in Class 2 |
 
-> **বাংলা:** RC522 রিডার, DS18B20 সেন্সর, ৩টি বোতাম, LED, বাজার ও NEO-6M GPS লাগবে। DS18B20 না থাকলেও Lab 8.2 চলবে, কারণ প্রোগ্রাম নিজেই অনুশীলনের মান তৈরি করে।
+> **বাংলা:** RC522 রিডার, DS18B20 সেন্সর, ৩টি বোতাম, LED, **active** বাজার (buzzer) ও NEO-6M GPS লাগবে। DS18B20 না থাকলেও Lab 8.2 করা যায়: প্রোগ্রামে `PRACTICE = true` লিখুন, তখন এটি অনুশীলনের মান তৈরি করবে।
 
 ## New words
 

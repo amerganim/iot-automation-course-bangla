@@ -1,6 +1,7 @@
 // Alarm rule for a cold room.
 // The door opens for one minute: this is normal, no alarm.
 // The temperature stays bad for 5 minutes: alarm.
+// No number from the sensor is also bad. Nobody knows if the room is cold.
 #pragma once
 #include <stdint.h>
 
@@ -11,8 +12,8 @@ class ColdAlarm {
   uint32_t waitMs = 300000;       // 5 minutes
 
   bool update(uint32_t now, float temperature) {
-    bool bad = temperature < low || temperature > high;
-    if (!bad) {
+    bool good = temperature >= low && temperature <= high;   // "no number" (NAN) is not good
+    if (good) {
       wasBad = false;
       return false;
     }

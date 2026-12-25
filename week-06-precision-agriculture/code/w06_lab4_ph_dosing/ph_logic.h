@@ -21,6 +21,10 @@ class PhController {
 
   // Call this again and again. It tells you which pump must be ON now.
   DosePump update(uint32_t now, float ph, bool sensorOk) {
+    if (!started) {                 // the board has just started. Maybe the power went off
+      started = true;               // after a dose. So first wait one mixing time.
+      hourStart = doseStart = now;
+    }
     if (now - hourStart >= 3600000UL) {
       hourStart = now;
       dosesThisHour = 0;
@@ -37,7 +41,7 @@ class PhController {
       return PUMP_NONE;
     }
 
-    if (hasDosed && now - doseStart < settings.mixMs) return PUMP_NONE;   // mixing
+    if (now - doseStart < settings.mixMs) return PUMP_NONE;   // mixing
 
     DosePump wanted = PUMP_NONE;
     if (ph < settings.low) wanted = PUMP_BASE;
@@ -49,7 +53,6 @@ class PhController {
       return PUMP_NONE;
     }
     dosesThisHour++;
-    hasDosed = true;
     doseStart = now;
     active = wanted;
     return active;
@@ -63,6 +66,6 @@ class PhController {
  private:
   uint32_t hourStart = 0;
   uint32_t doseStart = 0;
-  bool hasDosed = false;
+  bool started = false;
   DosePump active = PUMP_NONE;
 };

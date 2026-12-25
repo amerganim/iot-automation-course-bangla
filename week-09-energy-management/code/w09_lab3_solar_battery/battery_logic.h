@@ -11,6 +11,10 @@ class BatteryGuard {
   bool loadOn = true;
 
   bool update(uint32_t now, float volts) {
+    if (!started) {              // first measurement: is the battery empty? Then stay off.
+      started = true;
+      loadOn = volts >= cutVolts;
+    }
     bool wantChange = loadOn ? volts < cutVolts : volts > returnVolts;
     if (!wantChange) {
       timing = false;
@@ -28,6 +32,7 @@ class BatteryGuard {
   }
 
  private:
+  bool started = false;
   bool timing = false;
   uint32_t since = 0;
 };

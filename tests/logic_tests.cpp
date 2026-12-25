@@ -63,6 +63,15 @@ void testIrrigation() {
   pipe.unlock();
   CHECK(pipe.update(now + 5000, 10, true, true));
 
+  IrrigationController saved;                           // it was locked before a power cut
+  saved.lock();
+  CHECK(saved.isLocked());
+  CHECK(!saved.update(1000, 10, true, true));           // dry, but still locked
+  CHECK(saved.reason == REASON_LOCKED);
+  saved.unlock();
+  CHECK(!saved.isLocked());
+  CHECK(saved.update(2000, 10, true, true));
+
   IrrigationController old;                             // millis() goes back to 0 after 49 days
   old.settings.maxRunMs = 10000;
   uint32_t end = 0xFFFFFFFF - 2000;
@@ -73,13 +82,15 @@ void testIrrigation() {
 
 void testPh() {
   PhController c;
-  CHECK(c.update(1000, 6.0, true) == PUMP_NONE);        // good pH
-  CHECK(c.update(2000, 5.0, true) == PUMP_BASE);        // too low
-  CHECK(c.update(2400, 5.0, true) == PUMP_BASE);
-  CHECK(c.update(2500, 5.0, true) == PUMP_NONE);        // dose is only 0.5 s
-  CHECK(c.update(30000, 5.0, true) == PUMP_NONE);       // mixing: wait
-  CHECK(c.update(62000, 7.0, true) == PUMP_ACID);       // now it is too high
-  CHECK(c.update(62100, 7.0, false) == PUMP_NONE);      // sensor fault: stop at once
+  CHECK(c.update(1000, 5.0, true) == PUMP_NONE);        // after a start: first wait 1 minute
+  CHECK(c.update(60999, 5.0, true) == PUMP_NONE);
+  CHECK(c.update(61000, 6.0, true) == PUMP_NONE);       // good pH
+  CHECK(c.update(62000, 5.0, true) == PUMP_BASE);       // too low
+  CHECK(c.update(62400, 5.0, true) == PUMP_BASE);
+  CHECK(c.update(62500, 5.0, true) == PUMP_NONE);       // dose is only 0.5 s
+  CHECK(c.update(90000, 5.0, true) == PUMP_NONE);       // mixing: wait
+  CHECK(c.update(122000, 7.0, true) == PUMP_ACID);      // now it is too high
+  CHECK(c.update(122100, 7.0, false) == PUMP_NONE);     // sensor fault: stop at once
 
   PhController empty;                                   // empty bottle: pH never changes
   uint32_t now = 1000;
@@ -116,6 +127,10 @@ void testCold() {
   CHECK(!a.update(499999, 12));
   CHECK(a.update(500000, 12));                          // bad for 5 minutes
   CHECK(!a.update(510000, 5));
+
+  ColdAlarm broken;                                     // the sensor gives no number
+  CHECK(!broken.update(0, NAN));
+  CHECK(broken.update(300000, NAN));
 }
 
 void testLoads() {
@@ -143,6 +158,12 @@ void testBattery() {
   CHECK(!g.update(30000, 12.3f));                       // not enough to return
   CHECK(!g.update(40000, 12.8f));
   CHECK(g.update(50000, 12.8f));                        // good for 10 seconds: on again
+
+  BatteryGuard empty;                                   // the board starts with an empty battery
+  CHECK(!empty.update(1000, 11.5f));                    // never switch the load on
+  CHECK(!empty.update(20000, 12.3f));
+  CHECK(!empty.update(30000, 12.8f));
+  CHECK(empty.update(40000, 12.8f));                    // the sun came back
 }
 
 void testAnomaly() {

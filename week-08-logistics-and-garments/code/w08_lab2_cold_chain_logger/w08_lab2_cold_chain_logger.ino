@@ -11,7 +11,7 @@
 // Wiring   : DS18B20 red -> 3V3, black -> GND, yellow -> GPIO 6
 //            4.7k resistor between GPIO 6 and 3V3
 //            buzzer (+) -> GPIO 42, buzzer (-) -> GND
-// No sensor? The program uses a practice value.
+// No sensor at home? Write PRACTICE = true.
 
 #include <WiFi.h>
 #include <ArduinoMqttClient.h>
@@ -27,6 +27,7 @@ const char *DEVICE = "room01";
 const int SENSOR_PIN = 6;
 const int BUZZER_PIN = 42;
 const unsigned long READ_TIME = 10000;   // demo: 10 s. Real life: 60 s.
+const bool PRACTICE = false;             // true = make a practice value. In a real room always false!
 
 OneWire oneWire(SENSOR_PIN);
 DallasTemperature sensors(&oneWire);
@@ -41,19 +42,23 @@ unsigned long lastTry = 0;
 
 bool clockIsReady() { return time(nullptr) > 1700000000; }
 
+// Returns NAN ("no number") when the sensor does not work. Never hide a fault!
 float readTemperature() {
-  sensors.requestTemperatures();
-  float value = sensors.getTempCByIndex(0);
-  if (value == DEVICE_DISCONNECTED_C) {
-    return 4.0 + random(-10, 11) / 10.0;         // practice value
+  if (PRACTICE) return 4.0 + random(-10, 11) / 10.0;
+  for (int tries = 0; tries < 3; tries++) {        // one bad reading is normal: try again
+    sensors.requestTemperatures();
+    float value = sensors.getTempCByIndex(0);
+    if (value > -60 && value < 80) return value;   // -127 = no contact, 85 = no measurement
   }
-  return value;
+  return NAN;
 }
 
 void saveReading() {
   float temperature = readTemperature();
+  bool sensorOk = !isnan(temperature);
   bool alarm = coldAlarm.update(millis(), temperature);
   digitalWrite(BUZZER_PIN, alarm ? HIGH : LOW);
+  if (!sensorOk) Serial.println("SENSOR FAULT. Check the wires. (No sensor at home? Write PRACTICE = true)");
 
   if (!clockIsReady()) {
     // Without the real time, the data is useless. A real product has a clock
@@ -64,7 +69,8 @@ void saveReading() {
 
   JsonDocument doc;
   doc["ts"] = (long)time(nullptr);
-  doc["temperature"] = round(temperature * 100) / 100.0;
+  if (sensorOk) doc["temperature"] = round(temperature * 100) / 100.0;
+  doc["sensor_ok"] = sensorOk ? 1 : 0;
   doc["alarm"] = alarm ? 1 : 0;
   String text;
   serializeJson(doc, text);

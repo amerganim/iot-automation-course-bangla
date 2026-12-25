@@ -80,6 +80,8 @@ A lead-acid battery that is often completely empty dies in some months. So a gua
 
 **And wait 10 seconds:** a motor start pulls the voltage down for a moment. This is not an empty battery.
 
+**And look first:** when the board starts, it measures the battery before it switches the load on. Empty battery: the load stays off.
+
 > **বাংলা অনুবাদ**
 >
 > - **লেড-অ্যাসিড ব্যাটারি:** পূর্ণ থাকলে প্রায় ১২.৭ ভোল্ট, প্রায় খালি হলে ১১.৮ ভোল্ট। সস্তা ও ভারী। অর্ধেকের বেশি খরচ করবেন না।
@@ -90,6 +92,8 @@ A lead-acid battery that is often completely empty dies in some months. So a gua
 > **আবার দুটি সীমা (হিস্টেরেসিস):** ১১.৮ ভোল্টে বন্ধ, ১২.৬ ভোল্টে আবার চালু। লোড বন্ধ হলে ব্যাটারির ভোল্টেজ একটু বেড়ে যায়। একটি সীমা হলে লোড ঘণ্টার পর ঘণ্টা অন-অফ হতো।
 >
 > **আর ১০ সেকেন্ড অপেক্ষা:** মোটর চালু হওয়ার মুহূর্তে ভোল্টেজ একটু কমে যায়, এর মানে ব্যাটারি খালি নয়।
+>
+> **আর আগে দেখা:** বোর্ড চালু হয়ে আগে ব্যাটারি মাপে, তারপর লোড চালু করে। ব্যাটারি খালি থাকলে লোড বন্ধই থাকে।
 
 ### Lab 9.3: Solar battery monitor
 
@@ -102,7 +106,7 @@ A lead-acid battery that is often completely empty dies in some months. So a gua
 
 **You should see:** `12.48 V  0.85 A  10.6 W  used 0.42 Wh  load on`
 
-5. **Test the guard without an empty battery:** change `cutVolts` in [battery_logic.h](code/w09_lab3_solar_battery/battery_logic.h) to `13.0`. After 10 seconds the load goes off, and you see `load OFF (battery is low)`. Then change it back to `11.8`.
+5. **Test the guard without an empty battery:** change `cutVolts` in [battery_logic.h](code/w09_lab3_solar_battery/battery_logic.h) to `15.0` and upload. Now every battery looks empty: the load does not start, and you see `load OFF (battery is low)`. Then change it back to `11.8`.
 
 **Danger:** a 12 V battery does not give an electric shock, but a short circuit makes hundreds of amps. The wire glows and starts a fire. Take off metal rings and watches.
 
@@ -112,7 +116,7 @@ A lead-acid battery that is often completely empty dies in some months. So a gua
 > ২. **আগে ফিউজ**, ব্যাটারির প্লাসের একদম কাছে। এই ল্যাবে ৩ অ্যাম্পিয়ার বা কম।  
 > ৩. ছবি দেখে সংযোগ দিন। ব্যাটারির মাইনাস ও ESP32 এর GND যুক্ত থাকতে হবে।  
 > ৪. আপলোড করলে ভোল্ট, অ্যাম্পিয়ার, ওয়াট ও খরচ হওয়া শক্তি দেখাবে।  
-> ৫. **খালি ব্যাটারি ছাড়াই পরীক্ষা:** `cutVolts` এর মান `13.0` করুন। ১০ সেকেন্ড পর লোড বন্ধ হবে। তারপর আবার `11.8` করুন।
+> ৫. **খালি ব্যাটারি ছাড়াই পরীক্ষা:** `cutVolts` এর মান `15.0` করে আপলোড করুন। এখন সব ব্যাটারিই খালি মনে হবে: লোড চালু হবে না এবং `load OFF (battery is low)` দেখাবে। তারপর আবার `11.8` করুন।
 >
 > **বিপদ:** ১২ ভোল্ট ব্যাটারিতে শক লাগে না, কিন্তু শর্ট সার্কিটে শত শত অ্যাম্পিয়ার কারেন্ট যায়। তার লাল হয়ে আগুন ধরে যায়। ধাতব আংটি ও ঘড়ি খুলে রাখুন।
 

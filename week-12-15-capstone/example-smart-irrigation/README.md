@@ -77,6 +77,8 @@ stateDiagram-v2
 
 **Look at one good idea:** an order can never switch off the safety rules. "Water now" only tells the controller "the soil is very dry". The controller still checks tank, sensor, flow, time and rest.
 
+**And the board does not forget.** Three things stay after a power cut: it is locked, there was no water in the pipe, and automatic mode is off. Power cuts happen often. A restart must never start a broken pump, or a pump that somebody is repairing.
+
 > **বাংলা অনুবাদ**
 >
 > - মাটি ৩৫% এর নিচে নামলে পাম্প চালু হয়।
@@ -85,6 +87,8 @@ stateDiagram-v2
 > - পাইপে পানি না এলে, অথবা ৩ বার ১০ মিনিট চলার পরও মাটি শুকনো থাকলে **লক** হয়ে যায়। তখন একজন মানুষ দেখে `unlock` পাঠাবেন।
 >
 > **একটি ভালো ধারণা:** কোনো নির্দেশই নিরাপত্তার নিয়ম বন্ধ করতে পারে না। "এখন পানি দাও" মানে কন্ট্রোলারকে শুধু বলা "মাটি খুব শুকনো"। ট্যাংক, সেন্সর, পানির প্রবাহ, সময় ও বিশ্রাম সে আগের মতোই দেখে।
+>
+> **আর বোর্ড ভোলে না।** বিদ্যুৎ গেলেও তিনটি বিষয় মনে থাকে: লক হয়েছে, পাইপে পানি ছিল না, আর স্বয়ংক্রিয় মোড বন্ধ আছে। বিদ্যুৎ তো প্রায়ই যায়। রিস্টার্ট হলেই নষ্ট পাম্প, বা কেউ মেরামত করছেন এমন পাম্প, চালু হওয়া চলবে না।
 
 ## 5. Install it step by step
 
@@ -113,7 +117,7 @@ Open MQTTX. Listen to `iot/farm1/node01/history` and send orders to `iot/farm1/n
 | `{"water_minutes": 5}` | water for 5 minutes (1 to 10). Not during the 30 minutes of rest |
 | `{"water_minutes": 0}` | stop now |
 | `{"skip_hours": 12}` | rain is coming: do not start for 12 hours (0 = forget it) |
-| `{"auto": 0}` / `{"auto": 1}` | automatic mode off / on |
+| `{"auto": 0}` / `{"auto": 1}` | automatic mode off / on. The board remembers it |
 | `{"start_below": 30, "stop_above": 55}` | new limits. The board remembers them |
 | `{"calibrate": "dry"}` | the sensor is in dry soil **now** |
 | `{"calibrate": "wet"}` | the sensor is in wet soil **now** |
@@ -137,7 +141,7 @@ Every message has a number `reason`. It tells you what the controller thinks:
 > MQTTX এ `iot/farm1/node01/history` শুনুন এবং `iot/farm1/node01/cmd` এ নির্দেশ পাঠান।
 > - `water_minutes`: ১ থেকে ১০ মিনিট পানি দাও, ০ মানে এখনই থামো। ৩০ মিনিটের বিশ্রামের সময় চালু হবে না।
 > - `skip_hours`: বৃষ্টি আসছে, এত ঘণ্টা চালু হয়ো না।
-> - `auto`: স্বয়ংক্রিয় মোড বন্ধ (0) বা চালু (1)।
+> - `auto`: স্বয়ংক্রিয় মোড বন্ধ (0) বা চালু (1), বোর্ড মনে রাখে।
 > - `start_below`, `stop_above`: নতুন সীমা, বোর্ড মনে রাখে।
 > - `calibrate`: সেন্সর এখন শুকনো বা ভেজা মাটিতে আছে।
 > - `unlock`: একজন মানুষ সব দেখে নিয়েছেন।
@@ -180,12 +184,14 @@ Do all tests with the pump in a bucket. Write your result and the date. After ev
 | 10 | `{"skip_hours": 1}`, soil is dry | pump stays OFF | |
 | 11 | `{"start_below": 90, "stop_above": 20}` | nothing changes | |
 | 12 | power off and on after new limits | the new limits are still there | |
+| 13 | power off and on while `flow_fault` is 1 (do it right after test 6) | `flow_fault` is still 1, the pump stays OFF until `unlock` | |
+| 14 | `{"auto": 0}`, then power off and on, soil is dry | pump stays OFF until `{"auto": 1}` | |
 
 **Note for test 5:** a pin without a wire can show any voltage. With a 100 kΩ resistor from GPIO 4 to GND the voltage goes to 0 when the cable is out, and the board sees the fault.
 
 > **বাংলা অনুবাদ**
 >
-> সব পরীক্ষা বালতিতে পাম্প রেখে করুন এবং ফল ও তারিখ লিখুন। প্রতিবার চলার পর কন্ট্রোলার ৩০ মিনিট বিশ্রাম নেয়। অপেক্ষা করতে না চাইলে বিদ্যুৎ বন্ধ করে আবার চালু করুন। ১ থেকে ৩: চালু, শুকনো, ভেজা। ৪ থেকে ৭: ট্যাংক খালি, সেন্সরের তার খোলা, পাইপ বন্ধ, বেশি সময় চলা। ৮: রাউটার বন্ধ। ৯ থেকে ১২: নির্দেশ, ভুল নির্দেশ এবং বিদ্যুৎ যাওয়ার পরও সেটিংস থাকা।
+> সব পরীক্ষা বালতিতে পাম্প রেখে করুন এবং ফল ও তারিখ লিখুন। প্রতিবার চলার পর কন্ট্রোলার ৩০ মিনিট বিশ্রাম নেয়। অপেক্ষা করতে না চাইলে বিদ্যুৎ বন্ধ করে আবার চালু করুন। ১ থেকে ৩: চালু, শুকনো, ভেজা। ৪ থেকে ৭: ট্যাংক খালি, সেন্সরের তার খোলা, পাইপ বন্ধ, বেশি সময় চলা। ৮: রাউটার বন্ধ। ৯ থেকে ১১: নির্দেশ ও ভুল নির্দেশ। ১২ থেকে ১৪: বিদ্যুৎ যাওয়ার পরও সেটিংস, পাম্পের সমস্যা ও বন্ধ মোড মনে থাকা। ১৩ নম্বরটি ৬ নম্বরের ঠিক পরেই করুন।
 >
 > **৫ নম্বর পরীক্ষার নোট:** খালি পিনে যেকোনো ভোল্টেজ দেখাতে পারে। GPIO 4 থেকে GND তে ১০০ কিলোওহম রেজিস্টর দিলে তার খুলে গেলে ভোল্টেজ ০ হয় এবং বোর্ড সমস্যা বুঝতে পারে।
 

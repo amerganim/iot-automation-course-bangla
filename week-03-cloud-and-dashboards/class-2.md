@@ -187,7 +187,7 @@ If the phone rings 100 times a day, people turn it off. Then the real alarm is l
 4. **Use two limits.** Alarm at 40 °C. OK again at 38 °C. If you use only one limit, the alarm jumps ON and OFF at 39.9 and 40.1. This idea is called **hysteresis**.
 5. **Also alert when a device is silent.** No data is not good data.
 
-Our Node-RED flow follows all these rules. It watches: too hot, water tank empty, sensor problem, no water flow, device offline.
+Our Node-RED flow follows all these rules. It watches: too hot, water tank empty, sensor problem, no water flow, an alarm from the device itself, device offline.
 
 > **বাংলা অনুবাদ**
 >
@@ -200,7 +200,7 @@ Our Node-RED flow follows all these rules. It watches: too hot, water tank empty
 > ৪. **দুটি সীমা ব্যবহার করুন।** ৪০ ডিগ্রিতে অ্যালার্ম, আর ৩৮ ডিগ্রিতে নামলে আবার ঠিক। একটি সীমা দিলে ৩৯.৯ ও ৪০.১ এর মাঝে অ্যালার্ম বারবার অন-অফ হবে। এই ধারণাকে **হিস্টেরেসিস** বলে।  
 > ৫. **ডিভাইস চুপ হয়ে গেলেও অ্যালার্ট দিন।** ডেটা না আসা মানে সব ঠিক আছে, এমন নয়।
 >
-> আমাদের Node-RED ফ্লো এই সব নিয়ম মেনে চলে। এটি দেখে: বেশি গরম, ট্যাংক খালি, সেন্সরের সমস্যা, পানি না আসা, ডিভাইস অফলাইন।
+> আমাদের Node-RED ফ্লো এই সব নিয়ম মেনে চলে। এটি দেখে: বেশি গরম, ট্যাংক খালি, সেন্সরের সমস্যা, পানি না আসা, ডিভাইসের নিজের পাঠানো অ্যালার্ম, ডিভাইস অফলাইন।
 
 ### Lab 3.3: An alert on your phone
 

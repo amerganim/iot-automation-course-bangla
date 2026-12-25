@@ -100,6 +100,8 @@ def main():
     client.publish(f"iot/{SITE}/node09/history", json.dumps(old_message), qos=1)
     client.publish(f"iot/{SITE}/node08/status", "offline", qos=1)
     client.publish(f"iot/{SITE}/node07/history", json.dumps({"ts": int(time.time()), "tank_ok": 0}), qos=1)
+    cold_room = {"ts": int(time.time()), "temperature": 9.5, "sensor_ok": 1, "alarm": 1}      # Lab 8.2
+    client.publish(f"iot/{SITE}/node06/history", json.dumps(cold_room), qos=1)
 
     simulator = subprocess.run(
         [sys.executable, str(ROOT / "tools/device_simulator.py"), "--user", settings["MQTT_USER"],
@@ -139,9 +141,10 @@ def main():
     check("The counting question from Week 14 works", bool(counted) and counted[0] >= 5, f"{counted}")
 
     # 4) Node-RED: one alert for every problem. No alert for old data.
-    wait_for(lambda: len(alerts) >= 3, 20)
+    wait_for(lambda: len(alerts) >= 4, 20)
     found = sorted((topic.split("/")[2], a["rule"], a["level"]) for topic, a in alerts)
-    wanted = [("node01", "hot", "high"), ("node07", "tank", "high"), ("node08", "offline", "high")]
+    wanted = [("node01", "hot", "high"), ("node06", "alarm", "high"),
+              ("node07", "tank", "high"), ("node08", "offline", "high")]
     check("Node-RED sends the right alerts", found == wanted, "; ".join(a["text"] for _, a in alerts) or "no alert")
 
     # 5) Grafana: are the dashboards there, and does every panel find data?

@@ -28,6 +28,7 @@ const int PUMP_OFF = LOW;
 IrrigationController controller;
 unsigned long lastRead = 0;
 bool lastPump = false;
+bool lastButton = false;
 
 int readMilliVolts() {
   long sum = 0;
@@ -49,7 +50,10 @@ void setup() {
 }
 
 void loop() {
-  if (digitalRead(BUTTON_PIN) == LOW) controller.unlock();
+  // Only a new press counts. A stuck button must not unlock again and again.
+  bool button = digitalRead(BUTTON_PIN) == LOW;
+  if (button && !lastButton) controller.unlock();
+  lastButton = button;
 
   if (millis() - lastRead < 1000) return;
   lastRead = millis();
