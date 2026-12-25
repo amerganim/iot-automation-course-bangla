@@ -14,14 +14,20 @@
 
 const int LOAD_PIN = 40;
 
+// Many relay modules turn on with LOW. Then change these two lines.
+const int RELAY_ON = HIGH;
+const int RELAY_OFF = LOW;
+
 Adafruit_INA219 ina219;
 BatteryGuard guard;
 float usedWattHours = 0;
 unsigned long lastRead = 0;
 
 void setup() {
-  digitalWrite(LOAD_PIN, HIGH);
+  // Safe start: the load is OFF until the first good measurement.
+  // The ESP32 ignores digitalWrite before pinMode, so pinMode comes first.
   pinMode(LOAD_PIN, OUTPUT);
+  digitalWrite(LOAD_PIN, RELAY_OFF);
   Serial.begin(115200);
   Wire.begin(8, 9);
   while (!ina219.begin()) {
@@ -42,7 +48,7 @@ void loop() {
   usedWattHours += watts * hours;        // energy = power x time
 
   bool loadOn = guard.update(millis(), volts);
-  digitalWrite(LOAD_PIN, loadOn ? HIGH : LOW);
+  digitalWrite(LOAD_PIN, loadOn ? RELAY_ON : RELAY_OFF);
 
   Serial.printf("%.2f V  %.2f A  %.1f W  used %.2f Wh  load %s\n",
                 volts, amps, watts, usedWattHours, loadOn ? "on" : "OFF (battery is low)");

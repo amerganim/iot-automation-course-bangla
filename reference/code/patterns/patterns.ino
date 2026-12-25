@@ -8,6 +8,10 @@ const int PUMP_PIN = 40;
 const int BUTTON_PIN = 6;
 const int PRESSURE_PIN = 5;
 
+// Many relay modules turn on with LOW. Then change these two lines.
+const int PUMP_ON = HIGH;
+const int PUMP_OFF = LOW;
+
 unsigned long lastSend = 0;
 unsigned long lastChange = 0;
 int lastReading = HIGH;
@@ -37,9 +41,10 @@ float averageMilliVolts(int pin) {
 }
 
 void setup() {
-  // Pattern 1: safe start. First OFF, then output.
-  digitalWrite(PUMP_PIN, LOW);
+  // Pattern 1: safe start. Output first, then OFF at once.
+  // The ESP32 ignores digitalWrite before pinMode.
   pinMode(PUMP_PIN, OUTPUT);
+  digitalWrite(PUMP_PIN, PUMP_OFF);
 
   Serial.begin(115200);
   pinMode(BUTTON_PIN, INPUT_PULLUP);
@@ -69,5 +74,5 @@ void loop() {
 
   float soil = averageMilliVolts(4) / 30;    // practice value, 0 to 100
   pumpOn = pumpNeeded(soil);
-  digitalWrite(PUMP_PIN, pumpOn ? HIGH : LOW);
+  digitalWrite(PUMP_PIN, pumpOn ? PUMP_ON : PUMP_OFF);
 }

@@ -36,8 +36,9 @@ int readMilliVolts() {
 }
 
 void setup() {
-  digitalWrite(PUMP_PIN, PUMP_OFF);      // pump is OFF before everything else
+  // Safe start: output first, then OFF at once. The ESP32 ignores digitalWrite before pinMode.
   pinMode(PUMP_PIN, OUTPUT);
+  digitalWrite(PUMP_PIN, PUMP_OFF);
   Serial.begin(115200);
   pinMode(TANK_PIN, INPUT_PULLUP);
   pinMode(BUTTON_PIN, INPUT_PULLUP);

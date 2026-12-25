@@ -116,7 +116,8 @@ Every system in this course is a chain:
 
 | You see | Reason | Do this |
 |---|---|---|
-| The relay is ON when it should be OFF | the module switches with LOW | change ON and OFF in the program (`LOW` = ON) |
+| The relay is ON when it should be OFF | the module turns on with LOW | in the program change the two lines `RELAY_ON` and `RELAY_OFF` (or `PUMP_ON` and `PUMP_OFF`) |
+| The pump starts for a moment after every power cut | OFF is written too late, or before `pinMode` | the first two lines of `setup()`: `pinMode`, then at once `digitalWrite` with OFF. See the [first pattern](README.md#six-program-patterns) |
 | It clicks, but the pump does not run | the wire is on NC, or no pump supply | use COM and **NO**. Measure 12 V at the pump |
 | The board restarts when the pump starts | the pump pulls the voltage down | own supply for the pump, diode at the pump, no common thin wires |
 | The relay stays ON for ever | the contact is welded, the load is too big | new relay. For a bigger load use a contactor |
@@ -126,7 +127,8 @@ Every system in this course is a chain:
 
 > **বাংলা অনুবাদ**
 >
-> - **রিলে উল্টো কাজ করে:** মডিউলটি LOW এ চালু হয়। প্রোগ্রামে ON ও OFF বদলে দিন।
+> - **রিলে উল্টো কাজ করে:** মডিউলটি LOW এ চালু হয়। প্রোগ্রামে `RELAY_ON` ও `RELAY_OFF` (বা `PUMP_ON` ও `PUMP_OFF`) এর মান অদলবদল করুন।
+> - **বিদ্যুৎ এলেই পাম্প এক মুহূর্ত চালু হয়:** `setup()` এর প্রথম দুই লাইনে আগে `pinMode`, তারপর সাথে সাথে OFF দিয়ে `digitalWrite` লিখুন।
 > - **ক্লিক করে, পাম্প চলে না:** COM ও **NO** ব্যবহার করুন, পাম্পে ১২ ভোল্ট মাপুন।
 > - **পাম্প চালু হলে বোর্ড রিস্টার্ট:** পাম্পের আলাদা সাপ্লাই ও ডায়োড দিন।
 > - **রিলে আর বন্ধ হয় না:** কন্টাক্ট জোড়া লেগে গেছে, লোড বেশি ছিল। নতুন রিলে, বড় লোডে কন্টাক্টর।

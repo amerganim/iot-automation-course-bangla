@@ -195,5 +195,29 @@ class ReferencePage(unittest.TestCase):
             self.assertIn('"' + message, programs)
 
 
+class SafeStart(unittest.TestCase):
+    """The ESP32 core 3 and newer ignores digitalWrite before pinMode.
+    A relay that turns on with LOW would then start the pump after every power cut."""
+
+    RELAYS = {"PUMP_PIN", "RELAY_PIN", "LOAD_PIN", "ACID_PIN", "BASE_PIN"}
+
+    def test_output_first_then_off(self):
+        found = 0
+        for folder in ("week-*/**/*", "reference/**/*"):
+            for file in sorted(f for f in ROOT.glob(folder) if f.suffix in (".ino", ".h")):
+                text = file.read_text(encoding="utf-8")
+                for match in re.finditer(r"pinMode\((\w+), OUTPUT\);", text):
+                    pin = match.group(1)
+                    start = text.rfind("\nvoid ", 0, match.start())       # begin of this function
+                    before = text[start:match.start()]
+                    self.assertNotIn(f"digitalWrite({pin}", before, file.name)
+                    if pin in self.RELAYS:
+                        found += 1
+                        self.assertNotIn("setPumps(", before, file.name)
+                        after = "\n".join(text[match.end():].splitlines()[:3])
+                        self.assertRegex(after, rf"digitalWrite\({pin}, \w+_OFF\)|setPumps\(PUMP_NONE\)", file.name)
+        self.assertEqual(found, 8)
+
+
 if __name__ == "__main__":
     unittest.main()

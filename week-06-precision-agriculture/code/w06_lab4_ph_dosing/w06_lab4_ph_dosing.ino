@@ -24,6 +24,10 @@
 const int TX_PIN = 17, RX_PIN = 18, DIRECTION_PIN = 16;
 const int ACID_PIN = 40, BASE_PIN = 41, BUTTON_PIN = 6;
 
+// Many relay modules turn on with LOW. Then change these two lines.
+const int RELAY_ON = HIGH;
+const int RELAY_OFF = LOW;
+
 ModbusMaster sensor;
 PhController controller;
 
@@ -50,14 +54,15 @@ void readSensor() {
 }
 
 void setPumps(DosePump pump) {
-  digitalWrite(ACID_PIN, pump == PUMP_ACID ? HIGH : LOW);
-  digitalWrite(BASE_PIN, pump == PUMP_BASE ? HIGH : LOW);
+  digitalWrite(ACID_PIN, pump == PUMP_ACID ? RELAY_ON : RELAY_OFF);
+  digitalWrite(BASE_PIN, pump == PUMP_BASE ? RELAY_ON : RELAY_OFF);
 }
 
 void setup() {
-  setPumps(PUMP_NONE);
+  // Safe start: output first, then OFF at once. The ESP32 ignores digitalWrite before pinMode.
   pinMode(ACID_PIN, OUTPUT);
   pinMode(BASE_PIN, OUTPUT);
+  setPumps(PUMP_NONE);
   pinMode(BUTTON_PIN, INPUT_PULLUP);
   Serial.begin(115200);
 

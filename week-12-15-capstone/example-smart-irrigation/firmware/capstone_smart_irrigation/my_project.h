@@ -39,8 +39,9 @@ void IRAM_ATTR countFlow() { flowPulses = flowPulses + 1; }
 
 // 1) Runs one time at the start.
 void startProject() {
-  digitalWrite(PUMP_PIN, PUMP_OFF);      // the pump is OFF before everything else
+  // Safe start: output first, then OFF at once. The ESP32 ignores digitalWrite before pinMode.
   pinMode(PUMP_PIN, OUTPUT);
+  digitalWrite(PUMP_PIN, PUMP_OFF);
   pinMode(TANK_PIN, INPUT_PULLUP);
   pinMode(FLOW_PIN, INPUT);
   attachInterrupt(digitalPinToInterrupt(FLOW_PIN), countFlow, RISING);

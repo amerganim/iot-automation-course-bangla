@@ -19,6 +19,10 @@ const char *DEVICE = "node01";
 const int RELAY_PIN = 40;
 const unsigned long SEND_TIME = 10000;
 
+// Many relay modules turn on with LOW. Then change these two lines.
+const int RELAY_ON = HIGH;
+const int RELAY_OFF = LOW;
+
 WiFiClient net;
 PubSubClient mqtt(net);
 
@@ -37,7 +41,7 @@ float readHumidity()    { return 60.0 + random(0, 200) / 10.0; }
 
 void sendState() {
   JsonDocument doc;
-  doc["relay1"] = digitalRead(RELAY_PIN) == HIGH ? 1 : 0;
+  doc["relay1"] = digitalRead(RELAY_PIN) == RELAY_ON ? 1 : 0;
   String text;
   serializeJson(doc, text);
   mqtt.publish(stateTopic.c_str(), text.c_str(), true);   // true = retained
@@ -53,7 +57,7 @@ void onMessage(char *topic, byte *payload, unsigned int length) {
   }
   if (doc["relay1"].is<int>()) {
     int wanted = doc["relay1"];
-    digitalWrite(RELAY_PIN, wanted == 1 ? HIGH : LOW);
+    digitalWrite(RELAY_PIN, wanted == 1 ? RELAY_ON : RELAY_OFF);
     Serial.printf("Relay 1 is now %s\n", wanted == 1 ? "ON" : "OFF");
     sendState();                        // tell the dashboard what really happened
   }
@@ -93,9 +97,10 @@ void connectMqtt() {
 }
 
 void setup() {
-  Serial.begin(115200);
-  digitalWrite(RELAY_PIN, LOW);         // relay is OFF when we start
+  // Safe start: output first, then OFF at once. The ESP32 ignores digitalWrite before pinMode.
   pinMode(RELAY_PIN, OUTPUT);
+  digitalWrite(RELAY_PIN, RELAY_OFF);
+  Serial.begin(115200);
 
   WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_NAME, WIFI_PASSWORD);

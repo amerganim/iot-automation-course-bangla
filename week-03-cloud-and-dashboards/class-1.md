@@ -120,8 +120,8 @@ An ESP32 pin cannot drive a pump. A **relay** is a switch. A small signal opens 
 
 **Be careful:**
 - Practice only with 12 V DC or less.
-- Many relay modules turn on with LOW, not with HIGH. Test your module first.
-- At the start, the program must put the relay OFF **before** everything else.
+- Many relay modules turn on with LOW, not with HIGH. Test your module first. If it is LOW, change the two lines `RELAY_ON` and `RELAY_OFF` in the program.
+- At the start, the program must put the relay OFF **before** everything else. The order is important: first `pinMode`, then at once `digitalWrite` with OFF. The ESP32 ignores `digitalWrite` before `pinMode`.
 - For 220 V, a licensed electrician uses an industrial relay or contactor in a closed panel.
 
 > **বাংলা অনুবাদ**
@@ -136,8 +136,8 @@ An ESP32 pin cannot drive a pump. A **relay** is a switch. A small signal opens 
 >
 > **সাবধান:**
 > - ১২ ভোল্ট DC বা তার কমে অনুশীলন করুন।
-> - অনেক রিলে মডিউল HIGH এ নয়, LOW এ চালু হয়। আগে পরীক্ষা করে নিন।
-> - প্রোগ্রামের একদম শুরুতেই রিলে OFF করতে হবে।
+> - অনেক রিলে মডিউল HIGH এ নয়, LOW এ চালু হয়। আগে পরীক্ষা করে নিন। LOW হলে প্রোগ্রামে `RELAY_ON` ও `RELAY_OFF` এর মান অদলবদল করুন।
+> - প্রোগ্রামের একদম শুরুতেই রিলে OFF করতে হবে। ক্রমটি জরুরি: আগে `pinMode`, তারপর সাথে সাথে OFF দিয়ে `digitalWrite`। `pinMode` এর আগে লেখা `digitalWrite` ESP32 মানে না।
 > - ২২০ ভোল্টের কাজ লাইসেন্সধারী ইলেকট্রিশিয়ান বন্ধ প্যানেলের ভিতরে শিল্পমানের রিলে বা কন্টাক্টর দিয়ে করবেন।
 
 ## Lab 3.1: A professional MQTT device

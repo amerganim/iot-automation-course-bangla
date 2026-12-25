@@ -46,11 +46,11 @@ Do not use: 0, 3, 45, 46 (start of the board), 19, 20 (USB), 26 to 37 (memory), 
 
 These small pieces are in almost every program of this course. The complete sketch is [patterns.ino](code/patterns/patterns.ino).
 
-**1. Safe start.** First OFF, then output. So the pump never starts for a moment.
+**1. Safe start.** These are the first two lines of `setup()`. The order is important: the ESP32 ignores `digitalWrite` **before** `pinMode`. Then a relay that turns on with LOW starts the pump after every power cut.
 
 ```cpp
-digitalWrite(PUMP_PIN, LOW);
 pinMode(PUMP_PIN, OUTPUT);
+digitalWrite(PUMP_PIN, PUMP_OFF);
 ```
 
 **2. A job every 2 seconds, without `delay()`.** The program stays free for other work.
@@ -97,7 +97,7 @@ return sum / 50.0;
 > **বাংলা অনুবাদ**
 >
 > এই ছোট অংশগুলো কোর্সের প্রায় সব প্রোগ্রামে আছে:  
-> ১. **নিরাপদ শুরু:** আগে OFF, তারপর আউটপুট। তাই পাম্প এক মুহূর্তের জন্যও চালু হয় না।  
+> ১. **নিরাপদ শুরু:** এই দুটি লাইন `setup()` এর একদম প্রথমে থাকবে। আগে `pinMode`, তারপর সাথে সাথে OFF। `pinMode` এর **আগে** লেখা `digitalWrite` ESP32 মানে না। তখন LOW এ চালু হওয়া রিলে প্রতিবার বিদ্যুৎ এলে পাম্প চালু করে দেয়।  
 > ২. **`delay()` ছাড়া ২ সেকেন্ড পর পর কাজ:** প্রোগ্রাম অন্য কাজের জন্য মুক্ত থাকে।  
 > ৩. **বোতামকে ৩০ ms পরে বিশ্বাস করুন:** এক চাপ মানে এক চাপ।  
 > ৪. **দুটি সীমা:** পাম্প বারবার অন-অফ হয় না।  
