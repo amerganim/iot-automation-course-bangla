@@ -4,7 +4,8 @@
 //   soil sensor AOUT -> GPIO 4        tank float switch -> GPIO 47 and GND
 //   flow meter (YF-S201) -> GPIO 7    pump relay -> GPIO 41
 //   setup button -> GPIO 6 and GND    status LED -> GPIO 15
-// The YF-S201 gives 5 V pulses. Use two resistors: 10k in series, 20k to GND.
+// The YF-S201 gives 5 V pulses. Three resistors: yellow wire -> 10k -> GPIO 7,
+// 20k from GPIO 7 to GND, 4.7k between the yellow and the red wire.
 #pragma once
 #include <ArduinoJson.h>
 #include <Preferences.h>

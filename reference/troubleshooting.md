@@ -87,7 +87,7 @@ Every system in this course is a chain:
 | LoRa or RFID `not found` | one of the many wires is wrong, or the pins are not soldered | CS = 10 (the module calls it NSS or SDA), MOSI = 11, SCK = 12, MISO = 13, RST = 14. Only 3.3 V |
 | `No data from the GPS module` | TX and RX changed | GPS TX to GPIO 18, GPS RX to GPIO 17 |
 | GPS finds no satellites | you are inside a house | go outside and wait some minutes |
-| `No answer from the meter` (Lab 9.1) | the 220 V side is off, or TX and RX changed | measure 5 V at the meter (too low? See the first line of [part 5](#5-relay-pump-and-motor)). The electrician checks the 220 V side |
+| `No answer from the meter` (Lab 9.1) | the 220 V side is off, RX and TX changed, or this meter needs 5 V | the electrician checks the 220 V side. Change the wires at GPIO 17 and 18. Then try 5 V with two resistors, see [Lab 9.1](../week-09-energy-management/class-1.md) |
 | Address `0x45`, not `0x44` | another version of the sensor | change the address in the program |
 | Analog value is always 4095 | more than 3.1 V at the pin | **unplug.** Check the voltage divider and its GND |
 | Analog value is always 0 | no signal, or wrong pin | use GPIO 4 or 5. Measure at the pin |
@@ -105,7 +105,7 @@ Every system in this course is a chain:
 > - **SHT31, MPU6050 বা INA219 পাওয়া যায় না:** SDA = 8, SCL = 9, GND আছে কি না এবং সেন্সরে ৩.৩ ভোল্ট মাপুন। পিন আলাদা থাকলে [ঝালাই করুন](soldering.md)।
 > - **LoRa বা RFID পাওয়া যায় না:** CS = 10 (মডিউলে লেখা থাকে NSS বা SDA), MOSI = 11, SCK = 12, MISO = 13, RST = 14 মেলান। শুধু ৩.৩ ভোল্ট, আর পিন ঝালাই করা কি না দেখুন।
 > - **GPS এর ডেটা নেই:** GPS TX → GPIO 18, GPS RX → GPIO 17। স্যাটেলাইট না পেলে ঘরের বাইরে গিয়ে কয়েক মিনিট অপেক্ষা করুন।
-> - **মিটার উত্তর দেয় না (Lab 9.1):** মিটারে ৫ ভোল্ট আসছে কি না আপনি মাপুন (কম হলে [৫ নম্বর অংশের](#5-relay-pump-and-motor) প্রথম লাইন দেখুন), ২২০ ভোল্টের দিক ইলেকট্রিশিয়ান দেখবেন।
+> - **মিটার উত্তর দেয় না (Lab 9.1):** ২২০ ভোল্টের দিক ইলেকট্রিশিয়ান দেখবেন। আপনি GPIO 17 ও 18 এর তার দুটি বদলে দেখুন। তাতেও না হলে ৫ ভোল্ট ও দুটি রেজিস্টর দিয়ে চেষ্টা করুন, [Lab 9.1](../week-09-energy-management/class-1.md) দেখুন।
 > - **সবসময় 4095:** পিনে ৩.১ ভোল্টের বেশি। **প্লাগ খুলুন**, ভোল্টেজ ডিভাইডার ও GND দেখুন।
 > - **সবসময় 0:** সিগন্যাল নেই বা ভুল পিন। GPIO 4 বা 5 ব্যবহার করুন।
 > - **মাটির মান বদলায় না, বা খুব ধীরে বদলায়:** সেন্সরটি খারাপ নকল, এমন অনেক আছে। বাতাসে ও এক গ্লাস পানিতে পরীক্ষা করুন ([Lab 6.1](../week-06-precision-agriculture/class-1.md)), তারপর অন্য সেন্সর নিন।
@@ -126,6 +126,7 @@ Every system in this course is a chain:
 | The relay clicks at every start or upload | it is on GPIO 40 (HIGH at every start), or the pin has no fixed voltage until the program runs | use GPIO 41 or 42. It still clicks? Put 10 kΩ from the pin to GND. If your module turns on with LOW: 10 kΩ from the pin to 3.3 V |
 | The relay never goes OFF, its lamp stays on | the module wants a 5 V signal, the ESP32 gives 3.3 V | take a module that works with 3.3 V. Has it a jumper between `VCC` and `JD-VCC`? Take the jumper off, then `VCC` to 3.3 V and `JD-VCC` to 5 V |
 | It clicks, but the pump does not run | the wire is on NC, or no pump supply | use COM and **NO**. Measure 12 V at the pump |
+| `flow_fault` is 1, but the water runs (final project) | the board does not see the pulses of the flow meter | blow into the meter: `liters` must go up. If not: 4.7 kΩ between the yellow and the red wire, 5 V at the red wire, arrow in the direction of the water |
 | The board restarts when the pump starts | the pump pulls the voltage down | own supply for the pump, diode at the pump, no common thin wires |
 | The lamp goes off, but the pump still runs | the contact is welded, the load is too big | new relay. For a bigger load use a contactor |
 | The buzzer only clicks | it is a **passive** buzzer | our programs need an **active** buzzer |
@@ -141,6 +142,7 @@ Every system in this course is a chain:
 > - **প্রতিবার চালু বা আপলোডের সময় রিলে ক্লিক করে:** রিলে GPIO 40 এ আছে (চালু হওয়ার সময় এটি HIGH হয়), অথবা প্রোগ্রাম শুরু না হওয়া পর্যন্ত পিনে নির্দিষ্ট ভোল্টেজ থাকে না। GPIO 41 বা 42 ব্যবহার করুন। তবুও ক্লিক করলে পিন থেকে GND তে ১০ কিলোওহম দিন। মডিউল LOW এ চালু হলে ১০ কিলোওহম দিন পিন থেকে ৩.৩ ভোল্টে।
 > - **রিলে কখনো বন্ধ হয় না, তার বাতিও জ্বলে থাকে:** মডিউলটি ৫ ভোল্টের সিগন্যাল চায়, ESP32 দেয় ৩.৩ ভোল্ট। ৩.৩ ভোল্টে চলে এমন মডিউল নিন। `VCC` ও `JD-VCC` এর মাঝে জাম্পার থাকলে সেটি খুলে `VCC` তে ৩.৩ ভোল্ট আর `JD-VCC` তে ৫ ভোল্ট দিন।
 > - **ক্লিক করে, পাম্প চলে না:** COM ও **NO** ব্যবহার করুন, পাম্পে ১২ ভোল্ট মাপুন।
+> - **পানি চলে, তবুও `flow_fault` 1 (শেষ প্রজেক্ট):** বোর্ড ফ্লো মিটারের পালস দেখছে না। মিটারে ফুঁ দিন, `liters` বাড়তে হবে। না বাড়লে দেখুন: হলুদ ও লাল তারের মাঝে ৪.৭ কিলোওহম, লাল তারে ৫ ভোল্ট, আর তীর পানির দিকে।
 > - **পাম্প চালু হলে বোর্ড রিস্টার্ট:** পাম্পের আলাদা সাপ্লাই ও ডায়োড দিন।
 > - **বাতি নিভে যায়, তবুও পাম্প চলে:** কন্টাক্ট জোড়া লেগে গেছে, লোড বেশি ছিল। নতুন রিলে, বড় লোডে কন্টাক্টর।
 > - **বাজার (buzzer) শুধু টিক শব্দ করে:** এটি passive ধরনের। আমাদের প্রোগ্রামে **active** ধরনের লাগবে।

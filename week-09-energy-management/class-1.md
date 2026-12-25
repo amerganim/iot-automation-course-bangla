@@ -94,10 +94,10 @@ The **PZEM-004T** measures voltage, current, power, energy and power factor. It 
 
 ![Wiring for PZEM-004T](images/pzem.svg)
 
-**Do this lab together with an electrician.** The electrician connects the 220 V side with the main switch **off**, inside a closed plastic box. You touch only the 5 V side.
+**Do this lab together with an electrician.** The electrician connects the 220 V side with the main switch **off**, inside a closed plastic box. You touch only the four thin signal wires.
 
 1. Install the library `PZEM004Tv30`.
-2. PZEM 5V to 5V, GND to GND, PZEM RX to **GPIO 17**. PZEM TX is a 5 V signal, so it needs two resistors: TX → 1 kΩ → **GPIO 18**, and 2 kΩ from GPIO 18 to GND.
+2. Connect four wires: `5V` of the meter → **3V3**, GND → GND, RX → **GPIO 17**, TX → **GPIO 18**. Yes, `5V` goes to 3V3: this pin feeds only the small signal part. The meter takes its own power from the 220 V side. With 3.3 V your board is safe.
 3. In [w09_lab1_energy_meter.ino](code/w09_lab1_energy_meter/w09_lab1_energy_meter.ino) write the price from your bill in `TAKA_PER_UNIT`.
 4. Close the box. Then turn on the main switch.
 
@@ -109,17 +109,21 @@ The **PZEM-004T** measures voltage, current, power, energy and power factor. It 
 
 If the 220 V side is off, you see `No answer from the meter.`
 
+**220 V is on, but still no answer?** First change the two wires at GPIO 17 and GPIO 18. Do it at the ESP32, and never open the box while the main switch is on. Still nothing? Some meters need real 5 V at the pin `5V`. Then TX sends 5 V too, and that is too much for the ESP32. So use two resistors: TX → 10 kΩ → **GPIO 18**, and 20 kΩ from GPIO 18 to GND.
+
 5. Measure 5 things at home: fridge, fan, phone charger, iron, TV in standby. Make a table: watts and cost per month.
 
 > **বাংলা অনুবাদ**
 >
-> **এই ল্যাব ইলেকট্রিশিয়ানের সাথে করুন।** তিনি মেইন সুইচ **বন্ধ** করে, বন্ধ প্লাস্টিক বাক্সের ভিতরে ২২০ ভোল্টের দিক সংযোগ দেবেন। আপনি শুধু ৫ ভোল্টের দিকে হাত দেবেন।
+> **এই ল্যাব ইলেকট্রিশিয়ানের সাথে করুন।** তিনি মেইন সুইচ **বন্ধ** করে, বন্ধ প্লাস্টিক বাক্সের ভিতরে ২২০ ভোল্টের দিক সংযোগ দেবেন। আপনি শুধু সিগন্যালের চারটি চিকন তারে হাত দেবেন।
 >
 > ১. `PZEM004Tv30` লাইব্রেরি ইনস্টল করুন।  
-> ২. PZEM এর TX এর সিগন্যাল ৫ ভোল্ট, তাই দুটি রেজিস্টর লাগে: TX → ১ কিলোওহম → GPIO 18, আর GPIO 18 থেকে GND তে ২ কিলোওহম।  
+> ২. চারটি তার লাগান: মিটারের `5V` → **3V3**, GND → GND, RX → **GPIO 17**, TX → **GPIO 18**। হ্যাঁ, `5V` লেখা পিন যাবে 3V3 তে: এই পিন শুধু ছোট সিগন্যালের অংশ চালায়, মিটার নিজের পাওয়ার নেয় ২২০ ভোল্টের দিক থেকে। ৩.৩ ভোল্ট দিলে আপনার বোর্ড নিরাপদ থাকে।  
 > ৩. কোডে `TAKA_PER_UNIT` এর জায়গায় নিজের বিলের দাম লিখুন।  
 > ৪. বাক্স বন্ধ করে তারপর মেইন সুইচ চালু করুন।  
 > ৫. বাসার ৫টি জিনিস মাপুন: ফ্রিজ, ফ্যান, ফোনের চার্জার, ইস্ত্রি, স্ট্যান্ডবাই টিভি। ওয়াট ও মাসিক খরচের টেবিল বানান।
+>
+> **২২০ ভোল্ট চালু, তবুও উত্তর নেই?** আগে ESP32 এর দিকে GPIO 17 ও GPIO 18 এর তার দুটি বদলে দিন। মেইন সুইচ চালু থাকলে কখনো বাক্স খুলবেন না। তাতেও না হলে: কিছু মিটারের `5V` পিনে সত্যিই ৫ ভোল্ট লাগে। তখন TX থেকেও ৫ ভোল্ট আসে, যা ESP32 এর জন্য বেশি। তাই দুটি রেজিস্টর দিন: TX → ১০ কিলোওহম → GPIO 18, আর GPIO 18 থেকে GND তে ২০ কিলোওহম।
 
 ## 4. The energy audit: find the waste
 

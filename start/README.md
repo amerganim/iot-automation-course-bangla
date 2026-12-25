@@ -114,16 +114,16 @@ Buy only the set for the next weeks. Do not buy everything on the first day. Pri
 | Float switch | 1 | 110 to 150 |
 | RC522 RFID reader with cards | 1 | 180 to 215 |
 | DS18B20 temperature sensor | 1 | 95 to 210 |
-| Resistors 1 kΩ, 2 kΩ, 4.7 kΩ and 20 kΩ | 2 of each | about 80 |
+| Resistors 4.7 kΩ and 20 kΩ | 2 of each | about 40 |
 | NEO-6M GPS module | 1 | 400 to 590 |
 | INA219 current sensor | 1 | 160 |
 | PZEM-004T v3 energy meter with clamp | 1 | about 1,750 |
-| **Sum** | | **about 3,150 to 3,850** |
+| **Sum** | | **about 3,100 to 3,800** |
 | Only for Lab 9.3: 9 V or 12 V DC adapter, or a 12 V battery **with fuse** | 1 | ask your shop |
 | For the final project "irrigation": flow meter YF-S201 | 1 | 350 to 500 |
 | Only for real pH measurements: pH sensor with module | 1 | about 2,650 |
 
-> **বাংলা:** **সেট ৩:** মাটির সেন্সর, ছোট পাম্প, ফ্লোট সুইচ, RC522, DS18B20, GPS, INA219 ও PZEM-004T এনার্জি মিটার, মোট প্রায় ৩,১৫০ থেকে ৩,৮৫০ টাকা। সবগুলো একসাথে কিনবেন না: যে বিষয়ে কাজ করতে চান (খামার, কারখানা, গাড়ি বা বিদ্যুৎ) সেটির যন্ত্রাংশ আগে কিনুন।
+> **বাংলা:** **সেট ৩:** মাটির সেন্সর, ছোট পাম্প, ফ্লোট সুইচ, RC522, DS18B20, GPS, INA219 ও PZEM-004T এনার্জি মিটার, মোট প্রায় ৩,১০০ থেকে ৩,৮০০ টাকা। সবগুলো একসাথে কিনবেন না: যে বিষয়ে কাজ করতে চান (খামার, কারখানা, গাড়ি বা বিদ্যুৎ) সেটির যন্ত্রাংশ আগে কিনুন।
 
 ### Set 4: for people who want to work in factories
 

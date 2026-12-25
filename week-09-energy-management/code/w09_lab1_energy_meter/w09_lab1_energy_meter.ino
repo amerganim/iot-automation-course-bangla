@@ -6,9 +6,10 @@
 // Never touch the PZEM board when it has power.
 //
 // Library: "PZEM004Tv30" by Jakub Mandula
-// Wiring (low voltage side only):
-//   PZEM 5V -> 5V, GND -> GND, PZEM RX -> GPIO 17
-//   PZEM TX -> 1k resistor -> GPIO 18, and 2k resistor from GPIO 18 to GND
+// Wiring (signal side only):
+//   PZEM 5V -> 3V3 (yes, 3.3 V: this pin feeds only the signal part)
+//   GND -> GND, PZEM RX -> GPIO 17, PZEM TX -> GPIO 18
+//   No answer? Some meters need 5 V and two resistors, see Lab 9.1.
 
 #include <PZEM004Tv30.h>
 

@@ -185,6 +185,7 @@ Write the date and the result of every test in a table. This paper is your **tes
 | Short circuit | a **fuse** for every group |
 | Relay and motor noise | diode at DC coils, RC snubber at AC coils, signal cable away from power cable |
 | Long sensor cable | RS-485 or 4–20 mA, shielded cable, shield connected at **one** end |
+| 24 V at an analog input by mistake | an input module with isolation, for example "8 × 4–20 mA to RS-485 Modbus". You read it like in Lab 2.6 |
 | Water and dust | the right box and cable glands |
 | Heat | no direct sun, space around the supply, measure the temperature inside |
 | Loose wires | screw or spring terminals with **ferrules** on the wire ends |
@@ -198,6 +199,7 @@ For 1 to 10 pieces use modules on a DIN rail. For more than about 20 pieces thin
 > - **শর্ট সার্কিট:** প্রতিটি গ্রুপে একটি **ফিউজ**।
 > - **রিলে ও মোটরের নয়েজ:** DC কয়েলে ডায়োড, AC কয়েলে RC স্নাবার, সিগন্যালের তার পাওয়ার ক্যাবল থেকে দূরে।
 > - **লম্বা সেন্সর তার:** RS-485 বা 4–20 mA, শিল্ডেড ক্যাবল, শিল্ড শুধু **এক** মাথায় যুক্ত।
+> - **ভুলে অ্যানালগ ইনপুটে ২৪ ভোল্ট:** আইসোলেশনসহ ইনপুট মডিউল নিন, যেমন "৮টি 4–20 mA থেকে RS-485 Modbus"। এটি Lab 2.6 এর মতোই পড়বেন।
 > - **পানি ও ধুলা:** সঠিক বাক্স ও ক্যাবল গ্ল্যান্ড।
 > - **তাপ:** সরাসরি রোদে নয়, ভিতরের তাপমাত্রা মাপুন।
 > - **ঢিলা তার:** তারের মাথায় **ফেরুল** দিয়ে স্ক্রু বা স্প্রিং টার্মিনাল।

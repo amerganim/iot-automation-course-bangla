@@ -33,6 +33,7 @@ Do not use: 0, 3, 45, 46 (start of the board), 19, 20 (USB), 26 to 37 (memory), 
 | What | Formula | Example |
 |---|---|---|
 | Ohm's law | V = I × R | 20 mA × 120 Ω = 2.4 V |
+| Voltage divider | V × R2 ÷ (R1 + R2) | 5 V, 10 kΩ, 20 kΩ to GND → 3.3 V |
 | Power | W = V × A | 12 V × 2 A = 24 W |
 | Energy | kWh = kW × hours | 0.5 kW × 10 h = 5 kWh |
 | 4–20 mA | value = low + (mA − 4) ÷ 16 × (high − low) | 8 mA, 0 to 100 °C → 25 °C |
@@ -158,6 +159,9 @@ Facts change. Numbers were checked in December 2026. Prices are from Bangladeshi
 | GPIO 40 is HIGH at the start | [Espressif hardware guide](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html#io-pad-status-after-chip-initialization-in-the-usb-otg-download-boot-mode) (there GPIO 40 has the name MTDO) |
 | No 5 V at the pin `5V` | [Arduino forum](https://forum.arduino.cc/t/chinese-esp32-s3-5v-pin-warning/1192758), [notes about the board](https://github.com/deepcoder/YD-ESP32-23) |
 | One power source at a time | [Espressif board guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html#power-supply-options) |
+| Energy meter PZEM-004T with 3.3 V | [drawing of the circuit](https://github.com/TheHWcave/Peacefair-PZEM-004T-), [the library](https://github.com/mandulaj/PZEM-004T-v30), [Tasmota](https://tasmota.github.io/docs/PZEM-0XX/) |
+| Resistors for the flow meter YF-S201 | [divider](https://www.tinkered.ai/components/yf-s201-water-flow-sensor), [4.7 kΩ to 5 V](https://github.com/KRISUUUU/smart-water-filter-pro/blob/main/docs/hardware_esphome.md) |
+| Input module for 4–20 mA (example) | [Waveshare](https://www.waveshare.com/wiki/Modbus_RTU_Analog_Input_8CH) |
 | Bad copies of soil sensors | [atomic14](https://www.atomic14.com/esp32/sensors/capacitive-soil/) |
 | Electricity prices | [TBS](https://www.tbsnews.net/bangladesh/energy/retail-power-tariff-hiked-tk152-amid-subsidy-cuts-1453181) |
 | Net metering | [pv magazine 2025](https://www.pv-magazine.com/2025/09/10/bangladesh-revises-net-metering-rules-to-expand-solar/), [2026](https://www.pv-magazine.com/2026/09/02/bangladesh-introduces-0-086-kwh-tariff-for-net-metered-rooftop-solar/) |

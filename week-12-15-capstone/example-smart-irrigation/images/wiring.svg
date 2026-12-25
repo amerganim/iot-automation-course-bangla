@@ -41,16 +41,16 @@
 <circle cx='170' cy='311.0' r='5' fill='#1d2939'/>
 <circle cx='510' cy='311.0' r='5' fill='#1d2939'/>
 <text x='524' y='316.0' font-size='15' text-anchor='start' font-weight='400' fill='#101828' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>other wire</text>
-<text x='158' y='410.0' font-size='15' text-anchor='end' font-weight='600' fill='#ffffff' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>5V</text>
-<line x1='170' y1='405.0' x2='510' y2='405.0' stroke='#d92d20' stroke-width='3'/>
-<circle cx='170' cy='405.0' r='5' fill='#d92d20'/>
-<circle cx='510' cy='405.0' r='5' fill='#d92d20'/>
-<text x='524' y='410.0' font-size='15' text-anchor='start' font-weight='400' fill='#101828' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>red wire</text>
-<text x='158' y='444.0' font-size='15' text-anchor='end' font-weight='600' fill='#ffffff' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>GND</text>
-<line x1='170' y1='439.0' x2='510' y2='439.0' stroke='#1d2939' stroke-width='3'/>
-<circle cx='170' cy='439.0' r='5' fill='#1d2939'/>
-<circle cx='510' cy='439.0' r='5' fill='#1d2939'/>
-<text x='524' y='444.0' font-size='15' text-anchor='start' font-weight='400' fill='#101828' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>black wire</text>
+<text x='158' y='410.0' font-size='15' text-anchor='end' font-weight='600' fill='#ffffff' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>GND</text>
+<line x1='170' y1='405.0' x2='510' y2='405.0' stroke='#1d2939' stroke-width='3'/>
+<circle cx='170' cy='405.0' r='5' fill='#1d2939'/>
+<circle cx='510' cy='405.0' r='5' fill='#1d2939'/>
+<text x='524' y='410.0' font-size='15' text-anchor='start' font-weight='400' fill='#101828' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>black wire</text>
+<text x='158' y='444.0' font-size='15' text-anchor='end' font-weight='600' fill='#ffffff' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>5V</text>
+<line x1='170' y1='439.0' x2='510' y2='439.0' stroke='#d92d20' stroke-width='3'/>
+<circle cx='170' cy='439.0' r='5' fill='#d92d20'/>
+<circle cx='510' cy='439.0' r='5' fill='#d92d20'/>
+<text x='524' y='444.0' font-size='15' text-anchor='start' font-weight='400' fill='#101828' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>red wire</text>
 <text x='158' y='478.0' font-size='15' text-anchor='end' font-weight='600' fill='#ffffff' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>GPIO 7</text>
 <line x1='170' y1='473.0' x2='510' y2='473.0' stroke='#b98900' stroke-width='3'/>
 <circle cx='170' cy='473.0' r='5' fill='#b98900'/>
@@ -58,6 +58,11 @@
 <text x='524' y='478.0' font-size='15' text-anchor='start' font-weight='400' fill='#101828' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>yellow (5 V pulses)</text>
 <rect x='262.3' y='461.0' width='155.39999999999998' height='24' rx='5' fill='#fff7e0' stroke='#8a5a2b' stroke-width='1.5'/>
 <text x='340.0' y='478.0' font-size='13' text-anchor='middle' font-weight='600' fill='#5b3a14' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>10k + 20k divider</text>
+<line x1='465' y1='439' x2='465' y2='473' stroke='#8a5a2b' stroke-width='3'/>
+<circle cx='465' cy='439' r='5' fill='#8a5a2b'/>
+<circle cx='465' cy='473' r='5' fill='#8a5a2b'/>
+<rect x='441' y='446' width='48' height='20' rx='4' fill='#fff7e0' stroke='#8a5a2b' stroke-width='1.5'/>
+<text x='465' y='460.5' font-size='13' text-anchor='middle' font-weight='600' fill='#5b3a14' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>4.7k</text>
 <text x='158' y='572.0' font-size='15' text-anchor='end' font-weight='600' fill='#ffffff' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>5V</text>
 <line x1='170' y1='567.0' x2='510' y2='567.0' stroke='#d92d20' stroke-width='3'/>
 <circle cx='170' cy='567.0' r='5' fill='#d92d20'/>
