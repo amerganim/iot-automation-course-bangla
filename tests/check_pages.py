@@ -44,10 +44,29 @@ def check_links(page, text):
             problems.append(f"{page.relative_to(ROOT)}: no heading for {target}")
 
 
+def check_lists(page, text):
+    """Find lines that GitHub would join with the line before."""
+    before, code = "", False
+    for number, line in enumerate(text.split("\n"), 1):
+        if line.lstrip("> ").startswith("```"):
+            code = not code
+        body, old = line.lstrip("> "), before.lstrip("> ")
+        same = line.startswith(">") == before.startswith(">")
+        if not code and body and old and same:
+            place = f"{page.relative_to(ROOT)}:{number}"
+            old_is_item = re.match(r"([-*]|[0-9]+\.) ", old)
+            if re.match(r"[০-৯]+\. ", body) and (old_is_item or not before.endswith("  ")):
+                problems.append(f"{place}: put two spaces at the end of the line before")
+            elif old_is_item and not re.match(r"([-*]|[0-9]+\.) |[|#<!`]", body) and not re.match(r"(> )?\s{2,}", line):
+                problems.append(f"{place}: put an empty line after the list")
+        before = line
+
+
 def check_page(page):
     text = page.read_text(encoding="utf-8")
     name = page.relative_to(ROOT)
     check_links(page, text)
+    check_lists(page, text)
 
     if len(re.findall(r"^```", text, re.M)) % 2:
         problems.append(f"{name}: a code block is not closed")

@@ -193,11 +193,11 @@ Most beginner problems are bad connections. Push every wire in well.
 
 > **বাংলা অনুবাদ**
 >
-> ১. Arduino IDE ও ESP32 core ইনস্টল করুন।
-> ২. USB ক্যাবল খুলে ছবির মতো সংযোগ দিন।
-> ৩. ক্যাবলটি **COM** বা **UART** লেখা পোর্টে লাগান।
-> ৪. কোড ফাইলটি খুলুন।
-> ৫. **Tools > Board** থেকে **ESP32S3 Dev Module** এবং **Tools > Port** থেকে পোর্ট বাছাই করুন।
+> ১. Arduino IDE ও ESP32 core ইনস্টল করুন।  
+> ২. USB ক্যাবল খুলে ছবির মতো সংযোগ দিন।  
+> ৩. ক্যাবলটি **COM** বা **UART** লেখা পোর্টে লাগান।  
+> ৪. কোড ফাইলটি খুলুন।  
+> ৫. **Tools > Board** থেকে **ESP32S3 Dev Module** এবং **Tools > Port** থেকে পোর্ট বাছাই করুন।  
 > ৬. তীর চিহ্নের (Upload) বাটন চাপুন।
 >
 > **ফলাফল:** LED আধা সেকেন্ড জ্বলবে, আধা সেকেন্ড নিভবে।
