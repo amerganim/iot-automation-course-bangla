@@ -1,0 +1,29 @@
+﻿Price calculation for one project,,,,
+"Change only the numbers in column B, lines 5 to 14 and 27 to 28.",,,শুধু B কলামের ৫ থেকে ১৪ এবং ২৭ ও ২৮ নম্বর লাইনের সংখ্যা বদলান।,
+,,,,
+What,Number,Unit,বাংলা,Meaning
+Material,9000,taka,মালামাল,"all parts, cable, box"
+Extra on material,20,%,মালামালের ওপর বাড়তি,"buying, transport, warranty"
+Hours: survey,3,h,ঘণ্টা: সার্ভে,
+Hours: building and program,10,h,ঘণ্টা: বানানো ও প্রোগ্রাম,
+Hours: installation,6,h,ঘণ্টা: স্থাপন,
+Hours: training and papers,5,h,ঘণ্টা: প্রশিক্ষণ ও কাগজপত্র,
+Price of one hour,500,taka,এক ঘণ্টার দাম,"see pricing.md, part 1"
+"Partner, for example electrician",1500,taka,"সহযোগী, যেমন ইলেকট্রিশিয়ান",
+Travel,1500,taka,যাতায়াত,
+Risk,15,%,ঝুঁকি,something always takes longer
+,,,,
+Material with extra,=B5*(1+B6/100),taka,বাড়তিসহ মালামাল,
+Work,=SUM(B7:B10)*B11,taka,কাজ,
+Sum before risk,=B16+B17+B12+B13,taka,ঝুঁকির আগে মোট,
+Risk in taka,=B18*B14/100,taka,ঝুঁকির টাকা,
+Calculated price,=B18+B19,taka,হিসাব করা দাম,
+PRICE IN THE OFFER,"=CEILING(B20,500)",taka,অফারের দাম,"rounded up to the next 500, without VAT"
+,,,,
+Payment 1: with the signature 50%,=B21*0.5,taka,কিস্তি ১: স্বাক্ষরের সময় ৫০%,
+Payment 2: after the site test 40%,=B21*0.4,taka,কিস্তি ২: সাইটে পরীক্ষার পর ৪০%,
+Payment 3: after 30 days 10%,=B21*0.1,taka,কিস্তি ৩: ৩০ দিন পরে ১০%,
+,,,,
+The customer saves per month,5000,taka,গ্রাহকের মাসিক সাশ্রয়,only a number that the customer told you
+Support per month,1000,taka,মাসিক সাপোর্ট,
+Months until the money is back,"=ROUND(B21/(B27-B28),1)",months,কত মাসে টাকা ওঠে,under 12 is easy to sell

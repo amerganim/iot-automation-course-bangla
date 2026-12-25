@@ -1,6 +1,9 @@
 """Tests for the Python tools. Run:  python -m unittest discover tests"""
+import csv
+import math
 import pathlib
 import random
+import re
 import struct
 import sys
 import tempfile
@@ -140,6 +143,36 @@ class Irrigation(unittest.TestCase):
         points = [(0, 40), (1, 38), (2, 60), (3, 59), (4, 58)]          # watering at hour 2
         self.assertAlmostEqual(irrigation_report.hours_until_dry(points, 35), 23.0)
         self.assertIsNone(irrigation_report.hours_until_dry([(0, 40), (1, 40)], 35))
+
+
+class PriceSheet(unittest.TestCase):
+    """The Excel formulas must give the numbers that are written in business/pricing.md."""
+
+    def setUp(self):
+        file = ROOT / "business/templates/price-calculation.csv"
+        with open(file, encoding="utf-8-sig", newline="") as f:
+            self.rows = list(csv.reader(f))
+
+    def cell(self, name):
+        text = self.rows[int(name[1:]) - 1]["ABCDE".index(name[0])]
+        return self.calculate(text[1:]) if text.startswith("=") else float(text)
+
+    def calculate(self, formula):
+        formula = re.sub(r"([A-E])([0-9]+):[A-E]([0-9]+)", lambda m: ",".join(
+            f"{m[1]}{row}" for row in range(int(m[2]), int(m[3]) + 1)), formula)
+        formula = re.sub(r"[A-E][0-9]+", lambda m: f"({self.cell(m[0])})", formula)
+        return eval(formula, {"__builtins__": {}, "ROUND": round,
+                              "SUM": lambda *n: sum(n),
+                              "CEILING": lambda n, step: math.ceil(n / step) * step})
+
+    def test_numbers_of_the_lesson(self):
+        self.assertAlmostEqual(self.cell("B16"), 10800)
+        self.assertAlmostEqual(self.cell("B17"), 12000)
+        self.assertAlmostEqual(self.cell("B19"), 3870)
+        self.assertAlmostEqual(self.cell("B20"), 29670)
+        self.assertEqual(self.cell("B21"), 30000)
+        self.assertEqual([self.cell(c) for c in ("B23", "B24", "B25")], [15000, 12000, 3000])
+        self.assertEqual(self.cell("B29"), 7.5)
 
 
 if __name__ == "__main__":
