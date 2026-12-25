@@ -1,6 +1,6 @@
 # Week 0: Start from zero
 
-[Course home](../README.md)
+[Course home](../README.md) · Next: [Week 1](../week-01-iot-foundations/README.md)
 
 **Goal:** You learn basic electricity and basic programming. After this week, you can light an LED with your own program.
 

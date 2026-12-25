@@ -1,6 +1,6 @@
 # Week 0, Class 2: Programming basics
 
-[Back to Week 0](README.md)
+[Back to Week 0](README.md) · Next: [Week 1](../week-01-iot-foundations/README.md)
 
 **Today you will learn:** variables, `if`, `for`, functions, number systems, and how to read an error.
 
@@ -128,3 +128,5 @@ Hex:     1A
 
 1. `loop()`. 2. `=` puts a value, `==` compares two values (`=` মান রাখে, `==` তুলনা করে)। 3. Eight (আটটি)।
 </details>
+
+**Next:** [Week 1: IoT foundations](../week-01-iot-foundations/README.md)
