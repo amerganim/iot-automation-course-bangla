@@ -139,7 +139,7 @@ Bangladesh has the **Personal Data Protection Act 2026** (Act No. 63 of 2026). A
 
 Most duties already count. The fines (up to 25 lakh taka, more for very big data users) start later. The detailed rules were not finished at the end of 2026.
 
-This is a summary for learning, not legal advice. Read the law at [bdlaws.minlaw.gov.bd](http://bdlaws.minlaw.gov.bd), a guide at [bdadvocacy.com](https://bdadvocacy.com/guides/personal-data-protection-act-2026-compliance-bangladesh/), and ask a lawyer for a real project.
+This is a summary for learning, not legal advice. Read the [official text of the law](http://bdlaws.minlaw.gov.bd/act-1692.html) (in Bangla; if the site does not open, try again later), a guide at [bdadvocacy.com](https://bdadvocacy.com/guides/personal-data-protection-act-2026-compliance-bangladesh/), and ask a lawyer for a real project.
 
 **Data sovereignty** means: the data follows the law of the country where the server stands. So ask your customer: "Where may the data be stored?"
 

@@ -222,7 +222,7 @@ A temperature is not private. But "Worker 105 went to the toilet 6 times" **is p
 3. Who can see it? How long do we keep it?
 4. Can the person ask us to show or delete it?
 
-**Bangladesh:** Parliament passed a Personal Data Protection Act in 2026, and the cyber security law also changed in 2026. Read the official text at [bdlaws.minlaw.gov.bd](http://bdlaws.minlaw.gov.bd). For a real project with personal data, ask a lawyer.
+**Bangladesh:** Parliament passed a Personal Data Protection Act in 2026, and the cyber security law also changed in 2026. Read the [official text of the data law](http://bdlaws.minlaw.gov.bd/act-1692.html). The site does not open? Try again later. For a real project with personal data, ask a lawyer.
 
 **Customers in Europe?** Then GDPR (personal data) and the Cyber Resilience Act (security of products) also matter.
 
@@ -236,7 +236,7 @@ A temperature is not private. But "Worker 105 went to the toilet 6 times" **is p
 > ৩. কে দেখতে পারবে? কতদিন রাখা হবে?  
 > ৪. ব্যক্তি কি তার তথ্য দেখতে বা মুছতে বলতে পারেন?
 >
-> **বাংলাদেশ:** ২০২৬ সালে সংসদে ব্যক্তিগত উপাত্ত সুরক্ষা আইন পাস হয়েছে এবং সাইবার নিরাপত্তা আইনেও পরিবর্তন এসেছে। [bdlaws.minlaw.gov.bd](http://bdlaws.minlaw.gov.bd) এ আইনের মূল লেখা পড়ুন। আসল প্রজেক্টে ব্যক্তিগত তথ্য থাকলে আইনজীবীর পরামর্শ নিন।
+> **বাংলাদেশ:** ২০২৬ সালে সংসদে ব্যক্তিগত উপাত্ত সুরক্ষা আইন পাস হয়েছে এবং সাইবার নিরাপত্তা আইনেও পরিবর্তন এসেছে। [আইনের মূল লেখা](http://bdlaws.minlaw.gov.bd/act-1692.html) পড়ুন। সাইটটি না খুললে পরে আবার চেষ্টা করুন। আসল প্রজেক্টে ব্যক্তিগত তথ্য থাকলে আইনজীবীর পরামর্শ নিন।
 >
 > **ইউরোপের গ্রাহক থাকলে** GDPR এবং Cyber Resilience Act এর নিয়মও মানতে হতে পারে।
 

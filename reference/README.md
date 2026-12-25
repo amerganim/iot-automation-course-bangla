@@ -170,7 +170,7 @@ Facts change. Numbers were checked in December 2026. Prices are from Bangladeshi
 | CO₂ of electricity | [Our World in Data](https://ourworldindata.org/grapher/carbon-intensity-electricity?tab=line&country=~BGD) |
 | Rice with less water (AWD) | [Rice Today](https://ricetoday.irri.org/?p=32436) |
 | OEE in garments | [Apparel Resources](https://apparelresources.com/business-news/manufacturing/performance-measurement-tools-2-operations-quality/) |
-| Personal data law | [BD Advocacy](https://bdadvocacy.com/guides/personal-data-protection-act-2026-compliance-bangladesh/) |
+| Personal data law | [official text](http://bdlaws.minlaw.gov.bd/act-1692.html), [BD Advocacy](https://bdadvocacy.com/guides/personal-data-protection-act-2026-compliance-bangladesh/) |
 | E-waste rules | [Enviliance](https://enviliance.com/regions/south-asia/bd/report_2900) |
 | EU Cyber Resilience Act | [European Commission](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting) |
 | Company, tax, licences | the list at the end of [Make it legal](../business/legal.md) |

@@ -155,7 +155,7 @@ For a LiFePO4 battery take the numbers from its manual.
 
 **Solar irrigation.** With solar you do not need a battery. Pump when the sun shines, and store **water** in a high tank. Water is the cheapest battery! Your controller from Week 6 fits here: tank level, soil, dry-run protection.
 
-**Solar for a factory roof.** Factories use much power at daytime, exactly when the sun shines. In Bangladesh **net metering** lets them sell extra power to the grid. The rules changed in 2025: also single-phase customers can join, and the system can be as big as the sanctioned load. In September 2026 a better price for extra power was announced: 10.50 taka per unit until 28 February 2030, for systems that are installed by 28 February 2027. Read the newest rules at [SREDA](https://www.sreda.gov.bd) before you promise something.
+**Solar for a factory roof.** Factories use much power at daytime, exactly when the sun shines. In Bangladesh **net metering** lets them sell extra power to the grid. The rules changed in 2025: also single-phase customers can join, and the system can be as big as the sanctioned load. In September 2026 a better price for extra power was announced: 10.50 taka per unit until 28 February 2030, for systems that are installed by 28 February 2027. Read the newest rules at [SREDA](https://sreda.gov.bd) before you promise something.
 
 **Your part as an IoT engineer:** monitoring. Dust, a broken string or a dead inverter can cost a lot of energy for months, and nobody sees it. Example: 1 of 5 inverters is dead. Then 20% is missing. Compare the real energy with the expected energy every day. That is again a digital twin (Week 7).
 

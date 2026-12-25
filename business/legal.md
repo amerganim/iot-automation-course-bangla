@@ -91,7 +91,7 @@ With VAT you also need the correct VAT invoice (Mushak 6.3) and a monthly return
 | Work | Who gives permission | What it means for you |
 |---|---|---|
 | Electrical installation, 220 V and 400 V | [Electricity Licensing Board](https://ocei.gov.bd): licences for electrician, supervisor and contractor | work together with a licensed contractor |
-| Radio modules, import of IoT and radio equipment | [BTRC](https://www.btrc.gov.bd) | buy from a shop that imports legally. For own import ask BTRC first |
+| Radio modules, import of IoT and radio equipment | [BTRC](https://btrc.gov.bd) | buy from a shop that imports legally. For own import ask BTRC first |
 | LoRa | BTRC | ask which frequency and power are allowed. The legal situation is not clear |
 | Vehicle tracking as a paid service | BTRC, special licence (VTS) | without it: work as a partner of a licensed company |
 | Own import of goods | import certificate (IRC) | at the start buy in local shops |
