@@ -1,0 +1,25 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 252' width='760' height='252' role='img' aria-label='Lab 8.2: DS18B20 temperature probe'>
+<title>Lab 8.2: DS18B20 temperature probe</title>
+<rect width='760' height='252' rx='12' fill='#ffffff' stroke='#d0d5dd'/>
+<text x='380.0' y='36' font-size='18' text-anchor='middle' font-weight='700' fill='#101828' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>Lab 8.2: DS18B20 temperature probe</text>
+<rect x='20' y='64' width='150' height='144' rx='10' fill='#1f2a37' stroke='#0c111d' stroke-width='1.5'/>
+<text x='95.0' y='87' font-size='16' text-anchor='middle' font-weight='700' fill='#ffffff' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>ESP32-S3</text>
+<rect x='510' y='64' width='230' height='144' rx='10' fill='#eef4ff' stroke='#2e5aac' stroke-width='1.5'/>
+<text x='625.0' y='87' font-size='15' text-anchor='middle' font-weight='700' fill='#173b7a' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>DS18B20 probe</text>
+<text x='158' y='120.0' font-size='15' text-anchor='end' font-weight='600' fill='#ffffff' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>3V3</text>
+<line x1='170' y1='115.0' x2='510' y2='115.0' stroke='#d92d20' stroke-width='3'/>
+<circle cx='170' cy='115.0' r='5' fill='#d92d20'/>
+<circle cx='510' cy='115.0' r='5' fill='#d92d20'/>
+<text x='524' y='120.0' font-size='15' text-anchor='start' font-weight='400' fill='#101828' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>red wire</text>
+<text x='158' y='154.0' font-size='15' text-anchor='end' font-weight='600' fill='#ffffff' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>GPIO 6</text>
+<line x1='170' y1='149.0' x2='510' y2='149.0' stroke='#b98900' stroke-width='3'/>
+<circle cx='170' cy='149.0' r='5' fill='#b98900'/>
+<circle cx='510' cy='149.0' r='5' fill='#b98900'/>
+<text x='524' y='154.0' font-size='15' text-anchor='start' font-weight='400' fill='#101828' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>yellow wire (data)</text>
+<text x='158' y='188.0' font-size='15' text-anchor='end' font-weight='600' fill='#ffffff' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>GND</text>
+<line x1='170' y1='183.0' x2='510' y2='183.0' stroke='#1d2939' stroke-width='3'/>
+<circle cx='170' cy='183.0' r='5' fill='#1d2939'/>
+<circle cx='510' cy='183.0' r='5' fill='#1d2939'/>
+<text x='524' y='188.0' font-size='15' text-anchor='start' font-weight='400' fill='#101828' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>black wire</text>
+<text x='380.0' y='235' font-size='14' text-anchor='middle' font-weight='600' fill='#b42318' font-family='Segoe UI, Roboto, Noto Sans, Arial, sans-serif'>Put a 4.7k resistor between 3V3 and the data wire.</text>
+</svg>

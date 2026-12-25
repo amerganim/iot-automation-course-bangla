@@ -105,7 +105,8 @@ services:
       - nodered-data:/data
     # Copy the course flow only the first time. Your own changes stay safe.
     entrypoint: >
-      bash -c '[ -f /data/flows.json ] || cp /seed/flows.json /seed/flows_cred.json /data/;
+      bash -c '[ -f /data/course-flow-is-here ] ||
+      (cp /seed/flows.json /seed/flows_cred.json /data/ && touch /data/course-flow-is-here);
       exec ./entrypoint.sh'
 
 volumes:
