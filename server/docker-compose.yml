@@ -1,0 +1,115 @@
+# The course server: MQTT broker + database + dashboard + alerts.
+#
+# Start:  docker compose --env-file settings.env up -d
+# Stop :  docker compose --env-file settings.env down
+# See server/README.md for the full steps.
+
+name: iot-course
+
+services:
+  # 1) MQTT broker: the post office for messages
+  mosquitto:
+    image: eclipse-mosquitto:2.0.23
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    environment:
+      MQTT_USER: ${MQTT_USER}
+      MQTT_PASSWORD: ${MQTT_PASSWORD}
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto-data:/mosquitto/data
+    command: >
+      sh -c 'mosquitto_passwd -b -c /mosquitto/data/passwords "$$MQTT_USER" "$$MQTT_PASSWORD"
+      && chown mosquitto:mosquitto /mosquitto/data/passwords
+      && chmod 600 /mosquitto/data/passwords
+      && exec mosquitto -c /mosquitto/config/mosquitto.conf'
+
+  # 2) InfluxDB: a database for values with time
+  influxdb:
+    image: influxdb:2.7.12
+    restart: unless-stopped
+    ports:
+      # Only this computer can open the database
+      - "127.0.0.1:8086:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${ADMIN_USER}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${ADMIN_PASSWORD}
+      DOCKER_INFLUXDB_INIT_ORG: course
+      DOCKER_INFLUXDB_INIT_BUCKET: iot
+      DOCKER_INFLUXDB_INIT_RETENTION: 90d
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN}
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+    healthcheck:
+      test: ["CMD", "influx", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # 3) Telegraf: carries data from MQTT to the database
+  telegraf:
+    image: telegraf:1.38.4
+    restart: unless-stopped
+    depends_on:
+      influxdb:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+    environment:
+      MQTT_USER: ${MQTT_USER}
+      MQTT_PASSWORD: ${MQTT_PASSWORD}
+      INFLUX_TOKEN: ${INFLUX_TOKEN}
+    volumes:
+      - ./telegraf/telegraf.conf:/etc/telegraf/telegraf.conf:ro
+
+  # 4) Grafana: the dashboard
+  grafana:
+    image: grafana/grafana:12.4.18
+    restart: unless-stopped
+    depends_on:
+      influxdb:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${ADMIN_USER}
+      GF_SECURITY_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      INFLUX_TOKEN: ${INFLUX_TOKEN}
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+
+  # 5) Node-RED: rules and alerts, made with blocks
+  nodered:
+    image: nodered/node-red:4.1.12
+    restart: unless-stopped
+    depends_on:
+      mosquitto:
+        condition: service_started
+    ports:
+      # Only this computer can open Node-RED. It has no password by default.
+      - "127.0.0.1:1880:1880"
+    environment:
+      TZ: Asia/Dhaka
+      MQTT_USER: ${MQTT_USER}
+      MQTT_PASSWORD: ${MQTT_PASSWORD}
+      TEMP_HIGH: ${TEMP_HIGH}
+      TELEGRAM_TOKEN: ${TELEGRAM_TOKEN}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID}
+    volumes:
+      - ./node-red:/seed:ro
+      - nodered-data:/data
+    # Copy the course flow only the first time. Your own changes stay safe.
+    entrypoint: >
+      bash -c '[ -f /data/flows.json ] || cp /seed/flows.json /seed/flows_cred.json /data/;
+      exec ./entrypoint.sh'
+
+volumes:
+  mosquitto-data:
+  influxdb-data:
+  grafana-data:
+  nodered-data:

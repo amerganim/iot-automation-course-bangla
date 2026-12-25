@@ -1,0 +1,91 @@
+# This file checks the course on GitHub after every change:
+#   1) it compiles every sketch with two versions of the ESP32 core
+#   2) it tests the logic and the Python tools
+#   3) it starts the whole server and sends data through it
+name: Check the course
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sketches:
+    name: Sketches ${{ matrix.weeks }} (core ${{ matrix.core }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        core: ["3.3.13", "4.0.0"]
+        weeks:
+          - "week-00 week-01"
+          - "week-02 week-03 week-04"
+          - "week-05 week-06 week-07"
+          - "week-08 week-09 week-10 week-12"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: "1.6.1"
+      - name: Install the ESP32 core
+        run: |
+          arduino-cli config init --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install "esp32:esp32@${{ matrix.core }}"
+      - name: Install the libraries
+        run: |
+          arduino-cli lib update-index
+          arduino-cli lib install \
+            "PubSubClient" "ArduinoMqttClient" "ArduinoJson" "ModbusMaster" "modbus-esp8266" \
+            "Adafruit SHT31 Library" "DHT sensor library" "Adafruit MPU6050" "Adafruit INA219" \
+            "MFRC522" "TinyGPSPlus" "LoRa" "PZEM004Tv30" "OneWire" "DallasTemperature"
+          arduino-cli lib list
+      - name: Compile
+        run: bash .github/scripts/compile.sh ${{ matrix.weeks }}
+
+  logic:
+    name: Logic, tools and pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test the logic of the projects
+        run: |
+          g++ -std=c++17 -Wall -Wextra -o logic_tests tests/logic_tests.cpp
+          ./logic_tests
+      - name: Test the Python tools
+        run: python3 -m unittest discover tests -v
+      - name: Check all pages (links, pictures, Bangla parts)
+        run: python3 tests/check_pages.py
+
+  server:
+    name: Server end to end
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r tools/requirements.txt
+      - name: Start the server
+        working-directory: server
+        run: |
+          cp settings.example.env settings.env
+          docker compose --env-file settings.env up -d --quiet-pull --wait --wait-timeout 180
+          docker compose --env-file settings.env ps
+      - name: Send data and check every part
+        run: python tests/server_test.py
+      - name: Show the logs if something failed
+        if: failure()
+        working-directory: server
+        run: docker compose --env-file settings.env logs --tail 80

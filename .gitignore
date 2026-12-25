@@ -1,0 +1,13 @@
+# Your private data. Never upload these files.
+secrets.h
+settings.env
+
+# Files that the computer makes
+__pycache__/
+*.pyc
+build/
+logic_tests
+logic_tests.exe
+.vscode/
+.DS_Store
+Thumbs.db

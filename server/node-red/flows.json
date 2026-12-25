@@ -1,0 +1,214 @@
+[
+  {
+    "id": "tabalerts",
+    "type": "tab",
+    "label": "Alerts",
+    "disabled": false,
+    "info": "Reads all messages. Sends an alert when something is wrong: too hot, tank is empty, sensor problem, no water, device is offline."
+  },
+  {
+    "id": "coursebroker",
+    "type": "mqtt-broker",
+    "name": "Course broker",
+    "broker": "mosquitto",
+    "port": "1883",
+    "clientid": "nodered-alerts",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "intelemetry",
+    "type": "mqtt in",
+    "z": "tabalerts",
+    "name": "Live data",
+    "topic": "iot/+/+/telemetry",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "broker": "coursebroker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 130,
+    "y": 60,
+    "wires": [
+      [
+        "fnrule"
+      ]
+    ]
+  },
+  {
+    "id": "inhistory",
+    "type": "mqtt in",
+    "z": "tabalerts",
+    "name": "Saved data",
+    "topic": "iot/+/+/history",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "broker": "coursebroker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 130,
+    "y": 120,
+    "wires": [
+      [
+        "fnrule"
+      ]
+    ]
+  },
+  {
+    "id": "instatus",
+    "type": "mqtt in",
+    "z": "tabalerts",
+    "name": "Online or offline",
+    "topic": "iot/+/+/status",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "broker": "coursebroker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 130,
+    "y": 180,
+    "wires": [
+      [
+        "fnrule"
+      ]
+    ]
+  },
+  {
+    "id": "fnrule",
+    "type": "function",
+    "z": "tabalerts",
+    "name": "Is something wrong?",
+    "func": "// Alert rules. We send a message only when something changes.\n// Nobody likes 100 messages.\nconst HIGH = Number(env.get('TEMP_HIGH') || 40);\n\nconst parts = msg.topic.split('/');        // iot / site / device / type\nconst name = parts[1] + '/' + parts[2];\nconst type = parts[3];\nconst p = msg.payload;\n\n// The device saved this message when it had no internet.\n// Older than 5 minutes? Then it is too late for an alert.\nif (type === 'history' && Date.now() / 1000 - p.ts > 300) return null;\n\n// Every rule has: when does the alert start, when does it end, and two texts.\nconst rules = type === 'status' ? [\n    { id: 'offline', start: p === 'offline', end: p === 'online',\n      problem: 'device is offline', solved: 'device is online' }\n] : [\n    // It must be 2 degrees lower to be OK again. So the alert does not jump.\n    { id: 'hot', start: p.temperature >= HIGH, end: p.temperature <= HIGH - 2,\n      problem: 'temperature is ' + p.temperature + ' C (limit ' + HIGH + ' C)',\n      solved: 'temperature is ' + p.temperature + ' C' },\n    { id: 'tank', start: p.tank_ok === 0, end: p.tank_ok === 1,\n      problem: 'water tank is empty', solved: 'water tank has water' },\n    { id: 'sensor', start: p.sensor_ok === 0, end: p.sensor_ok === 1,\n      problem: 'sensor does not work', solved: 'sensor works' },\n    { id: 'flow', start: p.flow_fault === 1, end: p.flow_fault === 0,\n      problem: 'pump is on but no water comes', solved: 'water flow is normal' },\n];\n\nconst active = context.get('active') || {};   // problems that we know already\nconst messages = [];\nfor (const rule of rules) {\n    const key = name + '/' + rule.id;\n    const before = active[key] === true;\n    let now = before;\n    if (rule.start) now = true;\n    if (rule.end) now = false;\n    if (now === before) continue;             // no change: stay silent\n\n    active[key] = now;\n    messages.push({\n        topic: 'iot/' + name + '/alert',\n        payload: { level: now ? 'high' : 'ok', rule: rule.id,\n                   text: (now ? 'ALERT ' : 'OK ') + name + ': ' + (now ? rule.problem : rule.solved) }\n    });\n}\ncontext.set('active', active);\nreturn [messages];",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 340,
+    "y": 120,
+    "wires": [
+      [
+        "outalert",
+        "fntelegram",
+        "dbgalert"
+      ]
+    ]
+  },
+  {
+    "id": "outalert",
+    "type": "mqtt out",
+    "z": "tabalerts",
+    "name": "Publish alert",
+    "topic": "",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "coursebroker",
+    "x": 530,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "fntelegram",
+    "type": "function",
+    "z": "tabalerts",
+    "name": "Make Telegram message",
+    "func": "// Make a Telegram message. If there is no token, do nothing.\nconst token = env.get('TELEGRAM_TOKEN');\nconst chat = env.get('TELEGRAM_CHAT_ID');\nif (!token || !chat) {\n    node.status({ fill: 'grey', shape: 'ring', text: 'Telegram is off' });\n    return null;\n}\nmsg.url = 'https://api.telegram.org/bot' + token + '/sendMessage';\nmsg.headers = { 'content-type': 'application/json' };\nmsg.payload = { chat_id: chat, text: msg.payload.text };\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 560,
+    "y": 120,
+    "wires": [
+      [
+        "httptelegram"
+      ]
+    ]
+  },
+  {
+    "id": "httptelegram",
+    "type": "http request",
+    "z": "tabalerts",
+    "name": "Send to Telegram",
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 790,
+    "y": 120,
+    "wires": [
+      [
+        "dbgtelegram"
+      ]
+    ]
+  },
+  {
+    "id": "dbgalert",
+    "type": "debug",
+    "z": "tabalerts",
+    "name": "Show alert",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 530,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "dbgtelegram",
+    "type": "debug",
+    "z": "tabalerts",
+    "name": "Telegram answer",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1010,
+    "y": 120,
+    "wires": []
+  }
+]

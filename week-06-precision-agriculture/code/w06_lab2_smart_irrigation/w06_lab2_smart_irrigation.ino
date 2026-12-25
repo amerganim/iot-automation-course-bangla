@@ -1,0 +1,72 @@
+// Lab 6.2 - Smart irrigation with safety rules
+//
+// Dry soil  -> pump ON.   Wet soil -> pump OFF.
+// Safety: empty tank, broken sensor and long run always stop the pump.
+//
+// Wiring:
+//   soil sensor AOUT -> GPIO 4   (practice: a 10k potentiometer)
+//   tank float switch between GPIO 47 and GND (closed = water is there)
+//   relay module IN -> GPIO 40   (practice: an LED with a 220 ohm resistor)
+//   unlock button between GPIO 6 and GND
+//
+// Safety: in this lab use a small 5 V or 12 V DC pump. Not 220 V.
+
+#include "irrigation_logic.h"
+
+const int SOIL_PIN = 4;
+const int TANK_PIN = 47;
+const int PUMP_PIN = 40;
+const int BUTTON_PIN = 6;
+
+const int DRY_MV = 2600;                 // write your numbers from Lab 6.1
+const int WET_MV = 1100;
+
+// Many relay modules turn on with LOW. Then change these two lines.
+const int PUMP_ON = HIGH;
+const int PUMP_OFF = LOW;
+
+IrrigationController controller;
+unsigned long lastRead = 0;
+bool lastPump = false;
+
+int readMilliVolts() {
+  long sum = 0;
+  for (int i = 0; i < 32; i++) sum += analogReadMilliVolts(SOIL_PIN);
+  return sum / 32;
+}
+
+void setup() {
+  digitalWrite(PUMP_PIN, PUMP_OFF);      // pump is OFF before everything else
+  pinMode(PUMP_PIN, OUTPUT);
+  Serial.begin(115200);
+  pinMode(TANK_PIN, INPUT_PULLUP);
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+
+  // Short times for the lab. Delete these two lines for a real field.
+  controller.settings.maxRunMs = 20000;  // 20 seconds
+  controller.settings.restMs = 10000;    // 10 seconds
+}
+
+void loop() {
+  if (digitalRead(BUTTON_PIN) == LOW) controller.unlock();
+
+  if (millis() - lastRead < 1000) return;
+  lastRead = millis();
+
+  int mv = readMilliVolts();
+  // Far outside the normal range = broken wire or broken sensor
+  bool sensorOk = mv > WET_MV - 500 && mv < DRY_MV + 400;
+  float soil = constrain(100.0f * (DRY_MV - mv) / (DRY_MV - WET_MV), 0.0f, 100.0f);
+  bool tankHasWater = digitalRead(TANK_PIN) == LOW;
+
+  bool pump = controller.update(millis(), soil, sensorOk, tankHasWater);
+  digitalWrite(PUMP_PIN, pump ? PUMP_ON : PUMP_OFF);
+
+  if (pump != lastPump) {
+    Serial.printf(">>> Pump %s\n", pump ? "ON" : "OFF");
+    lastPump = pump;
+  }
+  Serial.printf("soil %3.0f %%  (%d mV)  tank %s  pump %s  reason: %s\n",
+                soil, mv, tankHasWater ? "ok" : "EMPTY",
+                pump ? "ON " : "off", reasonText(controller.reason));
+}
